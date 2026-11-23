@@ -81,6 +81,18 @@ test('timeouts: slagalica empty, moj broj incomplete, skocko, asocijacije', () =
   assert.equal(s.pending.pts, 6, 'keeps column points on timeout'); assert.equal(s.pending.reveal.fin, 2);
 });
 
+test('asocijacije: an answer left in the box is checked when the time runs out', () => {
+  // a correct column still counts
+  let s = run(toAsocijacije(), { type: 'A_OPEN', c: 2, k: 3 }, { type: 'A_EDIT', kind: 'col', c: 2 }, { type: 'A_INPUT', value: 'more' }, { type: 'TICK', dt: 120 });
+  assert.equal(s.pending.pts, 6); assert.equal(s.pending.reveal.fin, 2); assert.equal(s.pending.reveal.sol[2], 1);
+  // a correct final wins the game
+  s = run(toAsocijacije(), { type: 'A_OPEN', c: 0, k: 0 }, { type: 'A_EDIT', kind: 'final' }, { type: 'A_INPUT', value: 'zvezda' }, { type: 'TICK', dt: 120 });
+  assert.equal(s.pending.reveal.fin, 1); assert.ok(s.pending.pts > 0);
+  // a wrong answer gives nothing
+  s = run(toAsocijacije(), { type: 'A_OPEN', c: 0, k: 0 }, { type: 'A_EDIT', kind: 'final' }, { type: 'A_INPUT', value: 'pogrešno' }, { type: 'TICK', dt: 120 });
+  assert.equal(s.pending.pts, 0); assert.equal(s.pending.reveal.fin, 2);
+});
+
 /** Time out the first four games to land in Asocijacije. */
 function toAsocijacije() {
   let s = run(boot(), 'PRIMARY', { type: 'TICK', dt: 61 }); s = commitPending(s);

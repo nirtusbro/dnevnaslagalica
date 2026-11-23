@@ -70,7 +70,7 @@ function timeUp(s) {
       return finish({ ...s, running: false, game: { ...g, sk: sk2 } }, 0, { won: false, last, rows: g.sk.rows }, 1600);
     }
     case 3: return kzAnswer({ ...s, running: false }, -1, true);
-    case 4: return aGiveUp({ ...s, running: false }, true);
+    case 4: return aTimeUp({ ...s, running: false });
     default: return s;
   }
 }
@@ -223,6 +223,20 @@ function aGiveUp(s, timeout = false) {
   if (s.locked || A.fin) return s;
   const a2 = { ...A, fin: 2, sol: A.sol.map((x) => x || 2), open: A.open.map((r) => r.map(() => 1)), msg: timeout ? 'Vreme je isteklo' : 'Rešenje je otkriveno', msgC: O };
   return finish({ ...s, game: { ...g, a: a2 } }, A.earn, { sol: [...A.sol], fin: 2, earn: A.earn, timeout, open: A.open }, 1900);
+}
+
+/**
+ * Time ran out: an answer still sitting in the answer box is checked first, so a correct column or
+ * final typed just before the buzzer still counts. Then the rest of the board is revealed.
+ */
+function aTimeUp(s) {
+  const before = s.game.a.earn;
+  const s2 = s.game.a.target ? aGuess(s) : s;
+  if (s2.locked) return s2; // the final was right: the game is already finished
+  const s3 = aGiveUp(s2, true);
+  const won = s2.game.a.earn - before;
+  if (!won) return s3;
+  return { ...s3, game: { ...s3.game, a: { ...s3.game.a, msg: 'Vreme je isteklo · kolona rešena +' + won, msgC: Y } } };
 }
 
 // ---------- reducer ----------
