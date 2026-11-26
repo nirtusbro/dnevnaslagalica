@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Result share card (Open Graph / Twitter), 1200x630: the logo plus one tile per game,
-  coloured by the result tier (rules.GRADES). tools/share-cards.mjs loads this page once in
+  showing a small drawing of the game and coloured by the result tier (rules.GRADES). tools/share-cards.mjs loads this page once in
   headless Chrome and calls setCard('01230') for each of the 4^5 tier combinations.
   Preview by hand: open this file with #01230 at the end of the address.
 -->
@@ -38,6 +38,17 @@
       font-weight: 900; font-style: italic; font-size: 60px; line-height: 1; letter-spacing: -.02em;
     }
     .name { font-weight: 900; font-size: 27px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; color: oklch(0.99 0.005 250); text-shadow: 2px 3px 0 oklch(0.1 0.06 272); }
+
+    /* One drawing per game, in navy on the tier colour */
+    .sq { --ink: oklch(0.26 0.117 262); }
+    .i-sl { display: grid; grid-template-columns: repeat(2, 64px); gap: 10px; }
+    .i-sl span { height: 64px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 44px; font-style: italic; box-shadow: inset 0 3px 0 oklch(1 0 0 / .22); }
+    .i-mb { font-size: 92px; letter-spacing: -.01em; }
+    .i-kz { font-size: 158px; font-style: italic; transform: translateY(-2px); }
+    .i-as { display: flex; flex-direction: column; gap: 9px; width: 138px; }
+    .i-as div { display: flex; gap: 14px; }
+    .i-as i { flex: 1; height: 17px; border-radius: 9px; background: var(--ink); }
+    .i-as i.f { background: #fff; box-shadow: 0 0 0 4px var(--ink); margin: 4px; }
   </style>
 </head>
 <body>
@@ -55,7 +66,13 @@
     // Kept in step with src/engine/rules.js (GAMES, GRADES) and src/theme.js (GRADE_COLORS).
     var NAMES = ['Slagalica', 'Moj broj', 'Skočko', 'Ko zna zna', 'Asocijacije'];
     var COLORS = ['oklch(0.76 0.16 150)', 'oklch(0.87 0.17 92)', 'oklch(0.76 0.16 60)', 'oklch(0.66 0.2 30)'];
-    var LABELS = ['80%+', '50%+', '20%+', '<20%'];
+    var ICONS = [
+      '<div class="i-sl"><span>A</span><span>B</span><span>C</span><span>Č</span></div>',
+      '<div class="i-mb">123</div>',
+      '<svg width="136" height="136" viewBox="0 0 136 136" fill="none" stroke="oklch(0.26 0.117 262)" stroke-width="12" stroke-linecap="round"><circle cx="68" cy="68" r="60"/><path d="M40 80c8 16 48 16 56 0"/><path d="M48 48v8M88 48v8" stroke-width="14"/></svg>',
+      '<div class="i-kz">?</div>',
+      '<div class="i-as"><div><i></i><i></i></div><div><i></i><i></i></div><div><i class="f"></i></div><div><i></i><i></i></div><div><i></i><i></i></div></div>'
+    ];
     var row = document.getElementById('row');
     NAMES.forEach(function (n) {
       var g = document.createElement('div'); g.className = 'game';
@@ -65,7 +82,7 @@
     });
     function setCard(code) {
       var sq = row.querySelectorAll('.sq');
-      for (var i = 0; i < 5; i++) { var t = +code[i] || 0; sq[i].style.background = COLORS[t]; sq[i].textContent = LABELS[t]; }
+      for (var i = 0; i < 5; i++) { var t = +code[i] || 0; sq[i].style.background = COLORS[t]; sq[i].innerHTML = ICONS[i]; }
     }
     setCard((location.hash.slice(1) + '00000').slice(0, 5));
   </script>
