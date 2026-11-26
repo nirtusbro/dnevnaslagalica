@@ -5,7 +5,7 @@ import { makeStorage } from './engine/storage.js';
 import { dayNumber } from './engine/day.js';
 import { totalOf, maxesOf, GAMES } from './engine/rules.js';
 import { track, dayProps } from './analytics.js';
-import { summarize, shareText } from './engine/stats.js';
+import { summarize, shareText, shareUrl } from './engine/stats.js';
 import { buzz } from './theme.js';
 import { playCue, cueFor } from './sound.js';
 import Header from './components/Header.jsx';
@@ -246,7 +246,9 @@ export default function App() {
 
   const share = () => {
     const stats = summarize(s.history, s.day);
-    const text = shareText(s.day, s.scores, totalOf(s.scores), stats.streak, SHARE_URL, maxesOf(s.puzzle));
+    const maxes = maxesOf(s.puzzle);
+    // The link's preview picture shows the tier of each game (see tools/share-cards.mjs).
+    const text = shareText(s.day, s.scores, totalOf(s.scores), stats.streak, shareUrl(SHARE_URL, s.scores, maxes), maxes);
     const done = () => toast('Rezultat je kopiran');
     const fallback = () => {
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();

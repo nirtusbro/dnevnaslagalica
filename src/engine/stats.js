@@ -81,4 +81,23 @@ export function shareText(day, scores, total, streak, url, maxes = GAMES.map((g)
   return `Dnevna Slagalica #${String(day).padStart(3, '0')}\n\n${SHARE_ICONS.join('')}\n${sq}\n${total} poena\n🔥 ${streak} ${dani}\n\n${url}`;
 }
 
+/**
+ * Five digits, the tier index of each game (an unplayed game counts as the lowest tier).
+ * It names the result card image and its link page, /r/<code>/ (tools/share-cards.mjs).
+ */
+export function shareCode(scores, maxes = GAMES.map((g) => g.max)) {
+  return GAMES.map((g, i) => (scores[i] == null ? 3 : grade(i, scores[i], maxes[i]))).join('');
+}
+
+/** Every possible share code. */
+export function shareCodes() {
+  const n = GAMES.length;
+  return Array.from({ length: 4 ** n }, (_, k) => k.toString(4).padStart(n, '0'));
+}
+
+/** Address to put in the share text: its preview picture shows the result tiers. */
+export function shareUrl(site, scores, maxes) {
+  return `${site}/r/${shareCode(scores, maxes)}/`;
+}
+
 export { MAX_TOTAL };

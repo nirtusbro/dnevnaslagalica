@@ -26,10 +26,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
+      # Result share cards (public/r, 1024 images) are not in git; re-render only when their inputs change.
+      - id: cards
+        uses: actions/cache@v4
+        with:
+          path: public/r
+          key: share-cards-${{ hashFiles('tools/share-card.html', 'tools/share-cards.mjs', 'src/styles.css', 'public/fonts/*.woff2') }}
+      - if: steps.cards.outputs.cache-hit != 'true'
+        run: npm run cards
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -19,6 +19,7 @@ import { GAMES, GRADES, gameMax } from '../src/engine/rules.js';
 import { LAUNCH_DATE, DAYS, MONTHS, pad3 } from '../src/engine/day.js';
 import { SYMBOLS } from '../src/engine/skocko.js';
 import { letterCount } from '../src/engine/letters.js';
+import { shareCodes } from '../src/engine/stats.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -402,6 +403,59 @@ ${cta('/', 'Igraj današnji izazov')}`)
       ? `<h2>Prethodni izazovi</h2><ul class="pg-days">${[...pastDays].reverse().map((d) => `<li><a href="/arhiva/${pad3(d.n)}/">Izazov #${pad3(d.n)} <span>${longDate(d.n)}</span></a></li>`).join('')}</ul>`
       : '<p>Arhiva počinje sutra, kada se završi prvi izazov.</p>'),
 });
+
+// ---------- result share links ----------
+// /r/<code>/ is the address the "Podeli rezultat" button puts in the share text. Its only job is
+// the link preview: og:image is the card for that combination of result tiers (public/r/<code>.jpg,
+// rendered by tools/share-cards.mjs). Visitors are sent straight to the game. Not in the sitemap.
+
+const shareCodeList = shareCodes();
+const cardsMissing = shareCodeList.filter((c) => !existsSync(join(DIST, 'r', c + '.jpg'))).length;
+const TIER_WORDS = ['odlično', 'dobro', 'slabije', 'slabo'];
+const SHARE_DESC = 'Pet igara dnevno: Slagalica, Moj broj, Skočko, Ko zna zna i Asocijacije. Možeš li bolje?';
+for (const code of shareCodeList) {
+  const tiers = [...code].map(Number);
+  const title = `${BRAND} · ${tiers.map((t) => GRADES[t].emoji).join('')}`;
+  const alt = `${BRAND}, rezultat po igrama: ${GAMES.map((g, i) => `${g.name} ${TIER_WORDS[tiers[i]]} (${GRADES[tiers[i]].label})`).join(', ')}.`;
+  const image = existsSync(join(DIST, 'r', code + '.jpg'))
+    ? { url: `${SITE}/r/${code}.jpg`, type: 'image/jpeg' }
+    : { url: `${SITE}/og-image.png`, type: 'image/png' };
+  const dir = join(DIST, 'r', code);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), `<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="${esc(SHARE_DESC)}">
+<link rel="canonical" href="${SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${BRAND}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(SHARE_DESC)}">
+<meta property="og:url" content="${SITE}/r/${code}/">
+<meta property="og:image" content="${image.url}">
+<meta property="og:image:type" content="${image.type}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta property="og:locale" content="sr_RS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(SHARE_DESC)}">
+<meta name="twitter:image" content="${image.url}">
+<meta name="twitter:image:alt" content="${esc(alt)}">
+<script>location.replace('/');</script>
+</head>
+<body>
+<p><a href="/">${BRAND} – igraj današnji izazov</a></p>
+</body>
+</html>
+`);
+}
+if (cardsMissing) console.warn(`seo-pages: ${cardsMissing} of ${shareCodeList.length} result cards are missing (run "npm run cards" before the build); those links use the default image`);
 
 // ---------- sitemap ----------
 

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Result share card (Open Graph / Twitter), 1200x630: the logo plus one tile per game,
+  coloured by the result tier (rules.GRADES). tools/share-cards.mjs loads this page once in
+  headless Chrome and calls setCard('01230') for each of the 4^5 tier combinations.
+  Preview by hand: open this file with #01230 at the end of the address.
+-->
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8" />
+  <title>Dnevna Slagalica — result card</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    /* public/fonts/fonts.css uses site-absolute URLs, which do not resolve from file:// */
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF; }
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF; }
+    @font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+    html, body { width: 1200px; height: 630px; overflow: hidden; background: #3352d8; }
+    .tv-screen { width: 1200px; height: 630px; min-height: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; }
+    .ov { position: absolute; }
+    .card-logo { position: relative; z-index: 1; gap: 14px; }
+    .card-logo .logo-top { font-size: 50px; -webkit-text-stroke: 3px oklch(0.15 0.08 270); text-shadow: 3px 4px 0 oklch(0.1 0.06 272); }
+    .card-logo .logo-tiles { gap: 7px; }
+    .card-logo .logo-tiles .tile {
+      width: 62px; height: 74px; font-size: 52px; border-radius: 7px;
+      -webkit-text-stroke: 2px oklch(0.12 0.06 270);
+      text-shadow: 3px 3px 0 oklch(0.1 0.06 272);
+      box-shadow: inset 0 0 0 3px #d0dcfa, inset 0 0 0 4.5px oklch(0.45 0.17 266), inset 0 6px 8px oklch(1 0 0 / .28), 0 0 0 2px var(--edge), 4px 5px 0 var(--drop);
+    }
+    .row { position: relative; z-index: 1; display: flex; gap: 26px; }
+    .game { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 196px; }
+    .sq {
+      width: 196px; height: 196px; border-radius: 14px; display: grid; place-items: center;
+      box-shadow: inset 0 4px 0 oklch(1 0 0 / .4), inset 0 -7px 0 oklch(0 0 0 / .16), 0 0 0 4px var(--edge), 8px 10px 0 var(--drop);
+      color: oklch(0.26 0.117 262); text-shadow: none;
+      font-weight: 900; font-style: italic; font-size: 60px; line-height: 1; letter-spacing: -.02em;
+    }
+    .name { font-weight: 900; font-size: 27px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; color: oklch(0.99 0.005 250); text-shadow: 2px 3px 0 oklch(0.1 0.06 272); }
+  </style>
+</head>
+<body>
+  <div class="tv-screen">
+    <div aria-hidden="true" class="ov ov-glow"></div>
+    <div class="logo card-logo">
+      <span class="logo-top">DNEVNA</span>
+      <span class="logo-tiles">
+        <span class="tile">S</span><span class="tile">L</span><span class="tile">A</span><span class="tile">G</span><span class="tile">A</span><span class="tile">L</span><span class="tile">I</span><span class="tile">C</span><span class="tile">A</span>
+      </span>
+    </div>
+    <div class="row" id="row"></div>
+  </div>
+  <script>
+    // Kept in step with src/engine/rules.js (GAMES, GRADES) and src/theme.js (GRADE_COLORS).
+    var NAMES = ['Slagalica', 'Moj broj', 'Skočko', 'Ko zna zna', 'Asocijacije'];
+    var COLORS = ['oklch(0.76 0.16 150)', 'oklch(0.87 0.17 92)', 'oklch(0.76 0.16 60)', 'oklch(0.66 0.2 30)'];
+    var LABELS = ['80%+', '50%+', '20%+', '<20%'];
+    var row = document.getElementById('row');
+    NAMES.forEach(function (n) {
+      var g = document.createElement('div'); g.className = 'game';
+      g.innerHTML = '<div class="sq"></div><div class="name"></div>';
+      g.lastChild.textContent = n;
+      row.appendChild(g);
+    });
+    function setCard(code) {
+      var sq = row.querySelectorAll('.sq');
+      for (var i = 0; i < 5; i++) { var t = +code[i] || 0; sq[i].style.background = COLORS[t]; sq[i].textContent = LABELS[t]; }
+    }
+    setCard((location.hash.slice(1) + '00000').slice(0, 5));
+  </script>
+</body>
+</html>

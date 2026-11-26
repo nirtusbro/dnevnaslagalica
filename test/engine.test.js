@@ -216,6 +216,16 @@ test('stats: streaks, histogram, per-game averages', () => {
   assert.ok(txt.includes('7 dana'));
 });
 
+test('share code and link', () => {
+  assert.equal(stats.shareCode([14, 7, 15, 35, 13], [18, 10, 20, 100, 26]), '11121');
+  assert.equal(stats.shareCode([20, null, 0, 100, 5], [20, 10, 20, 100, 25]), '03302', 'an unplayed game is the lowest tier');
+  assert.equal(stats.shareUrl('https://x.y', [20, 10, 20, 100, 25], [20, 10, 20, 100, 25]), 'https://x.y/r/00000/');
+  const codes = stats.shareCodes();
+  assert.equal(codes.length, 1024);
+  assert.equal(new Set(codes).size, 1024);
+  assert.ok(codes.every((c) => /^[0-3]{5}$/.test(c)));
+});
+
 test('storage round trip', () => {
   const st = makeStorage(memoryStore());
   assert.equal(st.loadProgress(5), null);
