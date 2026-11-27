@@ -1,6 +1,6 @@
 // Asocijacije: four columns of four clues, each column has a solution, and the four
 // column solutions point to the final answer.
-import { normalize } from './text.js';
+import { looseMatch, normalize } from './text.js';
 
 // TV rule: a solved column is worth 3 + 1 per unopened field in it; the final answer is
 // worth 7 + the value of every column not yet solved. Maximum 34 (final after one field).
@@ -20,9 +20,25 @@ export function finalWorth(openRows, solved) {
   return w;
 }
 
-function accepts(entry, guess) {
-  const list = [entry.s, ...(entry.acc || [])].map(normalize);
-  return list.includes(guess);
+function answers(entry) {
+  return [entry.s, ...(entry.acc || [])].map(normalize);
+}
+
+function acceptsExact(entry, guess) {
+  return answers(entry).includes(guess);
+}
+
+/**
+ * Exact match with the solution or a listed form, or a forgiving match with the solution
+ * itself: a spelling variant always, a wrong ending only when the entry lists no forms
+ * (`acc` comes from the dictionary and already holds every case, number and gender).
+ * A guess that is exactly another answer of the same puzzle is never absorbed.
+ */
+function accepts(puzzle, entry, guess) {
+  if (acceptsExact(entry, guess)) return true;
+  const others = [puzzle.final, ...puzzle.cols].filter((e) => e !== entry);
+  if (others.some((e) => acceptsExact(e, guess))) return false;
+  return looseMatch(guess, normalize(entry.s), { grammar: !(entry.acc && entry.acc.length) });
 }
 
 /** True when every field of every column is open; then attempts are no longer rationed. */
@@ -39,7 +55,7 @@ export function matchTarget(puzzle, target, rawGuess) {
   const g = normalize(rawGuess);
   if (!g) return 'empty';
   const entry = target.kind === 'final' ? puzzle.final : puzzle.cols[target.c];
-  return accepts(entry, g) ? 'hit' : 'miss';
+  return accepts(puzzle, entry, g) ? 'hit' : 'miss';
 }
 
 /**
@@ -50,8 +66,8 @@ export function matchTarget(puzzle, target, rawGuess) {
 export function matchGuess(puzzle, rawGuess, solved) {
   const g = normalize(rawGuess);
   if (!g) return { kind: 'empty' };
-  if (accepts(puzzle.final, g)) return { kind: 'final' };
-  const col = puzzle.cols.findIndex((C, i) => !solved[i] && accepts(C, g));
+  if (accepts(puzzle, puzzle.final, g)) return { kind: 'final' };
+  const col = puzzle.cols.findIndex((C, i) => !solved[i] && accepts(puzzle, C, g));
   if (col >= 0) return { kind: 'column', col };
   return { kind: 'miss' };
 }
