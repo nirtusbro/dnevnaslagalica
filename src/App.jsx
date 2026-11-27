@@ -287,7 +287,6 @@ export default function App() {
   return (
     <div className={'tv-outer' + (vp.stage ? ' stage' : '')}>
       <div className="tv-screen" style={screenStyle}>
-        {vp.stage && <div aria-hidden="true" className="ov ov-blur" />}
         <div aria-hidden="true" className="ov ov-scan" />
         {vp.stage && <div aria-hidden="true" className="ov ov-rgb" />}
         <div aria-hidden="true" className="ov ov-glow" />
