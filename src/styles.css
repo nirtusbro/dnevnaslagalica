@@ -58,8 +58,6 @@ a:hover { color: var(--white); }
 /* ---------- TV stage ---------- */
 .tv-outer { position: relative; inset: 0; min-height: 100vh; min-height: 100dvh; background: #050507; overflow: hidden; }
 .tv-outer.stage { position: fixed; }
-/* Home: the stage stays in the page flow so the text block under the game (index.html #o-igri) can be scrolled to */
-html[data-screen="home"] .tv-outer.stage { position: relative; height: 100vh; height: 100dvh; }
 .tv-screen {
   position: relative; overflow: hidden; container-type: inline-size;
   min-height: 100dvh;
@@ -97,8 +95,7 @@ html[data-screen="home"] .tv-outer.stage { position: relative; height: 100vh; he
 /* CRT softness + colour punch. This is a plain filter on the content layer, not a backdrop-filter on a
    full-screen overlay: some Windows GPU drivers render a viewport-sized backdrop as mirrored tiles
    (the page shows up flipped/kaleidoscoped). The layer repeats the screen background so that is filtered too. */
-.stage .tv-fit { background: inherit; filter: blur(.8px) saturate(1.4) contrast(1.12) brightness(1.06); }
-/* Phones (touch + small side, either orientation): a much lighter CRT. On high-DPR screens the 1.5px
+.stage .tv-fit { background: inherit; filter: blur(.8px) saturate(1.4) contrast(1.12) brightness(1.06); }/* Phones (touch + small side, either orientation): a much lighter CRT. On high-DPR screens the 1.5px
    scanlines land on fractional device pixels and band, and the colour-fringe text shadow reads as blur. */
 @media (pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
   .tv-screen { text-shadow: -.5px 0 oklch(0.65 0.25 25 / .18), .5px 0 oklch(0.8 0.14 210 / .18); }
@@ -175,6 +172,9 @@ html[data-screen="home"] .tv-outer.stage { position: relative; height: 100vh; he
 .row-card { border-radius: 5px; background: oklch(0.25 0.117 262 / .55); }
 .hr { height: 1px; background: oklch(0.45 0.14 258 / .5); }
 .col { display: flex; flex-direction: column; }
+.res-tile > div { transition: filter .12s; }
+.res-tile:not(:disabled):hover > div { filter: brightness(1.12); }
+.res-tile:focus-visible { outline: 2px solid var(--yellow, #f7c62a); outline-offset: 3px; border-radius: 4px; }
 .mono { font-variant-numeric: tabular-nums; }
 .soft { color: var(--soft); }
 .input {

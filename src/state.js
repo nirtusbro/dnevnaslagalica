@@ -149,14 +149,15 @@ function kzAnswer(s, i, timeout = false) {
   const Q = s.puzzle.koZnaZna[g.kz.q];
   const r = kz.resultFor(Q, i);
   const res = [...g.kz.res, r];
-  const kz2 = { ...g.kz, pick: i, to: timeout, res, score: kz.scoreOf(res) };
+  const picks = [...(g.kz.picks || []), i]; // kept for the results review (your answer vs the correct one)
+  const kz2 = { ...g.kz, pick: i, to: timeout, res, picks, score: kz.scoreOf(res) };
   return { ...s, game: { ...g, kz: kz2 }, running: false, later: { action: { type: 'KZ_NEXT' }, delay: 1400, seq: next(s) }, seq: next(s) };
 }
 
 function kzNext(s) {
   const g = s.game;
   if (s.screen !== 'game' || s.gi !== 3) return s;
-  if (g.kz.q >= kz.QUESTIONS - 1) return finish(s, g.kz.score, { res: g.kz.res }, 0);
+  if (g.kz.q >= kz.QUESTIONS - 1) return finish(s, g.kz.score, { res: g.kz.res, picks: g.kz.picks }, 0);
   return { ...s, game: { ...g, kz: { ...g.kz, q: g.kz.q + 1, pick: null, to: false } }, t: kz.SECONDS_PER_QUESTION, tMax: kz.SECONDS_PER_QUESTION, running: true, later: null };
 }
 

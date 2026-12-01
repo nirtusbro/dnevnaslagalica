@@ -22,8 +22,8 @@ Dev shortcuts (query string): `?game=3` opens game 3 in practice mode (does not 
 finished challenge (`/arhiva/NNN/`), and `sitemap.xml`. Only challenges before today (Belgrade time)
 are published; the deploy workflow rebuilds every night so the day that just ended gets its page.
 These pages do not exist under `npm run dev`; use `npm run build && npm run preview`.
-The home page carries its own static text in `index.html` (`#o-igri`), shown under the game on the
-home screen only. The pages link into the game with `/?igra=skocko` (one game, practice on a random
+The home page is the game only, with no static text under it; search engines reach the static
+pages through `sitemap.xml`. The pages link into the game with `/?igra=skocko` (one game, practice on a random
 past day) and `/?dan=7` (replay challenge #7 as practice). `SEO_TODAY=40` overrides today's number.
 
 ## Layout

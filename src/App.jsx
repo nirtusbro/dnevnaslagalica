@@ -71,9 +71,6 @@ export default function App() {
     });
   }, []);
 
-  // The static text under the game (index.html #o-igri) is shown on the home screen only.
-  useEffect(() => { document.documentElement.dataset.screen = s.screen; }, [s.screen]);
-
   // Timer: real elapsed time, 200 ms resolution
   useEffect(() => {
     if (!(s.screen === 'game' && s.running && !s.locked)) return undefined;

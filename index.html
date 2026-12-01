@@ -31,17 +31,6 @@
   <link rel="preload" href="/fonts/archivo-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <link rel="stylesheet" href="/pages.css" />
-  <!-- The game fills the first screen; the text block below it shows only on the home screen
-       (App.jsx sets data-screen on <html>). The reserved height keeps that block from flashing
-       at the top while the game loads. The page scrollbar is hidden so the TV stage, which is
-       sized from the window width, never shifts when the text block appears or disappears. -->
-  <style>
-    html { scrollbar-width: none; }
-    html::-webkit-scrollbar { display: none; }
-    #root { min-height: 100vh; min-height: 100dvh; }
-    html[data-screen]:not([data-screen="home"]) #o-igri { display: none; }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,54 +67,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <!-- Static text for visitors who scroll past the game and for search engines.
-       The same games are described at length on their own pages (tools/seo-pages.mjs). -->
-  <section id="o-igri" class="pg-about">
-    <div class="pg-wrap pg-main">
-      <h1>Dnevna Slagalica – slagalica online, svakog dana nova</h1>
-      <p class="pg-lead">Dnevna Slagalica je besplatna online igra po uzoru na omiljeni TV kviz. Svakog dana u ponoć stiže novi izazov od pet igara, isti za sve igrače. Igra se u pregledaču, na telefonu ili računaru, bez registracije i bez instalacije.</p>
-
-      <h2>Pet igara svakog dana</h2>
-      <ul class="pg-games">
-        <li><a href="/slagalica/">Slagalica</a><span>Od 12 slova složi najdužu reč koju znaš.</span></li>
-        <li><a href="/moj-broj/">Moj broj</a><span>Pomoću šest brojeva dođi do traženog broja.</span></li>
-        <li><a href="/skocko/">Skočko</a><span>Otkrij tajnu kombinaciju od četiri znaka.</span></li>
-        <li><a href="/ko-zna-zna/">Ko zna zna</a><span>Deset brzih pitanja iz opšteg znanja.</span></li>
-        <li><a href="/asocijacije/">Asocijacije</a><span>Četiri kolone pojmova i jedno konačno rešenje.</span></li>
-      </ul>
-
-      <h2>Kako se igra</h2>
-      <p>Igre se igraju redom i svaka samo jednom dnevno, uz ograničeno vreme kao u kvizu. Na kraju dobijaš ukupan broj poena i ocenu za svaku igru, a rezultat možeš da podeliš sa prijateljima bez otkrivanja rešenja. Ko igra svakog dana, gradi niz uzastopnih dana.</p>
-      <p>Detaljna objašnjenja i bodovanje za svaku igru nalaze se na stranici <a href="/pravila/">Pravila i bodovanje</a>.</p>
-
-      <h2>Arhiva i rešenja</h2>
-      <p>Propustio si neki dan? U <a href="/arhiva/">arhivi izazova</a> su svi prethodni dani sa rešenjima: zadata reč u Slagalici, put do broja u igri Moj broj, Skočkova kombinacija, tačni odgovori iz kviza i rešenja asocijacija. Svaki stari izazov možeš da odigraš i kao vežbu, bez uticaja na niz.</p>
-
-      <h2>Česta pitanja</h2>
-      <h3>Da li je Dnevna Slagalica besplatna?</h3>
-      <p>Da. Igra je potpuno besplatna, bez registracije i bez preuzimanja aplikacije. Napredak se čuva na tvom uređaju, bez naloga.</p>
-      <h3>Kada stiže novi izazov?</h3>
-      <p>Svakog dana u ponoć. Svi igrači tog dana dobijaju ista slova, iste brojeve, ista pitanja i iste asocijacije, pa možeš da uporediš rezultat sa prijateljima.</p>
-      <h3>Koje reči se priznaju u Slagalici?</h3>
-      <p>Sve reči srpskog jezika u bilo kom obliku, osim vlastitih imena i skraćenica. LJ, NJ i DŽ se računaju kao po jedno slovo.</p>
-      <h3>Da li je ovo zvanična igra TV kviza?</h3>
-      <p>Ne. Dnevna Slagalica je nezavisan projekat ljubitelja kviza i nije povezana sa Radio-televizijom Srbije niti sa TV emisijom „Slagalica“.</p>
-
-      <p class="pg-note" lang="sr-Cyrl">Дневна Слагалица – слагалица онлајн: сваког дана нови изазов од пет игара (Слагалица, Мој број, Скочко, Ко зна зна и Асоцијације), бесплатно и без регистрације.</p>
-    </div>
-    <footer class="pg-wrap pg-foot">
-      <nav aria-label="Stranice">
-        <a href="/slagalica/">Slagalica</a>
-        <a href="/moj-broj/">Moj broj</a>
-        <a href="/skocko/">Skočko</a>
-        <a href="/ko-zna-zna/">Ko zna zna</a>
-        <a href="/asocijacije/">Asocijacije</a>
-        <a href="/pravila/">Pravila</a>
-        <a href="/arhiva/">Arhiva</a>
-      </nav>
-      <p>Dnevna Slagalica je nezavisan projekat i nije povezana sa Radio-televizijom Srbije niti sa TV emisijom „Slagalica“.</p>
-    </footer>
-  </section>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

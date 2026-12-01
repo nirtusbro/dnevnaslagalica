@@ -153,11 +153,48 @@ function AsBody({ sol, fin, open, A }) {
   );
 }
 
-export default function Between({ s, nav }) {
-  const gi = s.gi;
+/** Every question with the correct answer and, when it differs, the player's own pick (results review). */
+export function KzList({ res, picks, qs }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,340px),1fr))', gap: 8 }}>
+      {qs.map((q, i) => {
+        const r = res[i]; const c = r === 1 ? Y : r === -1 ? R : SKIPC;
+        const p = picks ? picks[i] : null;
+        return (
+          <div key={i} className="well" style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto', alignItems: 'start', gap: 10, padding: '10px 12px', boxShadow: 'inset 3px 0 0 ' + c, animation: 'rise .3s both', animationDelay: (i * 40) + 'ms' }}>
+            <span style={{ fontWeight: 800, fontSize: 13, color: I2, minWidth: 16 }}>{i + 1}.</span>
+            <div className="col" style={{ gap: 5, minWidth: 0 }}>
+              <span style={{ fontSize: 14, lineHeight: 1.35, textWrap: 'pretty' }}>{q.q}</span>
+              <span style={{ fontSize: 14, fontWeight: 800, color: Y }}>✓ {q.o[q.a]}</span>
+              {r === -1 && p != null && p >= 0 && <span style={{ fontSize: 14, fontWeight: 800, color: R, textDecoration: 'line-through' }}>✗ {q.o[p]}</span>}
+              {r !== 1 && r !== -1 && <span style={{ fontSize: 13, fontStyle: 'italic', color: I2 }}>Bez odgovora</span>}
+            </div>
+            <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 14, color: c, whiteSpace: 'nowrap' }}>{r === 1 ? '+10' : r === -1 ? '−5' : '0'}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Grade square, verdict and points for one finished game. */
+export function RevealHead({ s, gi, verdict }) {
   const pts = s.scores[gi] || 0;
   const max = gameMax(gi, s.puzzle);
   const gr = grade(gi, s.scores[gi], max);
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,3cqw,18px)' }}>
+      <div style={{ width: 'clamp(64px,16cqw,80px)', aspectRatio: '1', borderRadius: 5, flexShrink: 0, display: 'grid', placeItems: 'center', background: gr == null ? MUTE : GRADE_COLORS[gr], boxShadow: 'inset 0 1px 0 oklch(1 0 0 / .35),0 3px 0 oklch(0.22 0.104 262)', color: N, fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(17px,4.4cqw,21px)', animation: 'pop .5s .5s cubic-bezier(.3,1.5,.5,1) both', textShadow: 'none' }}>{percent(pts, max)}%</div>
+      <div className="col" style={{ gap: 4, minWidth: 0 }}>
+        <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(20px,5.4cqw,26px)', lineHeight: 1.05, textTransform: 'uppercase' }}>{verdict}</span>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(42px,11cqw,56px)', lineHeight: 1, color: Y }}>{pts < 0 ? '−' : '+'}<CountUp key={'b' + gi} to={Math.abs(pts)} /></span><span style={{ fontSize: 15, fontWeight: 800, fontStyle: 'italic', color: I2 }}>od {max} poena</span></div>
+      </div>
+    </div>
+  );
+}
+
+export default function Between({ s, nav }) {
+  const gi = s.gi;
   const R0 = revealOf(s, gi);
   const nx = GAMES[gi + 1];
 
@@ -165,13 +202,7 @@ export default function Between({ s, nav }) {
     <div className="game-wrap" style={{ paddingTop: 16, flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}><Kicker>Igra {gi + 1} / 5 · {GAMES[gi].name}</Kicker><DayDots s={s} /></div>
       <Panel style={{ padding: 'clamp(16px,4cqw,24px)', display: 'flex', flexDirection: 'column', gap: 18, animation: 'rise .4s both' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,3cqw,18px)' }}>
-          <div style={{ width: 'clamp(64px,16cqw,80px)', aspectRatio: '1', borderRadius: 5, flexShrink: 0, display: 'grid', placeItems: 'center', background: gr == null ? MUTE : GRADE_COLORS[gr], boxShadow: 'inset 0 1px 0 oklch(1 0 0 / .35),0 3px 0 oklch(0.22 0.104 262)', color: N, fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(17px,4.4cqw,21px)', animation: 'pop .5s .5s cubic-bezier(.3,1.5,.5,1) both', textShadow: 'none' }}>{percent(pts, max)}%</div>
-          <div className="col" style={{ gap: 4, minWidth: 0 }}>
-            <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(20px,5.4cqw,26px)', lineHeight: 1.05, textTransform: 'uppercase' }}>{R0.verdict}</span>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(42px,11cqw,56px)', lineHeight: 1, color: Y }}>{pts < 0 ? '−' : '+'}<CountUp key={'b' + gi} to={Math.abs(pts)} /></span><span style={{ fontSize: 15, fontWeight: 800, fontStyle: 'italic', color: I2 }}>od {max} poena</span></div>
-          </div>
-        </div>
+        <RevealHead s={s} gi={gi} verdict={R0.verdict} />
         <div className="hr" />
         {R0.body}
         <span style={{ fontSize: 15, lineHeight: 1.45, color: I2, textWrap: 'pretty' }}>{R0.note}</span>
