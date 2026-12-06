@@ -11443,6 +11443,7 @@ betoniraš
 betonirate
 betonirca
 betonirce
+betonirci
 betonircima
 betonom
 betonova
@@ -19377,6 +19378,7 @@ cante
 cantima
 capoeiri
 cappuccina
+cappuccini
 cappuccinom
 cappuccinu
 capraškog
@@ -20424,6 +20426,7 @@ cezuri
 cezurom
 cezuru
 challengera
+challengeri
 challengerom
 chata
 chatali
@@ -36934,6 +36937,7 @@ driftova
 driftove
 driftu
 drijenaka
+drijenci
 drijenke
 drila
 drilaju
@@ -76359,6 +76363,7 @@ izumitelje
 izumiteljem
 izumiteljeve
 izumiteljevih
+izumiteljice
 izumiteljima
 izumiteljske
 izumiteljskih
@@ -96277,6 +96282,7 @@ krvolokom
 krvoloku
 krvoprolićem
 krvoproliću
+krvoslednici
 krvoslednika
 krvoslednike
 krvotoka
@@ -100283,6 +100289,7 @@ leguru
 lehama
 lehom
 lehu
+leitmotivi
 leitmotivima
 lejama
 leji
@@ -110928,6 +110935,7 @@ metropoli
 metropoliji
 metropolisa
 metropolise
+metropolisi
 metropolisom
 metropolisu
 metropolita
@@ -115498,6 +115506,7 @@ mozgovnim
 mozgovnoj
 mozgovnom
 mozi
+mozzarele
 mozzarelle
 mozzarelli
 mozzarellu
@@ -218691,11 +218700,6 @@ providele
 provideli
 providelo
 provideo
-providera
-providere
-providerima
-providerom
-provideru
 provideše
 providevši
 providi
@@ -274918,6 +274922,7 @@ traćite
 tradea
 trademarkom
 trademarkova
+trademarkovi
 tradeova
 tradeove
 tradeu

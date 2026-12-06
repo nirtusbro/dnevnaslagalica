@@ -263,6 +263,11 @@ let plurals = 0;
 for (const [form, { lemma, freq }] of plural) {
   if (block.has(form) || sr.has(form) || !(core.has(lemma) || extended.has(lemma))) continue;
   if (properName(form)) { rejected.add(form); names.push(form); continue; }
+  // srLex files ijekavian plurals under the ekavian lemma (lijekovi -> lek, cijene -> cena)
+  if (ijekavianForm(form, formLemmas.get(form) || new Set([lemma]))) { droppedIje++; rejected.add(form); continue; }
+  // the Croatian ratio also catches some plain Serbian plurals (kumice, kapelice): accept them, but
+  // never as a spine or the computer's best word
+  if (croatian(form)) { droppedHr++; if (freq >= MIN_FREQ_EXT && !shortOf(form)) extended.add(form); continue; }
   if (freq >= minCore(form)) core.add(form);
   else if (extOk(form, freq)) extended.add(form);
   else continue;

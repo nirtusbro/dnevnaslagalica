@@ -750009,17 +750009,6 @@ providenskog
 providenskoj
 providenskom
 providensku
-providerov
-providerova
-providerove
-providerovi
-providerovih
-providerovim
-providerovo
-providerovog
-providerovoj
-providerovom
-providerovu
 providesmo
 provideste
 providnici
@@ -908154,6 +908143,7 @@ szup
 šutismo
 šutiste
 šutiše
+šutje
 šutka
 šutkaće
 šutkaćemo
