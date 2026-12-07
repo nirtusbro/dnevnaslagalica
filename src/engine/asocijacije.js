@@ -1,6 +1,6 @@
 // Asocijacije: four columns of four clues, each column has a solution, and the four
 // column solutions point to the final answer.
-import { looseMatch, normalize } from './text.js';
+import { isRootOfAdjective, looseMatch, normalize } from './text.js';
 
 // TV rule: a solved column is worth 3 + 1 per unopened field in it; the final answer is
 // worth 7 + the value of every column not yet solved. Maximum 34 (final after one field).
@@ -29,16 +29,34 @@ function acceptsExact(entry, guess) {
 }
 
 /**
+ * An adjective is recognised by its listed forms: the dictionary gives an adjective only
+ * its genders (RATNA, RATNE, RATNO) and the short masculine (CENTRALAN, CRN), while every
+ * noun also has a case form that does not fit this pattern (REKLAMOM, MAČKAMA).
+ */
+function isAdjective(entry) {
+  const s = normalize(entry.s);
+  if (!entry.acc || !entry.acc.length || !/^[A-Z]+[AEIO]$/.test(s)) return false;
+  const base = s.slice(0, -1);
+  const short = base.slice(0, -1) + 'A' + base.slice(-1);
+  return entry.acc.map(normalize).every((a) => a === base || a === short || (a.slice(0, -1) === base && /[AEIO]$/.test(a)));
+}
+
+/**
  * Exact match with the solution or a listed form, or a forgiving match with the solution
  * itself: a spelling variant always, a wrong ending only when the entry lists no forms
  * (`acc` comes from the dictionary and already holds every case, number and gender).
- * A guess that is exactly another answer of the same puzzle is never absorbed.
+ * For an adjective the noun it is derived from is right too (RAT for RATNI), unless that
+ * noun is a clue on the board. A guess that is exactly another answer of the same puzzle
+ * is never absorbed.
  */
 function accepts(puzzle, entry, guess) {
   if (acceptsExact(entry, guess)) return true;
   const others = [puzzle.final, ...puzzle.cols].filter((e) => e !== entry);
   if (others.some((e) => acceptsExact(e, guess))) return false;
-  return looseMatch(guess, normalize(entry.s), { grammar: !(entry.acc && entry.acc.length) });
+  const answer = normalize(entry.s);
+  if (looseMatch(guess, answer, { grammar: !(entry.acc && entry.acc.length) })) return true;
+  if (!isAdjective(entry) || !isRootOfAdjective(guess, answer)) return false;
+  return !puzzle.cols.some((c) => c.f.some((f) => normalize(f) === guess));
 }
 
 /** True when every field of every column is open; then attempts are no longer rationed. */

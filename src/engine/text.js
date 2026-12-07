@@ -62,6 +62,35 @@ export function looseMatch(guess, answer, { grammar = false } = {}) {
   return (Math.min(a.length, b.length) >= 5 && sameButEnding(a, b)) || fleetingA(a, b);
 }
 
+/** Nouns an adjective is built from irregularly, by normalized adjective stem (no final vowel). */
+const IRREGULAR_ROOTS = { VOJN: 'VOJSK', POSLOVN: 'POSA', DRUSTVEN: 'DRUSTV' };
+
+/** The stem's last consonant softens before the suffix: RUKA/RUČNI, KNJIGA/KNJIŽNI, VAZDUH/VAZDUŠNI. */
+const SOFTENED = { K: 'C', G: 'Z', H: 'S' };
+const soften = (s) => s.slice(0, -1) + (SOFTENED[s.slice(-1)] || s.slice(-1));
+
+/**
+ * True when `guess` is the noun the adjective is derived from, in the nominative or with
+ * another one-vowel ending: RAT/RATNI, MORE/MORSKI, DRŽAVA/DRŽAVNA, MUZIKA/MUZIČKI,
+ * RUKA/RUČNI, KINA/KINESKI. Both arguments are normalized. The noun stem must have 3+
+ * letters. The caller decides whether the answer is an adjective at all; this function
+ * would also take MAČ for MAČKA.
+ */
+export function isRootOfAdjective(guess, adjective) {
+  if (!/[AEIO]$/.test(adjective)) return false;
+  const base = adjective.slice(0, -1);
+  const roots = [];
+  if (/[^AEIOU]N$/.test(base)) roots.push(base.slice(0, -1));   // RATN-I, RUCN-A
+  if (/[OE]VN$/.test(base)) roots.push(base.slice(0, -3));       // VRH-OVNI, KNJIZ-EVNA
+  // 4+ letters here: with 3 the rule takes BAKA for BAČKA and GRČ for GRČKI
+  if (/.{3}CK$/.test(base)) roots.push(base.slice(0, -1));       // MUZIC-KI
+  else if (/SK$/.test(base)) roots.push(base.slice(0, -2));      // GRAD-SKI, HEMIJ-SKA
+  if (/ESK$/.test(base)) roots.push(base.slice(0, -3));          // KIN-ESKI, NEB-ESKA
+  if (IRREGULAR_ROOTS[base]) roots.push(IRREGULAR_ROOTS[base]);
+  const stems = [guess, guess.replace(/[AEIOU]$/, '')].filter((s) => s.length >= 3 && !s.includes(' ')).map(soften);
+  return roots.some((r) => r.length >= 3 && stems.includes(soften(r)));
+}
+
 /** Keyboard key → letter of the Serbian Latin alphabet, as shown on tiles. */
 export function keyToLetter(key) {
   if (!key || key.length !== 1) return null;

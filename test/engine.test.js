@@ -7,7 +7,7 @@ import * as kz from '../src/engine/kozna.js';
 import * as as from '../src/engine/asocijacije.js';
 import * as stats from '../src/engine/stats.js';
 import { grade, totalOf, MAX_TOTAL, maxesOf, maxTotalOf, gameMax, percent } from '../src/engine/rules.js';
-import { normalize } from '../src/engine/text.js';
+import { isRootOfAdjective, normalize } from '../src/engine/text.js';
 import { makeStorage, memoryStore } from '../src/engine/storage.js';
 import { dayNumber, LAUNCH, dateOfDay, dani } from '../src/engine/day.js';
 import { SAMPLE_PUZZLE } from '../src/puzzles/sample.js';
@@ -164,6 +164,35 @@ test('asocijacije: matching and worth', () => {
   assert.equal(as.finalWorth(open, [1, 1, 0, 0]), 7 + 7 + 7);
   assert.equal(as.finalWorth(open.map((r) => r.map(() => 1)), [0, 0, 0, 0]), 7 + 4 * 3);
   assert.equal(as.finalWorth([[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], [0, 0, 0, 0]), 34, 'TV maximum: final after one field');
+});
+
+test('asocijacije: the noun behind an adjective solution is accepted', () => {
+  const col = (s, acc, f = ['A1', 'A2', 'A3', 'A4']) => ({ f, s, ...(acc ? { acc } : {}) });
+  const A = {
+    cols: [
+      col('RATNI', ['RATNA', 'RATNE', 'RATNO'], ['BUBNJEVI', 'PLEN', 'POKLIČ', 'SUKOB']),
+      col('RUČNA', ['RUČNE', 'RUČNI', 'RUČNO']),
+      col('MAČKA', ['MAČAKA', 'MAČCI', 'MAČKAMA', 'MAČKE', 'MAČKI', 'MAČKO', 'MAČKOM', 'MAČKU']),
+      col('MUZIČKA', ['MUZIČKE', 'MUZIČKI', 'MUZIČKO'], ['B1', 'B2', 'B3', 'MUZIKA']),
+    ],
+    final: col('MORSKI', ['MORSKA', 'MORSKE', 'MORSKO']),
+  };
+  const hit = (target, g) => as.matchTarget(A, target, g);
+  for (const g of ['rat', 'RATA', 'ratni', 'ratno']) assert.equal(hit({ kind: 'col', c: 0 }, g), 'hit', g);
+  for (const g of ['ratnik', 'ratovi', 'ra', 'rt']) assert.equal(hit({ kind: 'col', c: 0 }, g), 'miss', g);
+  assert.equal(hit({ kind: 'col', c: 1 }, 'ruka'), 'hit', 'softened consonant: RUKA / RUČNA');
+  assert.equal(hit({ kind: 'col', c: 1 }, 'rat'), 'miss', 'the noun counts only in its own column');
+  assert.equal(hit({ kind: 'col', c: 2 }, 'mač'), 'miss', 'a noun solution has no root rule');
+  assert.equal(hit({ kind: 'col', c: 3 }, 'muzika'), 'miss', 'a clue on the board is never an answer');
+  assert.equal(hit({ kind: 'col', c: 3 }, 'muzike'), 'hit');
+  assert.equal(hit({ kind: 'final' }, 'more'), 'hit');
+  assert.equal(hit({ kind: 'final' }, 'rat'), 'miss');
+  const pairs = [['DRZAVA', 'DRZAVNI'], ['GRAD', 'GRADSKI'], ['HEMIJA', 'HEMIJSKA'], ['VAZDUH', 'VAZDUSNI'], ['KRUG', 'KRUZNA'],
+    ['KINA', 'KINESKI'], ['NEBO', 'NEBESKA'], ['VRH', 'VRHOVNI'], ['VOJSKA', 'VOJNI'], ['POSAO', 'POSLOVNA'], ['DRUSTVO', 'DRUSTVENA']];
+  for (const [noun, adj] of pairs) assert.ok(isRootOfAdjective(noun, adj), `${noun} / ${adj}`);
+  for (const [noun, adj] of [['BAKA', 'BACKA'], ['GRC', 'GRCKI'], ['CRV', 'CRVENA'], ['ISKRE', 'ISKRENA'], ['RATN', 'RATNI'], ['GRADS', 'GRADSKI']]) {
+    assert.ok(!isRootOfAdjective(noun, adj), `${noun} / ${adj}`);
+  }
 });
 
 test('normalize', () => {
