@@ -7,7 +7,8 @@
 //   node tools/asocijacije-import.mjs            report + write data/raw/asoc-candidates.json
 //   node tools/asocijacije-import.mjs --write    also rebuild the bank, data/asocijacije/tv-NN.json
 //
-// A candidate is kept only when it fits the game as it is: every clue <= 14 and every solution
+// Known transcription mistakes are corrected first (FIXES). A candidate is kept only when it fits
+// the game as it is: every clue <= 14 and every solution
 // <= 12 characters, letters / single spaces / hyphens only, and it passes the bank validator on
 // its own. `acc` (other accepted forms) is filled from srLex: every case and number of a
 // one-word solution, the joined spelling of a multi-word one, and the surname of a person.
@@ -51,6 +52,34 @@ export function parseEpisode(text, id) {
       const col = cur.cols[KEY[m[1]]];
       if (m[2]) col.f[+m[2] - 1] = val; else col.s = val;
     }
+  }
+  return puzzles;
+}
+
+/**
+ * Corrections to the transcription itself, by puzzle (`src`) and column letter. `was` is the
+ * column solution as the source has it; `f` replaces the four clues, `s` the solution.
+ */
+export const FIXES = {
+  // B carries the clues of SLOJ (6422/1) under TRIJUMF; these are the show's clues for TRIJUMF elsewhere
+  '6390/1': { col: 'B', was: 'TRIJUMF', f: ['SLAVLJE', 'POBEDA', 'KAPIJA', 'NADMOĆ'] },
+  // NJIVA, ORANJE, ČELO, PRVA under the final MARIJANA (Marijanska brazda)
+  '6024/1': { col: 'B', was: 'ZVEZDA', s: 'BRAZDA' },
+  // KASA, BANKA, ŠALTER, DRŽAVNA: BLAGAJNA in 6405/2, and what links to the final KARTA
+  '5913/1': { col: 'B', was: 'LUTRIJA', s: 'BLAGAJNA' },
+  // ZMIJA, ORNAMENT, MRAZ, PROZORI under the final UKRAS
+  '5793/2': { col: 'C', was: 'ŠVABA', s: 'ŠARA' },
+};
+
+/** Applies FIXES in place; a fix whose `was` no longer matches the source is an error. */
+export function applyFixes(puzzles, fixes = FIXES) {
+  for (const p of puzzles) {
+    const fix = fixes[p.src];
+    if (!fix) continue;
+    const c = p.cols['ABCD'.indexOf(fix.col)];
+    if (c.s !== fix.was) throw new Error(`fix for ${p.src} column ${fix.col}: the source has "${c.s}", not "${fix.was}"`);
+    if (fix.f) c.f = [...fix.f];
+    if (fix.s) c.s = fix.s;
   }
   return puzzles;
 }
@@ -138,7 +167,7 @@ function loadWords(...names) {
 
 async function main() {
   const files = fs.readdirSync(SRC_DIR).filter((f) => f.endsWith('.txt')).sort();
-  const raw = files.flatMap((f) => parseEpisode(fs.readFileSync(path.join(SRC_DIR, f), 'utf8'), f.replace(/^s|a?\.txt$/g, '')));
+  const raw = applyFixes(files.flatMap((f) => parseEpisode(fs.readFileSync(path.join(SRC_DIR, f), 'utf8'), f.replace(/^s|a?\.txt$/g, ''))));
   const reasons = {};
   let fit = raw.filter((p) => { const r = unfit(p); if (r) reasons[r] = (reasons[r] || 0) + 1; return !r; });
   console.log(`parsed ${raw.length} puzzles from ${files.length} episodes; fit ${fit.length}; rejected`, reasons);

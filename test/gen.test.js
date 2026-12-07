@@ -7,6 +7,7 @@ import { solve } from '../src/engine/mojbroj.js';
 import { generateSkocko } from '../tools/skocko-gen.mjs';
 import { loadBank, validateBank, generateKoZnaZna, repeatHorizon, makeDealer, isYearQuestion, YEAR_EVERY, FROZEN_THROUGH, HORIZON } from '../tools/kozna-gen.mjs';
 import { loadBank as loadAsocBank, validateBank as validateAsocBank, generateAsocijacije, repeatHorizon as asocHorizon, makeDealer as makeAsocDealer, MAX_CLUE_LENGTH, MAX_SOLUTION_LENGTH, MAX_SOLUTION_REUSE } from '../tools/asocijacije-gen.mjs';
+import { FIXES, applyFixes } from '../tools/asocijacije-import.mjs';
 import { matchGuess } from '../src/engine/asocijacije.js';
 import { normalize } from '../src/engine/text.js';
 import { SYMBOLS } from '../src/engine/skocko.js';
@@ -194,6 +195,20 @@ test('asocijacije bank is valid and the validator catches broken puzzles', () =>
   assert.ok(validateAsocBank([good, clone()]).some((e) => /duplicate final solution|duplicate puzzle/.test(e)));
   const reuse = Array.from({ length: MAX_SOLUTION_REUSE + 1 }, (_, i) => { const c = clone(); c.final.s = 'FINAL' + 'ABCDEFGH'[i]; c.cols[1].f[0] = 'DRUGI' + i; c.cols[0].s = 'ISTO'; return c; });
   assert.ok(validateAsocBank(reuse).some((e) => e.includes(`"ISTO" used ${MAX_SOLUTION_REUSE + 1} times`)));
+});
+
+test('asocijacije bank carries every transcription fix of the importer', () => {
+  const bank = loadAsocBank();
+  for (const [src, fix] of Object.entries(FIXES)) {
+    const p = bank.find((x) => x.src === src);
+    if (!p) continue; // not selected for the bank
+    const c = p.cols['ABCD'.indexOf(fix.col)];
+    if (fix.s) assert.equal(c.s, fix.s, src);
+    if (fix.f) assert.deepEqual(c.f, fix.f, src);
+  }
+  const raw = [{ src: '6024/1', cols: [{}, { f: ['NJIVA', 'ORANJE', 'ČELO', 'PRVA'], s: 'ZVEZDA' }, {}, {}] }];
+  assert.equal(applyFixes(raw)[0].cols[1].s, 'BRAZDA');
+  assert.throws(() => applyFixes(raw), /the source has "BRAZDA"/, 'a fix that no longer matches the source is reported');
 });
 
 test('asocijacije dealer is deterministic and has no repeats before the horizon', () => {
