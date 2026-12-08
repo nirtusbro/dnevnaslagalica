@@ -27,7 +27,11 @@ function releaseKeyboard() {
   if (el && document.activeElement === el) el.blur();
 }
 
-/** The answer box, rendered inside the field being guessed. Enter or ✓ submits, Escape cancels. */
+/**
+ * The answer box, rendered inside the field being guessed. Enter or ✓ submits, Escape cancels.
+ * Autocorrect is off: a phone otherwise swaps the typed word for its own suggestion on submit,
+ * and the answer that gets checked is not the one the player saw.
+ */
 const Inline = ({ value, onChange, onSubmit, onCancel, label }) => {
   const ref = useRef(null);
   useEffect(() => { try { ref.current && ref.current.focus(); } catch (e) { /* ignore */ } }, []);
@@ -35,7 +39,7 @@ const Inline = ({ value, onChange, onSubmit, onCancel, label }) => {
     <div style={{ display: 'flex', gap: 6, width: '100%', minWidth: 0, flex: 1, alignItems: 'stretch', padding: 4, boxSizing: 'border-box' }} onClick={(e) => e.stopPropagation()}>
       <input ref={ref} className="input inline" value={value} onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onSubmit(); } else if (e.key === 'Escape') onCancel(); }}
-        placeholder="Rešenje" aria-label={label} autoComplete="off" autoCapitalize="characters" spellCheck={false} enterKeyHint="done" />
+        placeholder="Rešenje" aria-label={label} autoComplete="off" autoCorrect="off" autoCapitalize="characters" spellCheck={false} enterKeyHint="done" />
       <button className="inline-ok" onClick={onSubmit} aria-label="Potvrdi" style={{ background: YS.bg, boxShadow: YS.sh, color: N }}>✓</button>
     </div>
   );
