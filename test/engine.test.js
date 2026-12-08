@@ -195,19 +195,21 @@ test('asocijacije: the noun behind an adjective solution is accepted', () => {
   }
 });
 
-test('asocijacije: Đ typed as DJ, as a plain D or in Cyrillic', () => {
+test('asocijacije: Đ typed as DJ or in Cyrillic, never as a plain D', () => {
   const col = (s, acc) => ({ f: ['A1', 'A2', 'A3', 'A4'], s, ...(acc ? { acc } : {}) });
   const A = {
     cols: [col('VAĐENJE', ['VAĐENJA', 'VAĐENJEM', 'VAĐENJIMA', 'VAĐENJU']), col('LAĐA'), col('LADA'), col('MEĐA', ['MEĐE'])],
     final: col('KROMPIR'),
   };
   const hit = (c, g) => as.matchTarget(A, { kind: 'col', c }, g);
-  for (const g of ['vađenje', 'VADJENJE', 'vadenje', 'ВАЂЕЊЕ', 'vađenju', 'VADENJU', 'vaðenje']) assert.equal(hit(0, g), 'hit', g);
-  for (const g of ['vadenj', 'vodenje', 'vajenje']) assert.equal(hit(0, g), 'miss', g);
-  assert.equal(hit(1, 'lada'), 'miss', 'a plain D never takes over another answer');
+  for (const g of ['vađenje', 'VADJENJE', 'ВАЂЕЊЕ', 'vađenju', 'VADJENJU', 'vaðenje']) assert.equal(hit(0, g), 'hit', g);
+  for (const g of ['vadenje', 'VADENJU', 'vodenje', 'vajenje']) assert.equal(hit(0, g), 'miss', g);
+  assert.equal(hit(1, 'lada'), 'miss');
+  assert.equal(hit(1, 'ladja'), 'hit');
   assert.equal(hit(2, 'lada'), 'hit');
   assert.equal(hit(2, 'lađa'), 'miss');
-  assert.equal(hit(3, 'mede'), 'hit');
+  assert.equal(hit(3, 'mede'), 'miss');
+  assert.equal(hit(3, 'medje'), 'hit');
 });
 
 test('normalize', () => {

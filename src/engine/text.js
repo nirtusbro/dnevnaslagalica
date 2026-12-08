@@ -26,14 +26,6 @@ export function normalize(s) {
     .trim();
 }
 
-/**
- * A normalized answer as typed by someone who writes Đ as a plain D (VADENJE for VAĐENJE):
- * every DJ becomes D. Compare two answers in this form only after the exact forms failed.
- */
-export function plainD(s) {
-  return s.replace(/DJ/g, 'D');
-}
-
 const VOWEL = /[AEIOU]/;
 
 /** Spelling-insensitive form: no spaces, FIJAT = FIAT, doubled letters collapsed. */
