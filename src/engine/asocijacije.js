@@ -1,6 +1,6 @@
 // Asocijacije: four columns of four clues, each column has a solution, and the four
 // column solutions point to the final answer.
-import { isRootOfAdjective, looseMatch, normalize } from './text.js';
+import { isRootOfAdjective, looseMatch, normalize, plainD } from './text.js';
 
 // TV rule: a solved column is worth 3 + 1 per unopened field in it; the final answer is
 // worth 7 + the value of every column not yet solved. Maximum 34 (final after one field).
@@ -45,6 +45,7 @@ function isAdjective(entry) {
  * Exact match with the solution or a listed form, or a forgiving match with the solution
  * itself: a spelling variant always, a wrong ending only when the entry lists no forms
  * (`acc` comes from the dictionary and already holds every case, number and gender).
+ * Đ may be typed as DJ or as a plain D (VADJENJE and VADENJE for VAĐENJE), in any form.
  * For an adjective the noun it is derived from is right too (RAT for RATNI), unless that
  * noun is a clue on the board. A guess that is exactly another answer of the same puzzle
  * is never absorbed.
@@ -54,6 +55,8 @@ function accepts(puzzle, entry, guess) {
   const others = [puzzle.final, ...puzzle.cols].filter((e) => e !== entry);
   if (others.some((e) => acceptsExact(e, guess))) return false;
   const answer = normalize(entry.s);
+  const bare = plainD(guess);
+  if (answers(entry).some((a) => a.includes('DJ') && plainD(a) === bare)) return true;
   if (looseMatch(guess, answer, { grammar: !(entry.acc && entry.acc.length) })) return true;
   if (!isAdjective(entry) || !isRootOfAdjective(guess, answer)) return false;
   return !puzzle.cols.some((c) => c.f.some((f) => normalize(f) === guess));

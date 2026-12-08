@@ -148,6 +148,9 @@ test('ko zna zna bank is valid and the dealer rations year questions without rep
 /** Strip diacritics the way a player typing on a plain keyboard would (Đ → DJ, Č → C…). */
 const plain = (s) => s.replace(/Đ/g, 'DJ').replace(/đ/g, 'dj').replace(/[ČĆ]/g, 'C').replace(/[čć]/g, 'c').replace(/Š/g, 'S').replace(/š/g, 's').replace(/Ž/g, 'Z').replace(/ž/g, 'z');
 
+/** Đ typed as a plain D, the other diacritics dropped too (VADENJE for VAĐENJE). */
+const bare = (s) => plain(s.replace(/Đ/g, 'D').replace(/đ/g, 'd'));
+
 /** Every column solution, every acc form and the final must be matched by the engine, with and without diacritics. */
 function checkAsocijacije(a, label) {
   assert.equal(a.cols.length, 4, label);
@@ -155,12 +158,12 @@ function checkAsocijacije(a, label) {
   const none = [0, 0, 0, 0];
   a.cols.forEach((c, i) => {
     assert.equal(c.f.length, 4, label);
-    for (const g of [c.s, plain(c.s), c.s.toLowerCase(), ...(c.acc || []), ...(c.acc || []).map(plain)]) {
+    for (const g of [c.s, plain(c.s), bare(c.s), c.s.toLowerCase(), ...(c.acc || []), ...(c.acc || []).map(plain), ...(c.acc || []).map(bare)]) {
       assert.deepEqual(matchGuess(a, g, none), { kind: 'column', col: i }, `${label} column ${c.L} guess "${g}"`);
     }
     for (const f of c.f) assert.equal(matchGuess(a, f, none).kind, 'miss', `${label} clue "${f}" must not be an answer`);
   });
-  for (const g of [a.final.s, plain(a.final.s), a.final.s.toLowerCase(), ...(a.final.acc || []), ...(a.final.acc || []).map(plain)]) {
+  for (const g of [a.final.s, plain(a.final.s), bare(a.final.s), a.final.s.toLowerCase(), ...(a.final.acc || []), ...(a.final.acc || []).map(plain), ...(a.final.acc || []).map(bare)]) {
     assert.deepEqual(matchGuess(a, g, none), { kind: 'final' }, `${label} final guess "${g}"`);
   }
 }

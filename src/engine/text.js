@@ -1,21 +1,37 @@
 // Text normalisation shared by Slagalica and Asocijacije answers.
 
+/** Serbian Cyrillic, upper-case → the same diacritic-free Latin the rest of `normalize` produces. */
+const CYRILLIC = {
+  А: 'A', Б: 'B', В: 'V', Г: 'G', Д: 'D', Ђ: 'DJ', Е: 'E', Ж: 'Z', З: 'Z', И: 'I', Ј: 'J', К: 'K', Л: 'L', Љ: 'LJ', М: 'M',
+  Н: 'N', Њ: 'NJ', О: 'O', П: 'P', Р: 'R', С: 'S', Т: 'T', Ћ: 'C', У: 'U', Ф: 'F', Х: 'H', Ц: 'C', Ч: 'C', Џ: 'DZ', Ш: 'S',
+};
+
 /**
- * Upper-case, strip diacritics (Č/Ć→C, Š→S, Ž→Z, Đ→DJ), drop anything that is not
- * A–Z or space, collapse whitespace. Both the player's input and the accepted
- * answers go through this, so "noć", "NOC" and "Noć " all match.
+ * Upper-case, strip diacritics (Č/Ć→C, Š→S, Ž→Z, Đ→DJ), transliterate Cyrillic, drop
+ * anything that is not A–Z or space, collapse whitespace. Both the player's input and the
+ * accepted answers go through this, so "noć", "NOC", "ноћ" and "Noć " all match.
+ * Ð and Ɖ look exactly like Đ and sit next to it on a phone's long-press menu.
  */
 export function normalize(s) {
   return (s || '')
     .toUpperCase()
+    .replace(/[\u0400-\u04FF]/g, (ch) => CYRILLIC[ch] ?? '')
     .replace(/[ČĆ]/g, 'C')
     .replace(/Š/g, 'S')
     .replace(/Ž/g, 'Z')
-    .replace(/Đ/g, 'DJ')
+    .replace(/[ĐÐƉ]/g, 'DJ')
     .replace(/DŽ/g, 'DZ')
     .replace(/[^A-Z ]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * A normalized answer as typed by someone who writes Đ as a plain D (VADENJE for VAĐENJE):
+ * every DJ becomes D. Compare two answers in this form only after the exact forms failed.
+ */
+export function plainD(s) {
+  return s.replace(/DJ/g, 'D');
 }
 
 const VOWEL = /[AEIOU]/;

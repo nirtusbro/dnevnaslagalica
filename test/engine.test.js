@@ -195,9 +195,27 @@ test('asocijacije: the noun behind an adjective solution is accepted', () => {
   }
 });
 
+test('asocijacije: Đ typed as DJ, as a plain D or in Cyrillic', () => {
+  const col = (s, acc) => ({ f: ['A1', 'A2', 'A3', 'A4'], s, ...(acc ? { acc } : {}) });
+  const A = {
+    cols: [col('VAĐENJE', ['VAĐENJA', 'VAĐENJEM', 'VAĐENJIMA', 'VAĐENJU']), col('LAĐA'), col('LADA'), col('MEĐA', ['MEĐE'])],
+    final: col('KROMPIR'),
+  };
+  const hit = (c, g) => as.matchTarget(A, { kind: 'col', c }, g);
+  for (const g of ['vađenje', 'VADJENJE', 'vadenje', 'ВАЂЕЊЕ', 'vađenju', 'VADENJU', 'vaðenje']) assert.equal(hit(0, g), 'hit', g);
+  for (const g of ['vadenj', 'vodenje', 'vajenje']) assert.equal(hit(0, g), 'miss', g);
+  assert.equal(hit(1, 'lada'), 'miss', 'a plain D never takes over another answer');
+  assert.equal(hit(2, 'lada'), 'hit');
+  assert.equal(hit(2, 'lađa'), 'miss');
+  assert.equal(hit(3, 'mede'), 'hit');
+});
+
 test('normalize', () => {
   assert.equal(normalize('Đorđe Čavić-Šić ž'), 'DJORDJE CAVICSIC Z');
   assert.equal(normalize('  more   mora '), 'MORE MORA');
+  assert.equal(normalize('вађење'), 'VADJENJE', 'Cyrillic input');
+  assert.equal(normalize('Љубав, џеп и ћуп'), 'LJUBAV DZEP I CUP');
+  assert.equal(normalize('VAÐENJE'), 'VADJENJE', 'eth looks like Đ');
 });
 
 test('grades and totals', () => {
