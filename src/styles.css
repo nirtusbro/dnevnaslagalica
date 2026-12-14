@@ -234,3 +234,27 @@ a:hover { color: var(--white); }
 .btn-cta-phone { border-radius: 20px; min-height: 64px; padding: 6px 16px; box-shadow: inset 0 3px 0 #fbe6b4, inset 0 -5px 0 #7a5222, inset 0 0 0 2px #9a6a30, 0 0 0 3px var(--edge), 5px 6px 0 var(--drop); }
 .btn-cta-phone span { font-size: clamp(28px, 9cqw, 40px); text-align: center; }
 .link-btn-phone { appearance: none; -webkit-appearance: none; background: none; border: none; box-shadow: none; min-height: 44px; padding: 0 14px; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; text-shadow: 2px 2px 0 oklch(0.1 0.06 272); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; animation: fadeIn .5s .4s both; }
+
+/* ---------- Donation appeal (Barič) ---------- */
+.donate-bar { appearance: none; -webkit-appearance: none; display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 6px 8px 6px 14px; border: 2px solid var(--frame); border-radius: 99px; background: var(--well-bg); box-shadow: 0 0 0 2px var(--edge), 3px 4px 0 var(--drop); color: var(--white); font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: clamp(15px, 1.8cqw, 21px); text-shadow: 2px 2px 0 oklch(0.1 0.06 272); animation: fadeIn .5s .4s both; transition: transform .1s, filter .15s; }
+.donate-bar:hover { filter: brightness(1.15); }
+.donate-bar:active { transform: translate(2px, 3px); }
+.donate-bar-phone { width: 100%; font-size: 14px; }
+.donate-heart { color: #ff5a5f; font-size: 1.25em; line-height: 1; }
+.donate-go { padding: 5px 12px; border-radius: 99px; background: var(--yellow-grad); color: oklch(0.16 0.09 270); text-shadow: none; text-transform: uppercase; font-weight: 900; font-size: .85em; letter-spacing: .05em; white-space: nowrap; }
+.donate-back { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; overflow: auto; background: oklch(0.08 0.05 270 / .78); animation: fadeIn .2s both; }
+.donate-modal { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 18px 18px; border-radius: 12px; border: 4px solid var(--frame); background: var(--panel-grad); box-shadow: 0 0 0 2px var(--edge), inset 0 0 0 2px var(--edge); color: var(--white); font-family: 'Archivo', Arial, sans-serif; text-align: center; }
+.donate-modal h2 { margin: 0; font-weight: 900; font-style: italic; font-size: 26px; line-height: 1; text-transform: uppercase; color: #f7c62a; }
+.donate-modal p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.donate-modal img { display: block; width: 200px; height: 200px; border-radius: 8px; background: #fff; }
+.donate-modal .donate-note { font-size: 13px; color: var(--soft); }
+.donate-modal dl { width: 100%; margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--well-bg); text-align: left; font-size: 14px; }
+.donate-modal dl div { display: flex; gap: 10px; }
+.donate-modal dt { flex: 0 0 68px; font-weight: 700; color: var(--soft); }
+.donate-modal dd { margin: 0; font-weight: 800; }
+.donate-acc { font-variant-numeric: tabular-nums; user-select: all; }
+.donate-acc span { font-weight: 600; color: var(--soft); user-select: none; }
+.donate-actions { width: 100%; display: flex; gap: 10px; }
+.donate-actions button { flex: 1; min-height: 46px; border-radius: 8px; font-family: inherit; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.donate-copy { border: none; background: var(--gold-grad); color: var(--ink); box-shadow: inset 0 2px 0 #fbe6b4, inset 0 -3px 0 #7a5222, 0 0 0 2px var(--edge); }
+.donate-close { flex: 0 0 auto !important; padding: 0 16px; border: 2px solid var(--frame); background: transparent; color: var(--white); }

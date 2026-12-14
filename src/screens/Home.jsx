@@ -2,6 +2,7 @@ import React from 'react';
 import { GAMES, GRADES, totalOf, maxesOf, maxTotalOf } from '../engine/rules.js';
 import { pad3, longDate, dateOfDay, secondsToMidnight, hms, dani } from '../engine/day.js';
 import { summarize } from '../engine/stats.js';
+import Donate from '../components/Donate.jsx';
 
 const EDGE = 'oklch(0.17 0.1 270)';
 const RIM = '0 0 0 2px ' + EDGE + ',inset 0 0 0 2px ' + EDGE;
@@ -101,6 +102,7 @@ function HomeWide({ m, nav }) {
         </div>
       </div>
       <button className="link-btn" onClick={nav.archive} style={{ appearance: 'none', WebkitAppearance: 'none', background: 'transparent', border: 0, boxShadow: 'none', padding: '8px 14px', fontFamily: "'Archivo', Arial, sans-serif", fontWeight: 800, fontSize: 'clamp(14px,1.6cqw,18px)', textTransform: 'uppercase', letterSpacing: '.06em', textShadow: '2px 2px 0 oklch(0.1 0.06 272)', textDecoration: 'underline', textUnderlineOffset: 5, textDecorationThickness: 2, animation: 'fadeIn .5s .4s both' }}>Arhiva prethodnih izazova</button>
+      <Donate />
       <button className="reset-link" onClick={() => { if (window.confirm('Obrisati sav sačuvani napredak i statistiku?')) nav.reset(); }}>Obriši napredak</button>
     </div>
   );
@@ -153,8 +155,9 @@ function HomePhone({ m, nav }) {
           </div>
         </div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <div className="col" style={{ alignItems: 'center', gap: 6 }}>
         <button className="link-btn link-btn-phone" onClick={nav.archive}>Arhiva prethodnih izazova</button>
+        <Donate phone />
       </div>
     </div>
   );
