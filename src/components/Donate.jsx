@@ -7,9 +7,18 @@ import { createPortal } from 'react-dom';
  * one the Red Cross published. Remove the banner from Home.jsx when the appeal is over.
  */
 const ACCOUNT = '205-32824-71';
+// The appeal opens by itself on the first visit to the home screen, once per browser.
+const SEEN_KEY = 'dnevna-slagalica:baric-seen:v1';
+function firstVisit() {
+  try { return !localStorage.getItem(SEEN_KEY); } catch (e) { return false; }
+}
 
 export default function Donate({ phone }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(firstVisit);
+  useEffect(() => {
+    if (!open) return;
+    try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* ignore */ }
+  }, [open]);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
