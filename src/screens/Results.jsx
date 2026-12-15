@@ -8,12 +8,9 @@ import { revealOf, RevealHead, KzList } from './Between.jsx';
 
 const reviewable = (s, i) => s.scores[i] != null && !!s.reveals[i];
 
-/** "Vežba · #012" for a past challenge played from the archive, plain "Vežba" otherwise. */
-export const practiceLabel = (s) => 'Vežba' + (s.practiceDay >= 1 && s.practiceDay < s.day ? ' · #' + pad3(s.practiceDay) : '');
-
 /** What happened in one game: the same reveal as between games, with a full question list for Ko zna zna. */
 function GameReview({ s, gi, go, close }) {
-  const R0 = revealOf(s, gi, { full: true });
+  const R0 = revealOf(s, gi);
   const rd = s.reveals[gi] || {};
   const step = (d) => { for (let j = gi + d; j >= 0 && j < GAMES.length; j += d) if (reviewable(s, j)) return j; return null; };
   const prev = step(-1), next = step(1);
@@ -66,7 +63,7 @@ export default function Results({ s, nav, now }) {
       {open != null ? <GameReview s={s} gi={open} go={setOpen} close={() => setOpen(null)} /> : <Panel style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(18px,5cqw,30px)', display: 'flex', flexDirection: 'column', gap: 'clamp(18px,4.4cqw,24px)', animation: 'rise .4s both' }}>
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>{!seen.current && confetti.map((q, i) => <span key={i} style={{ position: 'absolute', left: q.left, top: 0, width: q.sz, height: q.sz, borderRadius: 1, background: q.c, opacity: 0, animation: 'confetti 1.8s cubic-bezier(.3,.6,.5,1) both', animationDelay: q.d + 'ms' }} />)}</div>
         <div className="col" style={{ position: 'relative', alignItems: 'center', gap: 6, textAlign: 'center' }}>
-          <Kicker>{s.practice ? practiceLabel(s) : 'Dnevna Slagalica #' + pad3(s.day) + ' · ' + d.getDate() + '. ' + MONTHS[d.getMonth()]}</Kicker>
+          <Kicker>{s.practice ? 'Vežba' : 'Dnevna Slagalica #' + pad3(s.day) + ' · ' + d.getDate() + '. ' + MONTHS[d.getMonth()]}</Kicker>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(84px,24cqw,128px)', lineHeight: .95, letterSpacing: '-.03em', color: Y }}>{seen.current ? total : <CountUp to={total} dur={1300} />}</span><span style={{ fontWeight: 800, fontSize: 'clamp(18px,4.6cqw,22px)', color: I2 }}>/ {MAX_TOTAL}</span></div>
           <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(18px,4.6cqw,22px)', textTransform: 'uppercase' }}>{remarkFor(total, MAX_TOTAL)}</span>
         </div>

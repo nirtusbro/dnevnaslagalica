@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { generateSlagalica, spellable, rng, topWords, TOP_WORDS } from '../tools/slagalica-gen.mjs';
+import { generateSlagalica, spellable, rng } from '../tools/slagalica-gen.mjs';
 import { generateMojBroj, MID, BIG } from '../tools/mojbroj-gen.mjs';
 import { solve } from '../src/engine/mojbroj.js';
 import { generateSkocko } from '../tools/skocko-gen.mjs';
@@ -58,20 +58,6 @@ test('generator is deterministic and produces a valid puzzle', () => {
   assert.ok(g1.words.includes(g1.spine));
   assert.ok(DICT.map((w) => w.toUpperCase()).includes(g1.best), 'best comes from the core list');
   assert.ok(!g1.words.includes('ZZZZZ'));
-  // top: the other long core words for the reveal, longest first, never the set word or an extended word
-  assert.ok(g1.top.length > 0);
-  assert.ok(!g1.top.includes(g1.best));
-  const core = DICT.map((w) => w.toUpperCase());
-  for (const w of g1.top) assert.ok(core.includes(w) && g1.words.includes(w), w);
-  for (let i = 1; i < g1.top.length; i++) assert.ok(letterCount(g1.top[i - 1]) >= letterCount(g1.top[i]));
-  assert.deepEqual(topWords(['krava', 'kravata', 'rak'], 'kravata'), ['KRAVA', 'RAK']);
-  assert.deepEqual(topWords(['krava', 'kravata', 'rak'], 'KRAVATA', new Set(['RAK'])), ['RAK'], 'only words the day accepts');
-  // a length is listed whole or not at all: within the limit while it fits, past it only up to the minimum
-  const LIST = ['kravata', 'krasta', 'ostava', 'oktava', 'krava', 'traka', 'vrana', 'rak', 'sat'];
-  assert.deepEqual(topWords(LIST, 'kravata', null, 4, 2), ['KRASTA', 'OKTAVA', 'OSTAVA'], 'three more five-letter words would pass the limit');
-  assert.deepEqual(topWords(LIST, 'kravata', null, 2, 2), ['KRASTA', 'OKTAVA', 'OSTAVA'], 'the first length is kept whole even over the limit');
-  assert.deepEqual(topWords(LIST, 'kravata', null, 4, 4).length, 6, 'below the minimum the next length is added whole');
-  assert.equal(topWords(LIST, 'kravata', null, TOP_WORDS).length, 8);
   // no letter more than twice, rare letters at most once
   const counts = {};
   for (const l of g1.letters) counts[l] = (counts[l] || 0) + 1;
@@ -259,13 +245,6 @@ test('generated day files on disk are valid and consistent', () => {
     assert.ok(sl.words.includes(sl.best), f + ' best not in words');
     for (const w of sl.words) assert.ok(canSpell(w, sl.letters), f + ' ' + w);
     assert.ok(letterCount(sl.best) >= 9, f + ' best is too short');
-    if (d.slagalica) {
-      assert.ok(Array.isArray(sl.top), f + ' top list');
-      assert.ok(!sl.top.includes(sl.best), f + ' top repeats the set word');
-      const accepted = new Set(sl.words);
-      for (const w of sl.top) assert.ok(accepted.has(w), f + ' top word is not accepted: ' + w);
-      for (let i = 1; i < sl.top.length; i++) assert.ok(letterCount(sl.top[i - 1]) >= letterCount(sl.top[i]), f + ' top is not longest first');
-    }
     for (const l of sl.letters) assert.ok(/^(LJ|NJ|DŽ|[A-ZČĆŠŽĐ])$/.test(l), f + ' bad tile ' + l);
     assert.equal(sl.letters.length, 12, f);
     if (d.mojBroj) checkMojBroj(d.mojBroj, f);

@@ -59,7 +59,7 @@ export default function App() {
       : linkGi >= 0 ? 1 + Math.floor(Math.random() * (day - 1)) : 0;
     // The practice puzzle is loaded before the first render, so the real game cannot be started in between.
     Promise.all([loadPuzzle(day), past ? loadPuzzle(past) : null]).then(([puzzle, old]) => {
-      dispatch({ type: 'INIT', day, puzzle, progress: storage.loadProgress(day), history: storage.loadHistory(), practiced: storage.loadPractice() });
+      dispatch({ type: 'INIT', day, puzzle, progress: storage.loadProgress(day), history: storage.loadHistory() });
       // Dev shortcut: ?game=N opens game N (1–5) in practice mode without touching the real day.
       const m = /[?&]game=([1-5])/.exec(location.search);
       if (m) { dispatch({ type: 'PRACTICE', day, puzzle }); dispatch({ type: 'START_GAME', gi: +m[1] - 1 }); return; }
@@ -119,15 +119,6 @@ export default function App() {
     dispatch({ type: 'HISTORY', history });
     track('day_completed', dayProps(history, s.day, totalOf(s.scores)));
   }, [s.ready, s.practice, s.done, s.day, s.scores, s.history]);
-
-  // A past challenge played to the end as practice is remembered for the archive (never for the
-  // streak or the stats). A run opened on a single game leaves the other games empty and is not kept.
-  useEffect(() => {
-    if (!s.ready || !s.practice || !s.done) return;
-    const n = s.practiceDay;
-    if (!(n >= 1 && n < s.day) || s.history[n] || s.practiced[n] || s.scores.some((x) => x == null)) return;
-    dispatch({ type: 'PRACTICED', practiced: storage.recordPractice(n, s.scores, totalOf(s.scores), maxesOf(s.puzzle)) });
-  }, [s.ready, s.practice, s.done, s.practiceDay, s.day, s.scores, s.history, s.practiced, s.puzzle]);
 
   // Analytics: one event per game finished today (shows where players drop off).
   // The first snapshot after boot is only a baseline, so restored progress is not re-sent.
@@ -254,7 +245,7 @@ export default function App() {
     const stats = summarize(s.history, s.day);
     const maxes = maxesOf(s.puzzle);
     // The link's preview picture shows the tier of each game (see tools/share-cards.mjs).
-    const text = shareText(s.day, s.scores, stats.streak,shareUrl(SHARE_URL, s.scores, maxes), maxes);
+    const text = shareText(s.day, s.scores, totalOf(s.scores), stats.streak, shareUrl(SHARE_URL, s.scores, maxes), maxes);
     const done = () => toast('Rezultat je kopiran');
     const fallback = () => {
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();

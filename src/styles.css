@@ -258,17 +258,3 @@ a:hover { color: var(--white); }
 .donate-actions button { flex: 1; min-height: 46px; border-radius: 8px; font-family: inherit; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
 .donate-copy { border: none; background: var(--gold-grad); color: var(--ink); box-shadow: inset 0 2px 0 #fbe6b4, inset 0 -3px 0 #7a5222, 0 0 0 2px var(--edge); }
 .donate-close { flex: 0 0 auto !important; padding: 0 16px; border: 2px solid var(--frame); background: transparent; color: var(--white); }
-
-/* ---------- Archive calendar ---------- */
-.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-.cal-head { text-align: center; font-size: 12px; font-weight: 800; color: var(--soft); padding-bottom: 2px; }
-.cal-cell { height: clamp(44px, 11cqw, 58px); border: none; border-radius: 5px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: transparent; color: var(--soft); font-family: inherit; }
-.cal-off { opacity: .32; }
-.cal-today { box-shadow: inset 0 0 0 2px var(--yellow); gap: 3px; }
-.cal-today small { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
-.cal-day { background: oklch(0.25 0.117 262 / .55); transition: background .15s, box-shadow .15s; }
-.cal-day:hover { background: oklch(0.33 0.15 262 / .75); }
-.cal-day[aria-pressed="true"] { background: oklch(0.34 0.16 262 / .9); box-shadow: 0 0 0 2.5px var(--yellow); }
-.cal-num { font-weight: 800; font-style: italic; font-size: 16px; line-height: 1; }
-.cal-dots { display: flex; gap: 2px; }
-.cal-dots i { width: 5px; height: 5px; border-radius: 1px; }

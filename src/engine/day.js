@@ -22,27 +22,9 @@ export function startOfDay(d = new Date()) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
-/** Challenge number of a date without the lower limit: 0 and below are days before the launch. */
-export function rawDayNumber(d) {
-  return Math.round((startOfDay(d) - LAUNCH) / 864e5) + 1;
-}
-
 /** Challenge number for a date (today by default): 1 on launch day, never below 1. */
 export function dayNumber(d = new Date()) {
-  return Math.max(1, rawDayNumber(d));
-}
-
-/**
- * One calendar month as rows of seven cells, Monday first. A cell is null (padding before the 1st
- * and after the last day) or {d, n}: day of the month and its challenge number (see rawDayNumber).
- */
-export function monthGrid(year, month) {
-  const lead = (new Date(year, month, 1).getDay() + 6) % 7;
-  const count = new Date(year, month + 1, 0).getDate();
-  const cells = Array(lead).fill(null);
-  for (let d = 1; d <= count; d++) cells.push({ d, n: rawDayNumber(new Date(year, month, d)) });
-  while (cells.length % 7) cells.push(null);
-  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+  return Math.max(1, Math.round((startOfDay(d) - LAUNCH) / 864e5) + 1);
 }
 
 /** Calendar date of challenge number `n` (n = 1 is launch day). */

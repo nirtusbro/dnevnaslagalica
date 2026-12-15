@@ -1,7 +1,7 @@
 // Statistics derived from the play history: {[day]: {scores, total, maxes?}}.
 // `maxes` is the per-game maximum of that day (Slagalica's varies); older entries without it
 // fall back to the fixed maxima.
-import { GAMES, MAX_TOTAL, grade, balancedScore } from './rules.js';
+import { GAMES, MAX_TOTAL, grade } from './rules.js';
 
 const maxOf = (entry, i) => (entry.maxes && entry.maxes[i]) || GAMES[i].max;
 const maxTotalOf = (entry) => GAMES.reduce((a, g, i) => a + maxOf(entry, i), 0);
@@ -74,14 +74,11 @@ export function recentDays(history, today, n = 14) {
 /** One emoji per game, in GAMES order; printed as a header row above the grade squares. */
 const SHARE_ICONS = ['🔤', '🔢', '🙂', '❓', '🧩'];
 
-/**
- * Share card text. The number is the balanced score out of 100 (each game one fifth), not the
- * point total: the quiz alone is over half of the points, so the total says little about the day.
- */
-export function shareText(day, scores, streak, url, maxes = GAMES.map((g) => g.max)) {
+/** Share card text. */
+export function shareText(day, scores, total, streak, url, maxes = GAMES.map((g) => g.max)) {
   const sq = scores.map((x, i) => (x == null ? '⬜' : ['🟩', '🟨', '🟧', '🟥'][grade(i, x, maxes[i])])).join('');
   const dani = streak % 10 === 1 && streak % 100 !== 11 ? 'dan' : 'dana';
-  return `Dnevna Slagalica #${String(day).padStart(3, '0')}\n\n${SHARE_ICONS.join('')}\n${sq}\n${balancedScore(scores, maxes)}/100\n🔥 ${streak} ${dani}\n\n${url}`;
+  return `Dnevna Slagalica #${String(day).padStart(3, '0')}\n\n${SHARE_ICONS.join('')}\n${sq}\n${total} poena\n🔥 ${streak} ${dani}\n\n${url}`;
 }
 
 /**

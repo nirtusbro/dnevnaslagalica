@@ -9,7 +9,7 @@ import * as stats from '../src/engine/stats.js';
 import { grade, totalOf, MAX_TOTAL, maxesOf, maxTotalOf, gameMax, percent } from '../src/engine/rules.js';
 import { isRootOfAdjective, normalize } from '../src/engine/text.js';
 import { makeStorage, memoryStore } from '../src/engine/storage.js';
-import { dayNumber, rawDayNumber, monthGrid, LAUNCH, dateOfDay, dani } from '../src/engine/day.js';
+import { dayNumber, LAUNCH, dateOfDay, dani } from '../src/engine/day.js';
 import { SAMPLE_PUZZLE } from '../src/puzzles/sample.js';
 import { validatePuzzle } from '../src/puzzles/schema.js';
 
@@ -258,12 +258,8 @@ test('stats: streaks, histogram, per-game averages', () => {
   assert.equal(stats.recentDays(h, 14, 3).length, 3);
   assert.equal(stats.recentDays(h, 14, 3)[0].day, 12);
   assert.equal(stats.recentDays(h, 14, 3)[0].grades[0], null);
-  const txt = stats.shareText(58, [14, 7, 15, 35, 13], 7, 'https://x.y', [18, 10, 20, 100, 26]);
-  const full = stats.shareText(1, [20, 10, 20, 100, 25], 1, 'u', [20, 10, 20, 100, 25]);
-  assert.ok(full.includes('🟩🟩🟩🟩🟩\n100/100\n'));
-  assert.ok(txt.includes('\n62/100\n'), 'each game counts one fifth: 84 points of 174 read as 62');
-  assert.ok(!txt.includes('poena'), 'the point total is not shared');
-  assert.ok(stats.shareText(2, [0, 0, 10, -15, null], 1, 'u').includes('\n10/100\n'), 'below zero and unplayed count as zero');
+  const txt = stats.shareText(58, [14, 7, 15, 35, 13], 84, 7, 'https://x.y', [18, 10, 20, 100, 26]);
+  assert.ok(stats.shareText(1, [20, 10, 20, 100, 25], 175, 1, 'u', [20, 10, 20, 100, 25]).includes('🟩🟩🟩🟩🟩'));
   assert.ok(txt.startsWith('Dnevna Slagalica #058'));
   assert.ok(txt.includes('🔤🔢🙂❓🧩\n🟨🟨🟨🟧🟨\n'), 'game icons sit above the squares; Ko zna zna 35/100 is the orange tier');
   assert.ok(txt.includes('7 dana'));
@@ -291,18 +287,6 @@ test('storage round trip', () => {
   assert.deepEqual(st.loadHistory(), {});
 });
 
-test('storage: practice results are kept apart from the history, first result wins', () => {
-  const st = makeStorage(memoryStore());
-  assert.deepEqual(st.loadPractice(), {});
-  st.recordPractice(3, [1, 2, 3, 4, 5], 15, [14, 10, 20, 100, 34]);
-  assert.equal(st.loadPractice()[3].total, 15);
-  assert.deepEqual(st.loadHistory(), {}, 'practice never reaches the history (streak, stats)');
-  const again = st.recordPractice(3, [9, 9, 9, 9, 9], 45, [14, 10, 20, 100, 34]);
-  assert.equal(again[3].total, 15, 'a replay does not overwrite the first result');
-  st.clearAll();
-  assert.deepEqual(st.loadPractice(), {});
-});
-
 test('day numbering', () => {
   assert.equal(dayNumber(LAUNCH), 1, 'launch day is challenge #1');
   assert.equal(dayNumber(dateOfDay(40)), 40);
@@ -313,24 +297,4 @@ test('day numbering', () => {
   assert.equal(dani(11), 'dana');
   assert.equal(dani(21), 'dan');
   assert.equal(dani(5), 'dana');
-});
-
-test('month calendar: Monday first, every day carries its challenge number', () => {
-  // LAUNCH is 2026-11-06, a Friday
-  const nov = monthGrid(2026, 10);
-  assert.ok(nov.every((w) => w.length === 7));
-  assert.deepEqual(nov[0].map((c) => c && c.d), [null, null, null, null, null, null, 1], '1 November 2026 is a Sunday');
-  const cells = nov.flat().filter(Boolean);
-  assert.equal(cells.length, 30);
-  assert.equal(cells.find((c) => c.d === 6).n, 1, 'launch day is challenge #1');
-  assert.equal(cells.find((c) => c.d === 5).n, 0, 'the day before the launch is not a challenge');
-  assert.equal(cells.find((c) => c.d === 30).n, 25);
-  const dec = monthGrid(2026, 11).flat().filter(Boolean);
-  assert.equal(dec.length, 31);
-  assert.equal(dec[0].n, 26, 'numbering runs on across months');
-  for (const c of dec) assert.equal(dateOfDay(c.n).getDate(), c.d);
-  assert.equal(rawDayNumber(dateOfDay(-3)), -3);
-  // a month that starts on a Monday has no padding in front: February 2027
-  assert.equal(monthGrid(2027, 1)[0][0].d, 1);
-  assert.equal(monthGrid(2027, 1).length, 4);
 });
