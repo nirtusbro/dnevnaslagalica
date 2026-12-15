@@ -195,6 +195,29 @@ test('asocijacije: the noun behind an adjective solution is accepted', () => {
   }
 });
 
+test('asocijacije: the adjective built from a noun solution is accepted', () => {
+  const col = (s, acc, f = ['A1', 'A2', 'A3', 'A4']) => ({ f, s, acc });
+  const A = {
+    cols: [
+      col('ATOM', ['ATOMA', 'ATOME', 'ATOMI', 'ATOMIMA', 'ATOMOM', 'ATOMU'], ['JEZGRO', 'REAKTOR', 'BOMBA', 'MRAV']),
+      col('RUKA', ['RUKAMA', 'RUKE', 'RUKOM', 'RUKU']),
+      col('VOJSKA', ['VOJSCI', 'VOJSKAMA', 'VOJSKE', 'VOJSKOM'], ['B1', 'B2', 'B3', 'VOJNA']),
+      col('RAT', ['RATA', 'RATOM', 'RATOVI', 'RATU']),
+    ],
+    final: col('MORE', ['MORA', 'MORIMA', 'MOREM', 'MORU']),
+  };
+  const hit = (target, g) => as.matchTarget(A, target, g);
+  for (const g of ['atom', 'atomski', 'ATOMSKA', 'atomsko', 'атомски']) assert.equal(hit({ kind: 'col', c: 0 }, g), 'hit', g);
+  for (const g of ['atomistika', 'atomsk', 'anatomski', 'ratni']) assert.equal(hit({ kind: 'col', c: 0 }, g), 'miss', g);
+  assert.equal(hit({ kind: 'col', c: 1 }, 'ručni'), 'hit', 'softened consonant: RUČNI / RUKA');
+  assert.equal(hit({ kind: 'col', c: 2 }, 'vojna'), 'miss', 'a clue on the board is never an answer');
+  assert.equal(hit({ kind: 'col', c: 2 }, 'vojni'), 'hit');
+  assert.equal(hit({ kind: 'col', c: 3 }, 'ratni'), 'hit');
+  assert.equal(hit({ kind: 'col', c: 3 }, 'ratnik'), 'miss', 'another noun from the same root is not');
+  assert.equal(hit({ kind: 'final' }, 'morski'), 'hit');
+  assert.equal(hit({ kind: 'final' }, 'atomski'), 'miss');
+});
+
 test('asocijacije: Đ typed as DJ or in Cyrillic, never as a plain D', () => {
   const col = (s, acc) => ({ f: ['A1', 'A2', 'A3', 'A4'], s, ...(acc ? { acc } : {}) });
   const A = {

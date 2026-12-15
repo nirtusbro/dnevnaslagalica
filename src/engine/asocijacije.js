@@ -45,9 +45,9 @@ function isAdjective(entry) {
  * Exact match with the solution or a listed form, or a forgiving match with the solution
  * itself: a spelling variant always, a wrong ending only when the entry lists no forms
  * (`acc` comes from the dictionary and already holds every case, number and gender).
- * For an adjective the noun it is derived from is right too (RAT for RATNI), unless that
- * noun is a clue on the board. A guess that is exactly another answer of the same puzzle
- * is never absorbed.
+ * An adjective and the noun it is derived from stand for each other (RAT for RATNI,
+ * ATOMSKI for ATOM), unless the guess is a clue on the board. A guess that is exactly
+ * another answer of the same puzzle is never absorbed.
  */
 function accepts(puzzle, entry, guess) {
   if (acceptsExact(entry, guess)) return true;
@@ -55,7 +55,8 @@ function accepts(puzzle, entry, guess) {
   if (others.some((e) => acceptsExact(e, guess))) return false;
   const answer = normalize(entry.s);
   if (looseMatch(guess, answer, { grammar: !(entry.acc && entry.acc.length) })) return true;
-  if (!isAdjective(entry) || !isRootOfAdjective(guess, answer)) return false;
+  const related = isAdjective(entry) ? isRootOfAdjective(guess, answer) : isRootOfAdjective(answer, guess);
+  if (!related) return false;
   return !puzzle.cols.some((c) => c.f.some((f) => normalize(f) === guess));
 }
 
