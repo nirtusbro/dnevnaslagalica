@@ -39,7 +39,7 @@ export default function Game(props) {
           <button className="btn" onClick={nav.home} aria-label="Pauza" style={{ width: 44, height: 44, padding: 0, fontSize: 20, display: 'grid', placeItems: 'center' }}>×</button>
           <div className="col" style={{ gap: narrow ? 4 : 6, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span className="kicker">Igra {s.gi + 1} / 5 · {s.practice ? 'Vežba' : '#' + pad3(s.day)}</span>
+              <span className="kicker">Igra {s.gi + 1} / 5 · {s.practice ? (s.practiceDay >= 1 && s.practiceDay < s.day ? 'Vežba #' + pad3(s.practiceDay) : 'Vežba') : '#' + pad3(s.day)}</span>
               {!narrow && <DayDots s={s} current />}
             </div>
             <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(20px,5.4cqw,26px)', lineHeight: 1, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{G.name}</span>

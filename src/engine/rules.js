@@ -64,6 +64,15 @@ export function percent(score, max) {
   return Math.min(100, Math.round(Math.max(0, score || 0) / max * 100));
 }
 
+/**
+ * Balanced day score out of 100: every game counts one fifth, whatever its maximum.
+ * A game below zero counts as zero, an unplayed one too. Used in the share text only.
+ */
+export function balancedScore(scores, maxes = GAMES.map((g) => g.max)) {
+  const sum = scores.reduce((a, x, i) => a + Math.min(1, Math.max(0, x || 0) / maxes[i]), 0);
+  return Math.round(sum / scores.length * 100);
+}
+
 export function totalOf(scores) {
   return scores.reduce((a, b) => a + (b || 0), 0);
 }

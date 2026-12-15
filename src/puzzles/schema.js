@@ -8,6 +8,7 @@ import { isLetter } from '../engine/letters.js';
 //     letters: string[12],              // upper-case Serbian Latin letters, in display order
 //     words: string[],                  // every accepted word spelled from those letters
 //     best?: string,                    // the longest accepted word (defaults to longest in `words`)
+//     top?: string[],                   // other long words fit to be shown after the round, longest first
 //   },
 //   mojBroj: {
 //     numbers: number[6],               // four small (1–9), one of 10/15/20, one of 25/50/75/100

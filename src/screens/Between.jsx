@@ -8,8 +8,11 @@ import { GRADE_COLORS, MUTE, YS, UN, OPEN, DASH, N, Y, R, I2, SKIPC } from '../t
 import { Btn, Gold, Panel, Kicker, Sym, GameArt, CountUp } from '../components/ui.jsx';
 import { DayDots } from './Game.jsx';
 
-/** Reveal data for one game: verdict, note and the comparison block. */
-export function revealOf(s, gi) {
+/**
+ * Reveal data for one game: verdict, note and the comparison block. `opt.full` asks for the long
+ * version (results review), `opt.narrow` for the phone-sized one.
+ */
+export function revealOf(s, gi, opt = {}) {
   const rd = s.reveals[gi] || {};
   const pts = s.scores[gi] || 0;
   const P = s.puzzle;
@@ -21,7 +24,7 @@ export function revealOf(s, gi) {
     const bonusTxt = bonus === BONUS_SAME_WORD ? 'To je zadata reč: +5 bonus.' : bonus === BONUS_SAME_LENGTH ? 'Iste dužine kao zadata reč: +10 bonus.' : bonus === BONUS_LONGER ? 'Duža od zadate reči: +15 bonus!' : '';
     const note = rd.ok ? (bonus ? letterCount(w) + ' slova · ' + bonusTxt : 'Tvoja reč ima ' + letterCount(w) + ' slova. Zadata reč ima ' + letterCount(best) + '.') : w ? 'Reč „' + w + '“ nije u rečniku.' : 'Vreme je isteklo pre nego što si potvrdio reč.';
     const verdict = bonus ? 'Savršeno!' : pts >= Math.max(6, max - 8) ? 'Odlična reč!' : pts > 0 ? 'Tačno!' : 'Bez poena';
-    return { verdict, note, body: <SlBody w={w} ok={rd.ok} best={best} /> };
+    return { verdict, note, body: <SlBody w={w} ok={rd.ok} best={best} top={P.slagalica.top || []} count={(P.slagalica.words || []).length} full={opt.full} narrow={opt.narrow} /> };
   }
   if (gi === 1) {
     const T = P.mojBroj.target;
@@ -55,7 +58,35 @@ const Letter = ({ l, st, delay }) => (
 );
 const TILE = { bg: 'radial-gradient(130% 100% at 30% 10%,#5a80f6,#2d55dc 55%,#2343c0)', sh: 'inset 0 0 0 3px #d0dcfa,inset 0 0 0 5px oklch(0.45 0.17 266),inset 0 7px 9px oklch(1 0 0 / .28),0 0 0 2px oklch(0.17 0.1 270),4px 5px 0 oklch(0.1 0.07 272 / .6)', fg: 'oklch(0.99 0.005 250)' };
 
-function SlBody({ w, ok, best }) {
+/** One of the day's other long words; yellow when it is the word the player found. */
+const WordChip = ({ word, mine }) => (
+  <span style={{ height: 26, padding: '0 8px', borderRadius: 3, display: 'inline-flex', alignItems: 'center', fontWeight: 800, fontSize: 'clamp(12px,3.4cqw,14px)', letterSpacing: '.03em', whiteSpace: 'nowrap', background: mine ? YS.bg : 'oklch(0.23 0.104 262)', boxShadow: mine ? 'none' : DASH, color: mine ? N : 'inherit', textShadow: mine ? 'none' : undefined }}>{word}</span>
+);
+
+/**
+ * Other long words the letters allowed (the day's `top` list: dictionary head-words only, longest
+ * first, every listed length complete). Between games only the first few are shown so the reveal
+ * stays short; the results review lists all of them by length, with the number of accepted words.
+ */
+function MoreWords({ top, mine, full, narrow, count }) {
+  if (!top.length) return null;
+  const chips = (list) => <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, minWidth: 0 }}>{list.map((x) => <WordChip key={x} word={x} mine={x === mine} />)}</div>;
+  if (!full) return <div className="col" style={{ gap: 8 }}><Kicker>Još dugih reči</Kicker>{chips(top.slice(0, narrow ? 4 : 6))}</div>;
+  const lengths = [...new Set(top.map(letterCount))];
+  return (
+    <div className="col" style={{ gap: 8 }}><Kicker>Još dugih reči</Kicker>
+      {lengths.map((n) => (
+        <div key={n} style={{ display: 'grid', gridTemplateColumns: '58px minmax(0,1fr)', alignItems: 'start', gap: 8 }}>
+          <span style={{ fontSize: 13, fontWeight: 800, lineHeight: '26px', color: I2, whiteSpace: 'nowrap' }}>{n} slova</span>
+          {chips(top.filter((x) => letterCount(x) === n))}
+        </div>
+      ))}
+      {count > 0 && <span style={{ fontSize: 13, lineHeight: 1.4, color: I2 }}>Od ovih slova priznaje se ukupno {count} reči, računajući sve oblike.</span>}
+    </div>
+  );
+}
+
+function SlBody({ w, ok, best, top = [], count = 0, full, narrow }) {
   const st = ok ? YS : { ...UN, fg: 'oklch(0.7 0.06 255)' };
   return (
     <div className="col" style={{ gap: 16 }}>
@@ -65,6 +96,7 @@ function SlBody({ w, ok, best }) {
       <div className="col" style={{ gap: 8 }}><Kicker y>Najduža reč</Kicker>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{best.split('').map((l, i) => <Letter key={i} l={l} st={TILE} delay={350 + i * 60} />)}</div>
       </div>
+      <MoreWords top={top} mine={ok ? w : null} full={full} narrow={narrow} count={count} />
     </div>
   );
 }
@@ -193,9 +225,9 @@ export function RevealHead({ s, gi, verdict }) {
   );
 }
 
-export default function Between({ s, nav }) {
+export default function Between({ s, nav, vp }) {
   const gi = s.gi;
-  const R0 = revealOf(s, gi);
+  const R0 = revealOf(s, gi, { narrow: vp && vp.narrow });
   const nx = GAMES[gi + 1];
 
   return (
