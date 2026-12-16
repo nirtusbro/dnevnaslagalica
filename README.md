@@ -70,12 +70,15 @@ dictionary, tops up to 12 tiles with frequency-weighted letters (no letter more 
 letters once, 4–6 vowels). Tiles are letters of the 30-letter alphabet: LJ, NJ and DŽ are one tile
 and one point each, and L + J tiles never count as LJ (`src/engine/letters.js` splits words; a few
 prefixes such as nad-živeti and in-jekcija are listed there as real two-letter sequences). It then
-lists every dictionary word spellable from the tiles (`words`) and the
-longest core word (`best`). The day's maximum is `best.length × 2`, so finding the best word is always
+lists every dictionary word spellable from the tiles (`words`), the
+longest core word (`best`) and the other long core words (`top`, longest first: whole lengths, about 24 words at most), which the game
+shows after the round as "Još dugih reči" (core words only: inflected forms and the Hunspell extras
+are accepted but not fit to display). The day's maximum is `best.length × 2`, so finding the best word is always
 100%. The dictionary follows the TV rules: only head-words (nominative singular and plural of nouns,
 infinitive, masculine singular positive adjective, invariable words), built from srLex with a Croatian filter, in two tiers
 (core + rare extended, see `data/README.md`). A day file is ~3–10 KB. After rebuilding the dictionary
 run `npm run gen -- 1 366 --force --only=slagalica` (every day's puzzle changes).
+`npm run gen -- 1 366 --top` rewrites only the `top` lists and leaves the rest of every file alone.
 
 ### Moj broj (done)
 
@@ -190,4 +193,5 @@ reachable) number is the bar; Ko zna zna uses 10 s per question instead of a buz
 ## Persistence
 
 - `dnevna-slagalica:progress:v1` — today's scores, reveals and a snapshot of a paused game (survives refresh; the resume button on Home continues it).
-- `dnevna-slagalica:history:v1` — `{[day]: {scores, total, finishedAt}}` feeding streaks, stats and the archive. Practice games are never recorded.
+- `dnevna-slagalica:history:v1` — `{[day]: {scores, total, finishedAt}}` feeding streaks, stats and the archive. Practice games are never recorded here.
+- `dnevna-slagalica:practice:v1` — same shape, for past challenges played to the end as practice. Shown in the archive calendar only; the first result of a day is kept.

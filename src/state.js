@@ -26,6 +26,7 @@ export function initialState() {
   return {
     ready: false,
     day: 0, puzzle: null, history: {},
+    practiced: {},   // {[day]: {scores, total, maxes}}: past challenges finished as practice (archive)
     screen: 'home', prev: 'home',
     practice: false,
     gi: 0, scores: Array(5).fill(null), reveals: Array(5).fill(null), done: false,
@@ -246,8 +247,8 @@ export function reducer(s, action) {
   const inGame = s.screen === 'game' && !s.locked;
   switch (action.type) {
     case 'INIT': {
-      const { day, puzzle, progress, history, dictionary } = action;
-      let st = { ...initialState(), ready: true, day, puzzle, history, dictionary: dictionary || null };
+      const { day, puzzle, progress, history, practiced, dictionary } = action;
+      let st = { ...initialState(), ready: true, day, puzzle, history, practiced: practiced || {}, dictionary: dictionary || null };
       if (progress) {
         st = { ...st, scores: progress.scores || st.scores, reveals: progress.reveals || st.reveals, done: !!progress.done };
         if (progress.inGame && !st.done) {
@@ -260,7 +261,8 @@ export function reducer(s, action) {
     case 'GO': return { ...s, screen: action.screen, prev: s.screen };
     case 'BACK': return { ...s, screen: s.prev === 'results' ? 'results' : 'home', prev: s.screen };
     case 'HOME': {
-      if (s.practice) return { ...initialState(), ready: true, day: s.day, puzzle: s.puzzle, history: s.history, dictionary: s.dictionary, scores: s.saved?.scores || Array(5).fill(null), reveals: s.saved?.reveals || Array(5).fill(null), done: !!s.saved?.done, ...(s.saved?.inGame || {}) };
+      // Leaving practice goes back to today's challenge: its own puzzle, not the practised day's.
+      if (s.practice) return { ...initialState(), ready: true, day: s.day, puzzle: s.saved?.puzzle || s.puzzle, history: s.history, practiced: s.practiced, dictionary: s.dictionary, scores: s.saved?.scores || Array(5).fill(null), reveals: s.saved?.reveals || Array(5).fill(null), done: !!s.saved?.done, ...(s.saved?.inGame || {}) };
       const pausing = s.screen === 'game' && !s.locked;
       return { ...s, screen: 'home', prev: s.screen, running: false, paused: pausing || s.paused, later: pausing ? null : s.later };
     }
@@ -281,7 +283,7 @@ export function reducer(s, action) {
     }
     case 'PRACTICE': {
       // A game of today's challenge that is paused mid-way is kept too, so leaving practice resumes it instead of restarting it.
-      const saved = s.practice ? s.saved : { scores: s.scores, reveals: s.reveals, done: s.done, inGame: s.paused ? { gi: s.gi, game: s.game, t: s.t, tMax: s.tMax, paused: true } : null };
+      const saved = s.practice ? s.saved : { puzzle: s.puzzle, scores: s.scores, reveals: s.reveals, done: s.done, inGame: s.paused ? { gi: s.gi, game: s.game, t: s.t, tMax: s.tMax, paused: true } : null };
       return startGame({ ...s, practice: true, saved, scores: Array(5).fill(null), reveals: Array(5).fill(null), done: false, paused: false, puzzle: action.puzzle || s.puzzle, practiceDay: action.day }, 0);
     }
     case 'TICK': {
@@ -293,6 +295,7 @@ export function reducer(s, action) {
     case 'COMMIT': return action.seq === s.pending?.seq ? commit(s) : s;
     case 'LATER_FIRE': return action.seq === s.later?.seq ? reducer({ ...s, later: null }, s.later.action) : s;
     case 'HISTORY': return { ...s, history: action.history };
+    case 'PRACTICED': return { ...s, practiced: action.practiced };
     case 'TOAST': return { ...s, toast: action.msg };
     case 'TOAST_CLEAR': return { ...s, toast: null };
     case 'RESET': return { ...initialState(), ready: true, day: s.day, puzzle: s.puzzle, history: {}, dictionary: s.dictionary };

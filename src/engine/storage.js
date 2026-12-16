@@ -4,6 +4,7 @@
 
 const PROGRESS_KEY = 'dnevna-slagalica:progress:v1';
 const HISTORY_KEY = 'dnevna-slagalica:history:v1';
+const PRACTICE_KEY = 'dnevna-slagalica:practice:v1';
 
 export function makeStorage(store = typeof localStorage !== 'undefined' ? localStorage : null) {
   const read = (k) => {
@@ -31,7 +32,20 @@ export function makeStorage(store = typeof localStorage !== 'undefined' ? localS
       write(HISTORY_KEY, h);
       return h;
     },
-    clearAll() { remove(PROGRESS_KEY); remove(HISTORY_KEY); },
+    /**
+     * Past challenges finished as practice, same shape as the history. They feed the archive only,
+     * never streaks or stats. The first result of a day is kept: a replay already knows the answers.
+     */
+    loadPractice() { return read(PRACTICE_KEY) || {}; },
+    recordPractice(day, scores, total, maxes) {
+      const p = read(PRACTICE_KEY) || {};
+      if (!p[day]) {
+        p[day] = { scores, total, maxes, finishedAt: Date.now() };
+        write(PRACTICE_KEY, p);
+      }
+      return p;
+    },
+    clearAll() { remove(PROGRESS_KEY); remove(HISTORY_KEY); remove(PRACTICE_KEY); },
   };
 }
 

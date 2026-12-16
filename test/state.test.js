@@ -164,6 +164,23 @@ test('practice mode does not touch the real day', () => {
   assert.equal(s.practice, false); assert.equal(s.scores[0], 3);
 });
 
+test('leaving practice brings back today\'s puzzle and keeps the practice results', () => {
+  const OLD = { ...SAMPLE_PUZZLE, day: 3, skocko: { secret: [5, 5, 5, 5] } };
+  const practiced = { 2: { scores: [1, 1, 1, 1, 1], total: 5 } };
+  let s = reducer(initialState(), { type: 'INIT', day: 5, puzzle: SAMPLE_PUZZLE, progress: null, history: {}, practiced });
+  assert.equal(s.practiced, practiced);
+  s = run(s, { type: 'PRACTICE', day: 3, puzzle: OLD });
+  assert.equal(s.puzzle, OLD); assert.equal(s.practiceDay, 3);
+  // a second archive day straight from the first one still remembers today's puzzle
+  s = run(s, { type: 'PRACTICE', day: 2, puzzle: { ...OLD, day: 2 } });
+  const more = { ...practiced, 3: { scores: [2, 2, 2, 2, 2], total: 10 } };
+  s = run(s, { type: 'PRACTICED', practiced: more }, 'HOME');
+  assert.equal(s.practice, false);
+  assert.equal(s.puzzle, SAMPLE_PUZZLE, 'today is played with today\'s puzzle, not the practised day\'s');
+  assert.equal(s.practiced, more);
+  assert.equal(run(s, 'PRIMARY').puzzle, SAMPLE_PUZZLE);
+});
+
 test('stale COMMIT and LATER events are ignored', () => {
   let s = run(boot(), 'PRIMARY', { type: 'SL_ADD', i: 0 }, { type: 'SL_ADD', i: 1 }, { type: 'SL_ADD', i: 8 }, 'SL_SUBMIT');
   const stale = reducer(s, { type: 'COMMIT', seq: -1 });

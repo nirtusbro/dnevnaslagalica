@@ -16,6 +16,12 @@ export const MIN_WORDS = 150;
 /** Letters that may appear at most once on the board; everything else at most twice. */
 export const RARE = new Set(['ć', 'đ', 'ž', 'š', 'č', 'f', 'h', 'c', 'lj', 'nj', 'dž']);
 export const MAX_REPEAT = 2;
+/**
+ * Size of a day's list of other long words for the reveal after the round (`top`): whole length
+ * groups are added while the list stays within TOP_WORDS, and in any case until it has TOP_MIN words.
+ */
+export const TOP_WORDS = 24;
+export const TOP_MIN = 3;
 
 /** Board quality: no letter more than twice, rare letters at most once. */
 export function repeatsOk(letters) {
@@ -87,7 +93,7 @@ export function spellable(words, letters) {
  * @param words lowercase core dictionary (curated): spines and the best word come from here
  * @param freq  {letter: relativeFrequency}
  * @param opts  {extended?: string[]} extra accepted words (never used for spine/best), {minWords?, byLen?}
- * @returns {{letters: string[], words: string[], best: string, spine: string}} upper-cased for the game
+ * @returns {{letters: string[], words: string[], best: string, top: string[], spine: string}} upper-cased for the game
  */
 export function generateSlagalica(day, words, freq, opts = {}) {
   const r = rng(day * 7919 + 17);
@@ -113,11 +119,12 @@ export function generateSlagalica(day, words, freq, opts = {}) {
     if (v < MIN_VOWELS || v > MAX_VOWELS) continue;
     letters = shuffle(r, letters);
     if (spellable(words, letters).length < minWords) continue;
-    const { words: accepted, best } = acceptedWords(letters, words, extended, spine);
+    const { words: accepted, best, top } = acceptedWords(letters, words, extended, spine);
     return {
       letters: letters.map((ch) => ch.toUpperCase()),
       words: accepted,
       best,
+      top,
       spine: spine.toUpperCase(),
     };
   }
@@ -128,7 +135,7 @@ export function generateSlagalica(day, words, freq, opts = {}) {
  * The accepted-word list and the set word for a tile set (lowercase letters in, upper-case out).
  * The set word is the longest core word, `prefer` when it is one of the longest (the spine, or the
  * day's existing set word on a refresh); extended words (rare head-words, inflected forms) are
- * accepted answers only.
+ * accepted answers only. `top` lists the other long core words for the reveal (see topWords).
  */
 export function acceptedWords(letters, words, extended = [], prefer = null) {
   const core = spellable(words, letters);
@@ -137,7 +144,34 @@ export function acceptedWords(letters, words, extended = [], prefer = null) {
   const best = prefer && longest.includes(prefer) ? prefer : longest.sort()[0];
   const all = [...new Set(core.concat(spellable(extended, letters)))];
   all.sort((a, b) => letterCount(b) - letterCount(a) || a.localeCompare(b));
-  return { words: all.map((w) => w.toUpperCase()), best: best.toUpperCase() };
+  return { words: all.map((w) => w.toUpperCase()), best: best.toUpperCase(), top: topWords(core, best) };
+}
+
+/**
+ * The longest core words other than the set word, longest first, upper-cased: what the game shows
+ * after the round as "Još dugih reči". Only core words are listed, because the rest of the accepted
+ * list (rare head-words, inflected forms, the Hunspell extras) is not fit to be displayed.
+ * `accepted` (a Set of upper-case words) limits the list to what a day really accepts, for days
+ * whose word list is older than the current dictionary.
+ * A length is listed completely or not at all, so the game never shows four of the forty
+ * six-letter words as if they were all of them: lengths are added, longest first, while the list
+ * stays within `n` words, and past that only until it has `min` words.
+ */
+export function topWords(core, best, accepted = null, n = TOP_WORDS, min = TOP_MIN) {
+  const set = best.toUpperCase();
+  const all = [...new Set(core.map((w) => w.toUpperCase()))]
+    .filter((w) => w !== set && (!accepted || accepted.has(w)))
+    .sort((a, b) => letterCount(b) - letterCount(a) || a.localeCompare(b, 'sr'));
+  const out = [];
+  for (let i = 0; i < all.length;) {
+    const len = letterCount(all[i]);
+    let j = i;
+    while (j < all.length && letterCount(all[j]) === len) j++;
+    if (out.length >= min && out.length + (j - i) > n) break;
+    out.push(...all.slice(i, j));
+    i = j;
+  }
+  return out;
 }
 
 /** Words grouped by letter count (LJ, NJ, DŽ count once). */
