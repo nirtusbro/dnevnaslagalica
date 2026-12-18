@@ -3,6 +3,7 @@ import { GAMES, GRADES, totalOf, maxesOf, maxTotalOf } from '../engine/rules.js'
 import { pad3, longDate, dateOfDay, secondsToMidnight, hms, dani } from '../engine/day.js';
 import { summarize } from '../engine/stats.js';
 import Donate from '../components/Donate.jsx';
+import { Greeting } from '../components/Festive.jsx';
 
 const EDGE = 'oklch(0.17 0.1 270)';
 const RIM = '0 0 0 2px ' + EDGE + ',inset 0 0 0 2px ' + EDGE;
@@ -51,10 +52,10 @@ function useHomeModel(s, now) {
 }
 
 /** Home — "Spotlight" layout: progress pips plus the next game in a single card. */
-export default function Home({ s, nav, now, vp }) {
+export default function Home({ s, nav, now, vp, season }) {
   const m = useHomeModel(s, now);
-  if (vp && vp.narrow) return <HomePhone m={m} nav={nav} />;
-  return <HomeWide m={m} nav={nav} />;
+  if (vp && vp.narrow) return <HomePhone m={m} nav={nav} ny={season === 'ny'} />;
+  return <HomeWide m={m} nav={nav} ny={season === 'ny'} />;
 }
 
 function Pips({ pips, height, gap }) {
@@ -67,11 +68,12 @@ function Pips({ pips, height, gap }) {
   );
 }
 
-function HomeWide({ m, nav }) {
+function HomeWide({ m, nav, ny }) {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 'clamp(16px,2cqw,26px)', padding: 0, position: 'relative' }}>
+      {ny && <Greeting />}
       <div className="col" style={{ width: '100%', maxWidth: 720, animation: 'rise .4s both' }}>
-        <div style={{ display: 'flex', padding: '0 clamp(14px,3cqw,40px)', position: 'relative', zIndex: 1, marginBottom: -2 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '0 clamp(14px,3cqw,40px)', position: 'relative', zIndex: 1, marginBottom: -2 }}>
           <span className="tab" style={{ height: 'clamp(32px,3.6cqw,44px)', padding: '0 clamp(14px,2.2cqw,28px)', gap: 10, fontWeight: 900, fontStyle: 'italic', fontSize: 'clamp(14px,1.9cqw,24px)', textTransform: 'uppercase', color: 'oklch(0.16 0.09 270)' }}>
             <span>Izazov #{m.dayNo}</span>
             <span style={{ fontStyle: 'normal', fontWeight: 800, color: 'oklch(0.3 0.17 266)' }}>{m.dateLabel}</span>
@@ -113,7 +115,7 @@ function HomeWide({ m, nav }) {
  * carries its own top row (day chip + help/stats buttons), a full-width logo and the card,
  * spread evenly over the viewport height with the archive link pinned at the bottom.
  */
-function HomePhone({ m, nav }) {
+function HomePhone({ m, nav, ny }) {
   return (
     <div className="home-phone">
       <div className="home-phone-top">
@@ -130,6 +132,7 @@ function HomePhone({ m, nav }) {
           <span className="logo-top">DNEVNA</span>
           <span className="logo-tiles">{'SLAGALICA'.split('').map((l, i) => <span key={i} className="tile">{l}</span>)}</span>
         </button>
+        {ny && <Greeting phone />}
         <div className="panel col home-phone-card">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
             <div className="col" style={{ gap: 5, minWidth: 0 }}>

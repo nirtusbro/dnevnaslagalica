@@ -16,11 +16,15 @@ import Results from './screens/Results.jsx';
 import Stats from './screens/Stats.jsx';
 import Archive from './screens/Archive.jsx';
 import How from './screens/How.jsx';
+import { activeSeason } from './season.js';
+import { Garland, Snow, Sky } from './components/Festive.jsx';
 
 export const SHARE_URL = 'https://dnevnaslagalica.rs';
 const STAGE_W = 1448, STAGE_H = 1086, STAGE_PAD = 44, MAX_ZOOM = 2.2;
 
 const storage = makeStorage();
+// Read before the boot effect can rewrite the URL (practice links), so ?tema= works on any link.
+const SEASON = activeSeason();
 
 /** Viewport mode: TV stage on wide landscape screens, scrolling column otherwise. */
 function useViewport() {
@@ -288,10 +292,12 @@ export default function App() {
   // Phone-sized home carries its own top row (day chip + buttons) and logo, so the global header is skipped there.
   const homePhone = s.screen === 'home' && vp.narrow;
   const showTop = !['game', 'between'].includes(s.screen) && !homePhone;
-  const common = { s, dispatch, act, nav, vp, now, relaxed };
+  const common = { s, dispatch, act, nav, vp, now, relaxed, season: SEASON };
+  const ny = SEASON === 'ny';
+  const calm = ['game', 'between'].includes(s.screen);
 
   return (
-    <div className={'tv-outer' + (vp.stage ? ' stage' : '')}>
+    <div className={'tv-outer' + (vp.stage ? ' stage' : '') + (ny ? ' ny' : '')}>
       <div className="tv-screen" style={screenStyle}>
         <div aria-hidden="true" className="ov ov-scan" />
         {vp.stage && <div aria-hidden="true" className="ov ov-rgb" />}
@@ -299,7 +305,10 @@ export default function App() {
         {vp.stage && <div aria-hidden="true" className="ov ov-noise" />}
         {vp.stage && <div aria-hidden="true" className="ov ov-vignette" />}
         {vp.stage && <div aria-hidden="true" className="ov ov-roll" />}
+        {ny && !calm && <Snow />}
+        {ny && !calm && <Garland n={vp.stage ? 18 : vp.narrow ? 8 : 12} />}
         <div ref={fitBox} className="tv-fit">
+          {ny && <Sky />}
           <div ref={fitIn} className={'tv-inner' + (s.screen === 'home' && !vp.narrow ? ' home' : '')}>
             {showTop && <Header nav={nav} />}
             <div data-screen className="screen">
