@@ -103,6 +103,7 @@ function page({ path, title, description, crumbs, nav, body, lastmod }) {
 <link rel="stylesheet" href="/pages.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="31a99482-d088-4e31-a468-4fb9070d9819" data-domains="dnevnaslagalica.rs,www.dnevnaslagalica.rs"></script>
+<script defer src="/bday.js"></script>
 </head>
 <body class="pg-body">
 <header class="pg-hdr">
