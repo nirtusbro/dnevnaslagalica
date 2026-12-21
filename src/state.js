@@ -91,10 +91,10 @@ function slSubmit(s, timeout = false) {
   if (!r.ok) {
     const sl2 = { ...g.sl, msg: 'Te reči nema u rečniku', msgC: R, shake: timeout ? g.sl.shake : g.sl.shake + 1 };
     const s2 = { ...s, game: { ...g, sl: sl2 } };
-    return timeout ? finish(s2, 0, { word: r.word, ok: false, timeout: true }, 900) : s2;
+    return timeout ? finish(s2, 0, { word: r.word, tiles: picked, ok: false, timeout: true }, 900) : s2;
   }
   const sl2 = { ...g.sl, msg: 'Tačno! ' + sl.letterCount(r.word) + ' slova' + (r.bonus ? ' + bonus ' + r.bonus : '') + ' · +' + r.points, msgC: Y };
-  return finish({ ...s, game: { ...g, sl: sl2 } }, r.points, { word: r.word, ok: true, bonus: r.bonus, timeout }, 900);
+  return finish({ ...s, game: { ...g, sl: sl2 } }, r.points, { word: r.word, tiles: picked, ok: true, bonus: r.bonus, timeout }, 900);
 }
 
 // ---------- Moj broj ----------

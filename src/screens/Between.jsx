@@ -1,6 +1,6 @@
 import React from 'react';
 import { GAMES, grade, gameMax, percent } from '../engine/rules.js';
-import { bestWord, bonusFor, letterCount, BONUS_SAME_WORD, BONUS_SAME_LENGTH, BONUS_LONGER } from '../engine/slagalica.js';
+import { bestWord, bonusFor, letterCount, splitLetters, BONUS_SAME_WORD, BONUS_SAME_LENGTH, BONUS_LONGER } from '../engine/slagalica.js';
 import { solve } from '../engine/mojbroj.js';
 import { QUESTIONS } from '../engine/kozna.js';
 import { feedback } from '../engine/skocko.js';
@@ -24,7 +24,7 @@ export function revealOf(s, gi, opt = {}) {
     const bonusTxt = bonus === BONUS_SAME_WORD ? 'To je zadata reč: +5 bonus.' : bonus === BONUS_SAME_LENGTH ? 'Iste dužine kao zadata reč: +10 bonus.' : bonus === BONUS_LONGER ? 'Duža od zadate reči: +15 bonus!' : '';
     const note = rd.ok ? (bonus ? letterCount(w) + ' slova · ' + bonusTxt : 'Tvoja reč ima ' + letterCount(w) + ' slova. Zadata reč ima ' + letterCount(best) + '.') : w ? 'Reč „' + w + '“ nije u rečniku.' : 'Vreme je isteklo pre nego što si potvrdio reč.';
     const verdict = bonus ? 'Savršeno!' : pts >= Math.max(6, max - 8) ? 'Odlična reč!' : pts > 0 ? 'Tačno!' : 'Bez poena';
-    return { verdict, note, body: <SlBody w={w} ok={rd.ok} best={best} top={P.slagalica.top || []} count={(P.slagalica.words || []).length} full={opt.full} narrow={opt.narrow} /> };
+    return { verdict, note, body: <SlBody w={w} tiles={rd.tiles} ok={rd.ok} best={best} top={P.slagalica.top || []} count={(P.slagalica.words || []).length} full={opt.full} narrow={opt.narrow} /> };
   }
   if (gi === 1) {
     const T = P.mojBroj.target;
@@ -53,8 +53,9 @@ export function revealOf(s, gi, opt = {}) {
   return { verdict, note, body: <AsBody sol={sol} fin={rd.fin} open={rd.open} A={P.asocijacije} /> };
 }
 
+/** One letter tile of a revealed word. LJ, NJ and DŽ are one tile, set smaller so both characters fit. */
 const Letter = ({ l, st, delay }) => (
-  <span style={{ width: 'clamp(30px,7.6cqw,40px)', height: 'clamp(36px,9cqw,46px)', borderRadius: 3, display: 'grid', placeItems: 'center', fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(18px,5cqw,24px)', background: st.bg, boxShadow: st.sh, color: st.fg, textShadow: st.fg === N ? 'none' : undefined, animation: delay != null ? 'flipIn .4s both' : undefined, animationDelay: delay != null ? delay + 'ms' : undefined }}>{l}</span>
+  <span style={{ width: 'clamp(30px,7.6cqw,40px)', height: 'clamp(36px,9cqw,46px)', borderRadius: 3, display: 'grid', placeItems: 'center', fontWeight: 800, fontStyle: 'italic', fontSize: l.length > 1 ? 'clamp(13px,3.6cqw,18px)' : 'clamp(18px,5cqw,24px)', letterSpacing: l.length > 1 ? '-0.03em' : 0, background: st.bg, boxShadow: st.sh, color: st.fg, textShadow: st.fg === N ? 'none' : undefined, animation: delay != null ? 'flipIn .4s both' : undefined, animationDelay: delay != null ? delay + 'ms' : undefined }}>{l}</span>
 );
 const TILE = { bg: 'radial-gradient(130% 100% at 30% 10%,#5a80f6,#2d55dc 55%,#2343c0)', sh: 'inset 0 0 0 3px #d0dcfa,inset 0 0 0 5px oklch(0.45 0.17 266),inset 0 7px 9px oklch(1 0 0 / .28),0 0 0 2px oklch(0.17 0.1 270),4px 5px 0 oklch(0.1 0.07 272 / .6)', fg: 'oklch(0.99 0.005 250)' };
 
@@ -86,15 +87,17 @@ function MoreWords({ top, mine, full, narrow, count }) {
   );
 }
 
-function SlBody({ w, ok, best, top = [], count = 0, full, narrow }) {
+function SlBody({ w, tiles, ok, best, top = [], count = 0, full, narrow }) {
   const st = ok ? YS : { ...UN, fg: 'oklch(0.7 0.06 255)' };
+  // The tiles as the player picked them; days saved before tiles were stored fall back to reading the word.
+  const mine = tiles && tiles.length ? tiles : splitLetters(w);
   return (
     <div className="col" style={{ gap: 16 }}>
       <div className="col" style={{ gap: 8 }}><Kicker>Tvoja reč</Kicker>
-        {w ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{w.split('').map((l, i) => <Letter key={i} l={l} st={st} />)}</div> : <span style={{ fontSize: 16, fontWeight: 800, fontStyle: 'italic', color: I2 }}>Nisi složio reč</span>}
+        {w ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{mine.map((l, i) => <Letter key={i} l={l} st={st} />)}</div> : <span style={{ fontSize: 16, fontWeight: 800, fontStyle: 'italic', color: I2 }}>Nisi složio reč</span>}
       </div>
       <div className="col" style={{ gap: 8 }}><Kicker y>Najduža reč</Kicker>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{best.split('').map((l, i) => <Letter key={i} l={l} st={TILE} delay={350 + i * 60} />)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{splitLetters(best).map((l, i) => <Letter key={i} l={l} st={TILE} delay={350 + i * 60} />)}</div>
       </div>
       <MoreWords top={top} mine={ok ? w : null} full={full} narrow={narrow} count={count} />
     </div>
