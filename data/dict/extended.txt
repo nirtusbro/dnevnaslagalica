@@ -45,6 +45,7 @@ agencijin
 agere
 agirati
 agitacije
+agitirati
 agorafobije
 agramerski
 agregiran
@@ -371,6 +372,7 @@ bademast
 bademasti
 badnje
 bahaizam
+bahatiti
 bajkovitosti
 bajonete
 bajoslovni
@@ -401,6 +403,7 @@ balzamiranje
 balzamirati
 balzamov
 baljezganja
+baljezgati
 bambusovina
 bamije
 banalizacije
@@ -649,12 +652,14 @@ bleštanje
 bleštati
 blešteći
 blicanje
+blicati
 blicev
 blijedeti
 blinkati
 blistavilo
 blizinski
 bližiti
+blogati
 blogiranje
 blogov
 blokiranja
@@ -706,6 +711,7 @@ bolerov
 bolesničko
 boletica
 boletice
+boliti
 boljici
 bombašica
 bombašice
@@ -737,6 +743,7 @@ brajski
 brakolomci
 brakolomstva
 brandirano
+brandirati
 brani
 branja
 branjenica
@@ -818,6 +825,7 @@ brokati
 brokerov
 bromidi
 brončan
+brtviti
 bruceloze
 brucoški
 brufeni
@@ -842,6 +850,7 @@ bubrenja
 bubrežasti
 bubrežnjak
 bubriti
+bučiti
 bućoglavac
 budalaši
 budžetiran
@@ -1014,6 +1023,7 @@ cvatući
 cvetci
 cvetićev
 cvikati
+cviliti
 cvrčkov
 cvrkutanja
 cvrkutavo
@@ -1171,6 +1181,7 @@ cvrkutavo
 čvorišno
 čvornati
 ćakulanje
+ćelaviti
 ćelavosti
 ćoravost
 ćumurdžije
@@ -1235,6 +1246,7 @@ dekantiran
 deklaranti
 deklaratorni
 deklarisanja
+deklinirati
 dekodiranja
 dekoltirano
 dekoraterski
@@ -1274,6 +1286,7 @@ deprimantno
 deprivacije
 derani
 deratizacije
+deregulirati
 derivacije
 derivirati
 derlad
@@ -1455,8 +1468,10 @@ dohranjivan
 dohvaćen
 dohvatljivi
 dohvatljivo
+doimati
 dojavljivanje
 dojenčad
+dojmiti
 doker
 dokeri
 dokidati
@@ -1527,6 +1542,7 @@ dosežno
 dosjelost
 doskijati
 dosoljen
+dostajati
 dostavljački
 dosude
 dosuđivan
@@ -1551,6 +1567,7 @@ dovratci
 dovršavan
 dovršavani
 dozivan
+doznačivati
 doznan
 dozrelo
 dozreo
@@ -1582,6 +1599,7 @@ drevnosti
 drezina
 drhtanja
 drhturiti
+driblati
 driverov
 drkani
 drljan
@@ -1670,6 +1688,7 @@ dvoglasi
 dvoglasnik
 dvoglavo
 dvojbenost
+dvojiti
 dvojkaš
 dvojnosti
 dvojstva
@@ -1804,6 +1823,7 @@ ekskavacija
 eksklamacija
 eksklamacije
 ekskulpirati
+ekspandirati
 ekspiratoran
 eksplantat
 eksplantiran
@@ -1811,6 +1831,7 @@ eksplicirani
 eksplodiran
 eksponaža
 eksponiranja
+eksportirati
 ekspresi
 ekspresov
 ekstatičnost
@@ -1818,6 +1839,7 @@ eksterijerni
 ekstinkcija
 ekstradicije
 ekstradiranje
+ekstrahirati
 ekstremnosti
 ektoderm
 ektoplazme
@@ -1941,6 +1963,7 @@ erozivan
 erozivno
 erudicije
 eruditsko
+eruptirati
 ervejzov
 esejistike
 esejski
@@ -2005,6 +2028,7 @@ evropeid
 evropeizmi
 evrov
 ezoterije
+fabricirati
 fabulativno
 facebookovac
 facebookovci
@@ -2039,6 +2063,7 @@ faulov
 favorizovanja
 federalan
 federativan
+fejkati
 fejsliftinzi
 feldmaršalov
 feminin
@@ -2075,6 +2100,7 @@ filan
 filantropije
 filantropsko
 filatelije
+filati
 filetirati
 filigranov
 filijalno
@@ -2178,6 +2204,7 @@ frizov
 fronte
 frotiri
 ftalat
+fućkati
 fullovi
 fundusi
 funktor
@@ -2248,6 +2275,7 @@ geruzija
 geste
 gestualan
 giban
+gibati
 gibelin
 gibljiv
 gibljivo
@@ -2292,6 +2320,7 @@ glikoli
 glinasti
 glinasto
 glinenac
+glisirati
 globljen
 glodurov
 glomaznosti
@@ -2467,6 +2496,7 @@ grozovito
 grubijanstvo
 grudast
 grudasto
+grudati
 grundiran
 gruntovnice
 grupnjaci
@@ -2476,6 +2506,7 @@ gubavo
 gubitaški
 gubljen
 gudeti
+gugutati
 guldeni
 gulikože
 guljeni
@@ -2825,6 +2856,7 @@ imamov
 imenički
 imenično
 imetci
+imigrirati
 imitativan
 imitativni
 imitatorica
@@ -2905,6 +2937,7 @@ inkasiran
 inklinometar
 inklinometri
 inkoherentno
+inkomodirati
 inkrustiran
 inkubirati
 inkubusi
@@ -2962,13 +2995,16 @@ irisov
 iritabilan
 iritirani
 ironiziran
+ironizirati
 isceljivanja
 iscepani
+iscipelariti
 iscrtani
 isecanja
 iseljavan
 iseljeni
 isfabriciran
+isfurati
 ishlapeli
 ishlapeti
 ishodišno
@@ -2979,9 +3015,11 @@ isipan
 iskamčen
 iskan
 iskanja
+iskapati
 iskapiti
 iskasapljeni
 iskašljavanja
+iskašljavati
 iskazni
 iskesiti
 iskežen
@@ -2994,6 +3032,7 @@ iskolčavanje
 iskolčen
 iskolčiti
 iskontriran
+iskoprcati
 iskoračivati
 iskorenjivan
 iskorenjivanja
@@ -3041,6 +3080,7 @@ ispisivanja
 ispisno
 ispišati
 ispitanikov
+isplahnuti
 isplakan
 isplatan
 isplatno
@@ -3048,6 +3088,7 @@ ispleteni
 isplivan
 isplivani
 isplovljavanja
+ispljuskati
 ispljuvani
 ispljuvano
 ispoljavani
@@ -3066,6 +3107,7 @@ ispražnjavati
 isprditi
 isprečen
 ispremetan
+ispreplitati
 ispresecati
 ispreskakati
 isprevrtan
@@ -3124,11 +3166,13 @@ istrenirani
 istresan
 istrijanski
 istrošenosti
+istrpiti
 istucani
 istupnica
 istupnice
 isturan
 isukani
+isukati
 isušivanja
 išamaran
 iščitavan
@@ -3191,9 +3235,11 @@ izgladnjivanja
 izgnečiti
 izgonjen
 izgoreo
+izgoriti
 izgovorljivo
 izgovorni
 izgrizen
+izgrliti
 izgubljenosti
 izignorisan
 izigrani
@@ -3217,6 +3263,7 @@ izjuren
 izlaznosti
 izlečivi
 izleman
+izletiti
 izletničko
 izležavanja
 izležen
@@ -3224,11 +3271,13 @@ izlistavan
 izlistavanja
 izlišni
 izlomljeni
+izlovljavati
 izlovljen
 izlučenja
 izlučivač
 izlučivan
 izlučno
+izluditi
 izluđeni
 izljevi
 izmamljeni
@@ -3316,6 +3365,7 @@ izučeni
 izudarani
 izumirući
 izumiteljski
+izumiti
 izuzetnosti
 izvagan
 izvaljeni
@@ -3362,7 +3412,9 @@ jahvistički
 jajni
 jakšićki
 jamčen
+jamčiti
 jamin
+jamiti
 jantari
 jantarni
 janjad
@@ -3418,6 +3470,7 @@ jeleji
 jelenji
 jelik
 jenisejski
+jenjati
 jesenjski
 jetrin
 jetset
@@ -3651,6 +3704,7 @@ kilopondi
 kilota
 kilotona
 kilovoltno
+kimati
 kimnuti
 kinaze
 kinematički
@@ -3666,6 +3720,7 @@ kiseonikov
 kisikane
 kisikov
 kistanjski
+kišiti
 kišoviti
 kiveta
 kivete
@@ -3771,6 +3826,7 @@ kolageno
 kolagenski
 kolanja
 kolarstvo
+kolati
 kolažiran
 kolažirani
 kolčićev
@@ -3817,6 +3873,7 @@ kombinatov
 kombinovanja
 komedijaški
 komedijski
+komemorirati
 komerci
 komesarov
 komodori
@@ -3836,6 +3893,7 @@ kompostirani
 kompostište
 kompresiran
 kompresorov
+komprimirati
 komprimovano
 komunale
 komunali
@@ -4027,12 +4085,14 @@ kresiva
 krešen
 kreševski
 kreštanja
+kreštati
 kretenizmi
 kretensko
 kreton
 kretoni
 kretski
 kreveljenja
+kričati
 krijumčarka
 krilno
 kriminalke
@@ -4060,6 +4120,7 @@ krmeljavi
 krmeljivo
 krmeno
 kroatistički
+kroatizirati
 krojačnice
 krojeni
 krojenja
@@ -4183,6 +4244,7 @@ kurvinsko
 kurzivno
 kustosov
 kušači
+kušati
 kuševi
 kuter
 kuteri
@@ -4200,6 +4262,7 @@ kvekerski
 kvenijski
 kvestori
 kvintin
+kvocati
 kvorumi
 kvrgast
 kvrgavi
@@ -4294,6 +4357,7 @@ legitimisanja
 legitimist
 legitimiteti
 legitimnosti
+legnuti
 lekarija
 lekarna
 lekarov
@@ -4325,6 +4389,7 @@ levačko
 levakov
 levci
 levitacije
+levitirati
 levovi
 lezbijsko
 ležernosti
@@ -4422,6 +4487,7 @@ lončanice
 lopočev
 lopovov
 loptanja
+loptati
 loptin
 lornjon
 lososov
@@ -4449,6 +4515,7 @@ lulin
 lumbalan
 lunaran
 lunjanje
+lunjati
 lupeški
 lupeško
 lupine
@@ -4523,6 +4590,7 @@ majušnost
 makedončev
 makije
 makljaže
+maknuti
 makovice
 makovnjače
 makrofag
@@ -4739,9 +4807,11 @@ mezolitik
 mezopauza
 mezopotamski
 mianmarski
+micati
 miceliji
 migratorno
 mijaukanja
+mijaukati
 mijenja
 mikrobicidni
 mikrobno
@@ -4849,13 +4919,16 @@ množenik
 množenja
 množinski
 mobiliteti
+mobilizirati
 mobinzi
+močiti
 močni
 moćnosti
 modelirani
 modeliranja
 modelovanja
 moderatorov
+moderirati
 modernizmi
 modlica
 modrikasto
@@ -5032,13 +5105,16 @@ nabadanja
 nabavljanja
 nabijači
 nabijačina
+nabildati
 nabiranja
 nabito
 nabreklo
 nabreknut
 nabreknuti
+nabrijati
 nabrojani
 nabrojeni
+nabrojiti
 nabuban
 nabubren
 nabujati
@@ -5053,6 +5129,7 @@ načičkani
 načinski
 načitanosti
 načrčkan
+naćuliti
 nadahnitelji
 nadariti
 nadbubrežni
@@ -5066,6 +5143,7 @@ nadgledanja
 nadgledavanje
 nadgledavati
 nadgledo
+nadići
 nadignuti
 nadimanja
 nadiruće
@@ -5079,6 +5157,7 @@ nadmorski
 nadneseni
 nadnet
 nadničarke
+nadodati
 nadodavati
 nadodvjetnik
 nadograđeno
@@ -5088,6 +5167,8 @@ nadolasci
 nadolazeće
 nadomeštan
 nadomiriti
+nadopuniti
+nadopunjavati
 nadpolitički
 nadpolovičan
 nadpolovično
@@ -5096,6 +5177,7 @@ nadraženi
 nadražljiv
 nadred
 nadredovi
+nadrobiti
 nadrobljen
 nadrogirani
 nadrogirati
@@ -5156,6 +5238,7 @@ nakostrešeno
 nakoti
 nakotiti
 nakrcano
+nakrcati
 nakrenuti
 nakrenuto
 nakupljanja
@@ -5168,6 +5251,7 @@ nalokan
 nalupan
 naljućeni
 namagarčeni
+namaknuti
 namašćeni
 namatati
 nameštenica
@@ -5203,7 +5287,9 @@ napasni
 napasnica
 napasno
 napastovanje
+napastovati
 napastvovanja
+napastvovati
 napijen
 napipan
 napitnica
@@ -5227,8 +5313,11 @@ napršnjak
 naprtiti
 napržit
 napucani
+napucati
 napučenost
 napudrati
+napuhati
+napuknuti
 napumpani
 napumpavan
 napumpavanja
@@ -5256,6 +5345,7 @@ narušenja
 narušitelji
 narvalov
 nasapunan
+nasapunati
 nasečeni
 nasekiran
 naseljenički
@@ -5282,6 +5372,7 @@ naslućivan
 naslućivani
 nasmejavanje
 nasnimati
+nasrati
 nasrtanja
 nastanjivan
 nastanjivi
@@ -5291,14 +5382,19 @@ nastupanja
 nasukanje
 našijenac
 naštampani
+naštancati
+naštimati
 natalitetni
+natamburati
 natankan
+natankati
 natapan
 natege
 nateknut
 nateknuti
 naterani
 naticanja
+natipkati
 natiskan
 natisnut
 natisnuti
@@ -5315,6 +5411,7 @@ natrunjen
 natrunjeno
 natucanja
 natucanje
+natući
 natuknice
 natuknut
 natureni
@@ -6020,6 +6117,7 @@ nosine
 nosonje
 nošeni
 notacije
+novačiti
 novatorski
 novatorstva
 novcato
@@ -6059,6 +6157,7 @@ nuđenja
 nugati
 nukleozid
 nuklerano
+numerirati
 numidijski
 numizmatičko
 numizmatike
@@ -6125,6 +6224,7 @@ oblatna
 oblepljeni
 oblijetanje
 obliš
+oblizati
 obliznuti
 oblost
 obljubljenost
@@ -6167,6 +6267,7 @@ obuzdani
 obvezanost
 obvezanosti
 obvezivanje
+obvezivati
 obzidati
 obznanjeni
 obzori
@@ -6183,12 +6284,14 @@ očaranosti
 očeličeni
 očetkan
 očevine
+očijukati
 očinsko
 očinstva
 očišćenost
 očišćenja
 očitani
 očitosti
+očitovati
 očvršćavanja
 oćućen
 odabiranja
@@ -6201,6 +6304,7 @@ odbeglo
 odblokirani
 odbrani
 odbrojati
+odčitati
 odebljan
 odebljati
 odeli
@@ -6214,16 +6318,20 @@ odgađanja
 odgajani
 odgajivanja
 odgegati
+odgoditi
 odgojeni
+odgojiti
 odgonetač
 odgonetavanje
 odgrizen
+odguliti
 odguravanje
 odignuće
 odigravanja
 odijeljenost
 odjavljivan
 odjeban
+odjebati
 odlakaviti
 odlamanje
 odlazeće
@@ -6287,14 +6395,17 @@ odskočno
 odsluženi
 odspajanje
 odspajati
+odstajati
 odsuđen
 odsutnosti
+odšarafiti
 odšlepati
 odštetno
 odučavanje
 odučen
 odudaranja
 oduhovljeni
+oduljiti
 odumiranja
 odupiranja
 odurnost
@@ -6389,7 +6500,10 @@ okrivljenica
 okrivljivan
 okrstiti
 okruglice
+okruniti
 okrunjenje
+okrupniti
+okrupnjavati
 okrutnik
 okruživanja
 okrznuće
@@ -6418,6 +6532,7 @@ olajavanja
 olakotni
 olfaktorno
 oličavan
+oličiti
 oligofrenija
 oligopolist
 olimpijadin
@@ -6451,6 +6566,7 @@ omotavan
 omotov
 onanizam
 ondulacije
+onečistiti
 onečišćavati
 onesvešćeni
 oniksi
@@ -6528,6 +6644,7 @@ opružno
 opsadno
 opservirani
 opserviranja
+opskrbljivati
 opsluživan
 opsluživanja
 opstajanja
@@ -6616,6 +6733,7 @@ oskvrnjenje
 oslepljivan
 oslići
 oslobađani
+osluhnuti
 osluškivan
 osmatračko
 osmatrani
@@ -6635,11 +6753,13 @@ osnivatelji
 osobin
 osobitosti
 osokoljeni
+osoviti
 osovljen
 osovljeni
 osposobljavan
 osrčje
 osrednjosti
+ostakliti
 ostatni
 ostavioci
 ostaviteljev
@@ -6672,6 +6792,7 @@ otapanja
 otcepljeno
 otčepljivač
 otečeni
+otegliti
 otelovljenja
 oteljen
 otežavanja
@@ -6681,6 +6802,7 @@ otipkan
 otiranje
 otiskati
 otiskivan
+otjecati
 otkidanja
 otkivak
 otkivan
@@ -6691,6 +6813,7 @@ otkrivački
 otkupljenik
 otkupljiv
 otkupljivanja
+otkvačiti
 otmenosti
 otmičarski
 otočački
@@ -6703,7 +6826,9 @@ otpadnice
 otpadničko
 otpadništva
 otpečatiti
+otpetljavati
 otpevani
+otpiliti
 otplaćeni
 otplakati
 otplativ
@@ -6715,6 +6840,7 @@ otpravljan
 otpremno
 otpuhan
 otpuhivati
+otpuhnuti
 otpusnica
 otpusno
 otrčan
@@ -6752,6 +6878,7 @@ ovnujski
 ovojesenji
 ovozimski
 ovršitelji
+ovršiti
 ovsenica
 ovsenice
 ozeblina
@@ -6859,6 +6986,7 @@ parazitiranja
 parazitni
 parazitolozi
 parazitsko
+parcelirati
 parcovi
 parei
 parenhimi
@@ -6939,6 +7067,7 @@ pečatno
 pečatnjaci
 pećinsko
 pedaliranje
+pedalirati
 pedanterije
 pederčine
 pedijatrice
@@ -7122,6 +7251,7 @@ plavosivi
 plavosivo
 plavozelen
 plavozeleni
+plaziti
 plećato
 plejbojev
 pleksusi
@@ -7162,6 +7292,7 @@ pluzi
 plužno
 pljačkašev
 pljačkašice
+pljeskati
 pljusci
 pljuvačni
 pljuvator
@@ -7189,6 +7320,7 @@ pobojavati
 pobolevati
 pobožnici
 pobrkanost
+pobrojiti
 pobuđeni
 pobuđenje
 pobunjeničko
@@ -7220,6 +7352,8 @@ podbačaji
 podboden
 podbraci
 podcentri
+podcrtati
+podcrtavati
 podčinjeni
 podčinjeno
 podđakon
@@ -7262,6 +7396,7 @@ podražavan
 podražavanja
 podražavatelj
 podražen
+podražiti
 podražljivost
 podređivan
 podregije
@@ -7289,7 +7424,9 @@ podstavljeno
 podšišani
 podugačko
 poduprti
+poduzeti
 poduzetnici
+poduzimati
 podvaladžije
 podvaljivan
 podvaljivanja
@@ -7325,6 +7462,7 @@ pogađan
 pogansko
 pogibelji
 poglavit
+pogledavati
 pognojiti
 pogodben
 pogoršani
@@ -7420,6 +7558,7 @@ polivinilski
 poloneze
 polonist
 polonistički
+poloviti
 polovljen
 položajan
 položajnikov
@@ -7432,6 +7571,7 @@ polubranik
 polucije
 polucilindri
 polučasovno
+polučiti
 polučivati
 poludivljaci
 poludivljak
@@ -7504,6 +7644,7 @@ pomagačice
 pomaganja
 pomahnitati
 pomajke
+pomaknuti
 pomaknutost
 pomanjkanja
 pomanjkati
@@ -7514,6 +7655,7 @@ pomažuće
 pomerani
 pometan
 pometeni
+pomicati
 pomilovani
 pomirben
 pomireni
@@ -7521,6 +7663,8 @@ pomirivanje
 pomirljivosti
 pomišljanje
 pomlaćen
+pomladiti
+pomlađivati
 pomoćnički
 pomodarsko
 pomodarstva
@@ -7549,28 +7693,34 @@ ponovljivi
 pontifikalni
 pontin
 poobarati
+poopćiti
 pooštravan
 popareni
 popeglan
+popeglati
 popijeni
 popisani
 popisivan
 popišani
+popizditi
 poplavljivanje
 poplavno
 popločavanja
+popljačkati
 popodevni
 popovanja
 popovsko
 popravilište
 popravljivi
 popržen
+popržiti
 popucali
 popucalo
 populacijsko
 popularisanja
 popunjenosti
 popušeni
+popušiti
 porazbacan
 porazbijan
 poražavan
@@ -7596,6 +7746,7 @@ porodiljstva
 porođeni
 porotnički
 portalov
+portretirati
 portretno
 portretski
 portugalčev
@@ -7643,6 +7794,8 @@ pospanac
 pospanci
 pospešan
 posprdnost
+posprejati
+pospremiti
 posramljivati
 posrebrenje
 posredovani
@@ -7668,12 +7821,15 @@ postratno
 postreljani
 postrojeni
 postroji
+postrožiti
 postulirani
 postumni
 postupajuće
 postupnosti
+posuditi
 posuđivanja
 posustalo
+posvaditi
 posvađani
 posvećenja
 posvećivanja
@@ -7688,11 +7844,14 @@ poširoki
 poškakljati
 pošljunčan
 pošljunčani
+pošpricati
 pošteđivan
 poštenosti
+poštimati
 poštin
 pošumljavan
 pošumljivanje
+potaći
 potaja
 potajan
 potaje
@@ -7714,6 +7873,7 @@ potezanja
 pothlađeni
 pothranjeni
 pothranjivani
+poticati
 potkalibarni
 potkazivanja
 potkin
@@ -7744,6 +7904,7 @@ potražitelj
 potrbušnica
 potrčci
 potrebovati
+potrgati
 potrošačica
 potrošak
 potrošiv
@@ -7778,8 +7939,10 @@ povijuše
 povikan
 povikivanje
 poviknuti
+poviriti
 povisilice
 povisivanje
+povisivati
 povlađivanja
 povraz
 povrazi
@@ -7801,6 +7964,7 @@ pozlaćivati
 pozlatari
 pozlate
 poznanikov
+požderati
 poželjnosti
 požnjeveni
 požurivan
@@ -7848,6 +8012,7 @@ praznoverni
 prčenje
 prčiti
 prćasti
+prditi
 prđenja
 prđenje
 preakademski
@@ -7954,6 +8119,7 @@ preglašavanje
 pregledanja
 pregledavač
 pregledavan
+pregledavati
 preglednosti
 pregnantni
 pregnusni
@@ -8007,6 +8173,7 @@ prekosavski
 prekosi
 prekraćivanja
 prekrcat
+prekrcati
 prekrhak
 prekriv
 prekrizni
@@ -8131,6 +8298,7 @@ prepotreban
 prepozicije
 prepoznan
 prepoznatost
+prepratiti
 preprav
 prepravedan
 prepričani
@@ -8216,6 +8384,7 @@ prešarati
 prešarmantni
 prešišan
 preškolovan
+prešućivati
 prešvercati
 pretakan
 pretakanja
@@ -8225,6 +8394,7 @@ preteranosti
 pretesni
 pretezati
 pretili
+pretjecati
 pretkazanje
 pretklinički
 pretkrivično
@@ -8339,6 +8509,7 @@ pribilježen
 približnost
 pribojavanja
 pribrajati
+pribrojiti
 priček
 pričešćeni
 pričešćivan
@@ -8446,6 +8617,7 @@ prirodin
 prirodnosti
 prirođenje
 prisebnosti
+prisegnuti
 prisiljeni
 priskakanja
 priskakanje
@@ -8472,6 +8644,8 @@ prisvojenja
 prisvojenje
 prisvojno
 prišapnut
+prišapnuti
+prišarafiti
 prišivak
 prišivan
 prištediti
@@ -8505,6 +8679,7 @@ prljanja
 prljavica
 prnjav
 probadan
+probaviti
 probavljanje
 probavljen
 probavljivi
@@ -8538,6 +8713,7 @@ prodekanov
 proderani
 produbljavanja
 produbljivanja
+produhoviti
 produžan
 produžavanja
 produživan
@@ -8570,6 +8746,7 @@ prohladnost
 prohodnosti
 prohujali
 prohujan
+proigrati
 proigravan
 proigravati
 proistekao
@@ -8579,8 +8756,10 @@ proizlaženje
 proizvođačev
 proizvođeni
 projektivno
+projicirati
 prokaljivost
 prokariotski
+prokazivati
 proklinjan
 prokliziti
 prokockani
@@ -8590,6 +8769,7 @@ prokopi
 prokreativan
 prokreativni
 prokrviti
+prokuhavati
 prokula
 prokuljati
 prokurdski
@@ -8599,11 +8779,13 @@ prolamati
 prolapsi
 prolevati
 prolijetati
+prolistati
 proliveni
 prolongacija
 proljevi
 promađarski
 promatračko
+promatrati
 promemorija
 promenadno
 promeškoljiti
@@ -8611,6 +8793,7 @@ promišljaj
 promočen
 promoskovski
 promotorski
+promotriti
 promrznut
 promrznuti
 promućkani
@@ -8698,6 +8881,7 @@ prošetan
 prošišati
 prošivanje
 prošvercan
+prošvrljati
 protecti
 proteg
 proteinurije
@@ -8724,6 +8908,7 @@ protustrujno
 protuuteg
 provaljati
 provaljeni
+provariti
 provedni
 provedno
 proverni
@@ -8744,12 +8929,15 @@ provodnice
 provodnosti
 provokantan
 provokantno
+provoziti
 prozaici
 prozelit
 prozodije
 prozorov
 prozorsko
+prozračiti
 prozračivani
+prozračivati
 prozren
 prozvodnje
 prožiman
@@ -8813,6 +9001,7 @@ pudarica
 puhači
 puhaći
 puhala
+puknuti
 pukotinski
 pukov
 pulmonalni
@@ -8924,6 +9113,7 @@ rasklapan
 rasklimavanje
 rasklop
 rasklopljeno
+raskoliti
 raskoljen
 raskopani
 raskopavan
@@ -8995,6 +9185,7 @@ rastresan
 rastreseni
 rastrežnjenje
 rastrganost
+rastrgati
 rastrzani
 rasturanja
 rastureni
@@ -9095,6 +9286,7 @@ razlomljeni
 razlomljeno
 razloženi
 razlučeni
+razlučivati
 razlučno
 razmahani
 razmahano
@@ -9106,6 +9298,7 @@ razmerni
 razmeštanja
 razmetnik
 razmetnost
+razminirati
 razmišljen
 razmišljnje
 razmnožavanja
@@ -9183,6 +9376,7 @@ redarstveni
 redci
 redengot
 redengoti
+redigirati
 redikulozan
 redukovanja
 reduktivno
@@ -9197,6 +9391,7 @@ refrakcijski
 refraktivni
 refundirani
 regenerisani
+regirati
 registratura
 registrovanja
 regresiranja
@@ -9313,6 +9508,7 @@ rinfuze
 ringlica
 ringlice
 ringlov
+rintati
 risanka
 risanke
 risanje
@@ -9345,6 +9541,7 @@ rodoljupka
 rodopsini
 rodoslovni
 rodoslovno
+rogoboriti
 rogožar
 rogožine
 rogušiti
@@ -9377,6 +9574,7 @@ ropotarnica
 ropsko
 rosin
 rosište
+rositi
 roščić
 rošenje
 roštiljanja
@@ -9461,6 +9659,7 @@ sađenja
 safalada
 safirov
 sagibanje
+sagibati
 sagitalni
 sagledivi
 sagnjiti
@@ -9540,6 +9739,7 @@ sankanja
 sankcijski
 sanjanja
 sanjarice
+sanjkati
 saobraćanja
 saopštavan
 sapetost
@@ -9633,6 +9833,7 @@ sekantno
 sekrecije
 sekretarov
 sekretarstvo
+seksati
 seksizmi
 sekstanti
 sekstili
@@ -9685,6 +9886,7 @@ sessioni
 setov
 setveno
 severci
+sezati
 shakeovi
 shinai
 shizma
@@ -9841,6 +10043,7 @@ skučenosti
 skulpturni
 skupljanja
 skupov
+skvičati
 skvrčiti
 slabašnost
 slabokrvan
@@ -9879,8 +10082,10 @@ slevati
 slezov
 slikarov
 slikavanje
+slikavati
 slikopisi
 slinavost
+sliniti
 slipovi
 slivni
 slivnički
@@ -9917,6 +10122,7 @@ sljepice
 sljepoočni
 sljepulja
 sljezolika
+sljubiti
 smanjivo
 smaran
 smaranja
@@ -9935,6 +10141,7 @@ smešci
 smetanja
 smetenjakov
 smetlarski
+smiksati
 smiliti
 smiraji
 smirenosti
@@ -9942,6 +10149,7 @@ smirenoumlja
 smirenja
 smirivan
 smlačen
+smlaviti
 smlavljen
 smočeni
 smokinzi
@@ -9951,11 +10159,13 @@ smračeno
 smračiti
 smrekinja
 smrskani
+smršaviti
 smrvljeni
 smrzavanja
 smrzavica
 smrzavice
 smućeni
+smućkati
 smuđenje
 smuđev
 smutan
@@ -10004,6 +10214,7 @@ solidnosti
 solilokvij
 solilokviji
 soliranja
+solirati
 solističko
 solni
 solov
@@ -10072,6 +10283,7 @@ sposbnosti
 spotteri
 spoznatljivo
 spoznavanja
+sprašiti
 spratan
 spratno
 spravljanja
@@ -10087,6 +10299,7 @@ sprovodljivo
 sprovodno
 sprovođeni
 sprženi
+spušiti
 sputanosti
 sputavajući
 sputavani
@@ -10358,6 +10571,7 @@ suseljanin
 suspenzivan
 suspenzor
 susprezanje
+susprezati
 sustalost
 sustanarstvo
 sustezanje
@@ -10423,6 +10637,7 @@ sveznadari
 sveznalaštvo
 svibe
 svibovina
+svići
 sviđanja
 svijanje
 svijati
@@ -10431,6 +10646,7 @@ svilare
 svilari
 svilarski
 svilin
+svinuti
 svinjak
 svinjokolje
 sviračev
@@ -10474,6 +10690,7 @@ svršeci
 šapirograf
 šapov
 šaptačice
+šarafiti
 šarani
 šarčev
 šareniti
@@ -10493,6 +10710,7 @@ svršeci
 šećeranin
 šećerci
 šećerenje
+šefovati
 šeikat
 šepavac
 šepavosti
@@ -10504,6 +10722,7 @@ svršeci
 šestpostotni
 šetanja
 šetnjice
+ševiti
 šibani
 šibanja
 šiblja
@@ -10543,6 +10762,7 @@ svršeci
 škriljevac
 škripanja
 škripci
+škripiti
 škripovi
 škrofula
 škropilo
@@ -10562,6 +10782,7 @@ svršeci
 šljokičasto
 šljunci
 šljunčenje
+šmrcati
 šmrcavo
 šmrkanja
 šmrkav
@@ -10590,6 +10811,7 @@ svršeci
 štavilo
 štavljenja
 šteđen
+štekati
 štekavci
 štektav
 štektavo
@@ -10605,7 +10827,9 @@ svršeci
 štrcaji
 štrcalo
 štrcanje
+štrebati
 štreberstvo
+štrikati
 štrkljasti
 štruklji
 štucavice
@@ -10615,6 +10839,7 @@ svršeci
 šugavost
 šukunbaba
 šukundjed
+šuljati
 šumeti
 šumljenje
 šumovitosti
@@ -10676,6 +10901,7 @@ tamnovati
 tamnožuti
 tamnožuto
 tananosti
+tancati
 tančine
 tandemski
 tangentni
@@ -10687,6 +10913,7 @@ tankoslojno
 tantalov
 tanjurasto
 taoizmi
+tapecirati
 tapetiranje
 tapkanja
 tarantulin
@@ -10709,6 +10936,7 @@ tečevine
 tečin
 tegljeni
 tegljenja
+tehnicirati
 tehničarke
 tehnokracija
 tekovi
@@ -10769,6 +10997,7 @@ terine
 termalan
 terminalan
 terminatorov
+terminirati
 terminolog
 termitnjak
 termografi
@@ -10823,6 +11052,7 @@ tipizacije
 tipizirano
 tipizirati
 tipkačica
+tipkati
 tipografsko
 tipov
 tiraninov
@@ -10842,6 +11072,7 @@ titrajući
 titravo
 titularno
 tituliranje
+titulirati
 tjemeni
 tkano
 tkaonica
@@ -10918,6 +11149,7 @@ trabekulum
 tračanja
 tračarenja
 tračarin
+tračati
 tračeri
 tračno
 traćen
@@ -10968,6 +11200,7 @@ treseti
 treskavice
 trešnjevača
 trešnjevina
+treštati
 trezvenjačko
 trgan
 trgovani
@@ -11068,6 +11301,7 @@ truizmi
 truležni
 trunov
 trunja
+trusiti
 trusni
 trustov
 trutovski
@@ -11170,6 +11404,7 @@ udisan
 udisani
 udivljeni
 udobrovoljen
+udobrovoljiti
 udomaćivati
 udomljavanja
 udruživ
@@ -11233,6 +11468,7 @@ ujednačavanja
 ujednačenja
 ujgurski
 ujnin
+ukalkulirati
 ukaljani
 ukapanje
 ukazani
@@ -11251,6 +11487,7 @@ uključivost
 uknjiženja
 ukočenosti
 ukodiran
+ukopčati
 ukopčavanje
 ukopište
 ukopnina
@@ -11283,6 +11520,7 @@ uležištenja
 ulickati
 uličarke
 uliveni
+ulizati
 ulizičko
 ulizivanja
 ulogovanje
@@ -11318,12 +11556,14 @@ umiješano
 umilostivljen
 umireni
 umirivanja
+umiroviti
 umišljaji
 umišljenosti
 umivan
 umivanja
 umivaonice
 umjesnost
+umnažati
 umnosti
 umočeni
 umoljivo
@@ -11332,11 +11572,14 @@ umorstva
 umotani
 umrljati
 umrtvljenost
+unajmljivati
 unazadno
 unazađeni
 unazađivati
 unesrećenik
 unesrećivati
+unići
+uniformirati
 unijaćenja
 unijski
 unioni
@@ -11379,9 +11622,12 @@ upisno
 upisov
 upitanosti
 uplaćivanja
+upletati
 uplitan
 uplivavanje
+uploadati
 upodobljavanja
+upogoniti
 upokojeno
 uporišni
 uporišno
@@ -11396,7 +11642,10 @@ upotpunjivan
 upotreban
 upozoreni
 uprćen
+uprihodovati
 upriličenje
+uprisutniti
+uprizoriti
 uprljani
 upropaštavan
 uprošćenja
@@ -11416,6 +11665,7 @@ uranjen
 uranjeni
 urazumljen
 urbanistika
+urbanizirati
 urbanizmi
 urbinski
 urbocid
@@ -11423,6 +11673,7 @@ urečen
 urečeni
 urednosti
 uredovanje
+uredovati
 uredovni
 uređajev
 uređenosti
@@ -11465,7 +11716,10 @@ uskotračni
 uskovitlan
 uskraćeni
 uskraćivanja
+uskrisiti
 uskrsnuća
+uskrsnuti
+uslišati
 uslišavan
 uslišavati
 uslišenja
@@ -11485,6 +11739,7 @@ usplahiriti
 uspornici
 uspuhani
 usrđa
+ustabiliti
 ustajalost
 ustaljenje
 ustanovljenja
@@ -11495,6 +11750,7 @@ ustavljen
 ustavnosti
 ustavotvorno
 ustegnut
+ustrajati
 ustrčati
 ustreljeni
 ustremljeni
@@ -11515,12 +11771,14 @@ ušesa
 ušivanja
 uškopljeni
 ušljivi
+ušparati
 ušpricavati
 uštinut
 uštopati
 uštrcavanje
 uštrcavati
 ušuškani
+ušutkati
 utabani
 utaboreno
 utaboriti
@@ -11560,6 +11818,7 @@ utrnulosti
 utrobica
 utrostručenje
 utrpan
+utrpati
 utrpavati
 utržen
 utuvljen
@@ -11630,8 +11889,10 @@ uzjašiti
 uzletišta
 uzletni
 uzlovi
+uzljubiti
 uzljubljen
 uzmaci
+uzmanjkati
 uzmasi
 uznapredovan
 uznemiravani
@@ -11664,11 +11925,13 @@ užarstvo
 užegnuti
 užitci
 uživancije
+uživiti
 užurbanosti
 vaganja
 vaginalan
 vaginin
 vagnerijanac
+vagnuti
 vagoneti
 vakufname
 valarski
@@ -11873,6 +12136,7 @@ volujsko
 voluminozni
 voluntarist
 voštan
+vračati
 vragometan
 vragometni
 vragometno
@@ -11904,6 +12168,7 @@ vrlet
 vrletno
 vrletnost
 vrludanja
+vrludati
 vrnuti
 vrpčast
 vrskavo
@@ -11944,6 +12209,8 @@ zabranjivani
 zabrđa
 zabrežja
 zabrinjavanje
+zabrinjavati
+zabrtviti
 zabrtvljen
 zabrujati
 zabuljeno
@@ -11955,6 +12222,7 @@ zaceljivanja
 zacrnjeni
 zacrnjenje
 zacrtavati
+zacrveniti
 zacvrkutati
 začepljivati
 začešljati
@@ -11986,6 +12254,7 @@ zadubljenost
 zadubljivati
 zaduženosti
 zafrkavanja
+zafrkavati
 zagađujuće
 zagasitost
 zagledani
@@ -12006,6 +12275,7 @@ zagolican
 zagorci
 zagorčavan
 zagorčen
+zagorčiti
 zagrađivati
 zagrizeni
 zagrižljivi
@@ -12054,6 +12324,7 @@ zakret
 zakrilje
 zakrivljeno
 zakrpan
+zakrpati
 zakrvavljeno
 zakrvljen
 zakuci
@@ -12063,6 +12334,7 @@ zakukurikati
 zakulisan
 zakupljivan
 zakupno
+zakvačiti
 zalečivo
 zaleđine
 zaleđivati
@@ -12070,6 +12342,7 @@ zaleganja
 zalelujati
 zalepršan
 zalepršani
+zalepršati
 zaletanja
 zaležan
 zaliveni
@@ -12092,6 +12365,7 @@ zamaknuti
 zamantati
 zamaran
 zamaskirani
+zamastiti
 zamašćeni
 zamenički
 zamenljivo
@@ -12178,6 +12452,7 @@ zapretan
 zapretani
 zapretati
 zaprežni
+zaprimati
 zaprljani
 zaprljanosti
 zaprške
@@ -12193,6 +12468,7 @@ zaravnati
 zaražavati
 zaraživati
 zarđalost
+zaredati
 zaređeni
 zaređivanje
 zaređivati
@@ -12201,6 +12477,7 @@ zaribani
 zarinuti
 zarobljivati
 zarolan
+zaručiti
 zaručnici
 zarudeti
 zarumeniti
@@ -12224,6 +12501,7 @@ zaslužnik
 zasnovanosti
 zasnježivanje
 zasoljen
+zasrati
 zastajanja
 zastaršujuće
 zastavnikov
@@ -12258,8 +12536,10 @@ zatezno
 zatiljni
 zatiranja
 zatisnuti
+zatitrati
 zatjerati
 zatočenost
+zatomiti
 zatomljivati
 zatoni
 zator
@@ -12282,6 +12562,7 @@ zaustava
 zaustavljivi
 zaustavljivo
 zavađan
+zavaljati
 zavarani
 zavaravajuće
 zavaravan
@@ -12290,6 +12571,7 @@ zavarivanja
 zavarljivi
 zavejani
 zavereničko
+zaveslati
 zavetovanja
 zavetrine
 zavezivati
@@ -12313,11 +12595,14 @@ zavrtka
 zaziranja
 zazivan
 zazivanja
+zazivati
 zazlatiti
 zazorni
+zazvati
 zazviždati
 zažaren
 zbacivati
+zbariti
 zbirnost
 zblenut
 zblenuto
@@ -12325,9 +12610,11 @@ zbližavan
 zbližen
 zboren
 zbrajanja
+zbrajati
 zbratimljeni
 zbrinjavan
 zbrisani
+zbrojiti
 zbrzani
 zbunjivan
 zdenci
@@ -12365,6 +12652,7 @@ zgomilan
 zgomilati
 zgrabljen
 zgražanja
+zgražati
 zgražavanja
 zgrbiti
 zgrbljeno
@@ -12468,6 +12756,7 @@ zvučnosti
 žaloban
 žalobni
 žalopojan
+žalovati
 žaljen
 žapci
 žaren

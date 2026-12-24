@@ -54,6 +54,14 @@ export const MIN_FREQ_BY_LEN = { 3: 50, 4: 10 };
 /** Drop a word when it is this many times more frequent (per token) in hrWaC than in srWaC. */
 export const MAX_HR_RATIO = 16;
 /**
+ * Infinitives are about twice as frequent per token in hrWaC as in srWaC, for every verb alike
+ * (Croatian "moram nakrcati", Serbian "moram da nakrcam"; measured 2.05 over all verbs, median 2.2
+ * over the verbs both corpora use often). So an infinitive between MAX_HR_RATIO and
+ * MAX_HR_RATIO × INFINITIVE_BIAS is no more Croatian than the verb's other forms, which stay under
+ * the line and are accepted (nakrcan, nakrcali): it is accepted too, in extended.txt.
+ */
+export const INFINITIVE_BIAS = 2;
+/**
  * Drop a lower-case form when srWaC has it as a proper noun (capitalised, tag Np) this many times
  * more often than as a common word: srbija (218366 Np / 2249), ivan, vojvodina. Words that are both
  * (nada 5612/5099, vuk, zora, sunce) stay. Real words over the line go in allow.txt (vučić, novak).
@@ -149,6 +157,7 @@ const comparative = new Set(); // forms with a comparative reading (lošije, top
  */
 const srTotal = new Map();
 const nonLexical = new Set(); // forms with a proper-noun / abbreviation / residual reading (beograd, itd)
+const infinitives = new Set(); // head-words with an infinitive reading (see INFINITIVE_BIAS)
 const npTotal = new Map(); // lower-cased proper-noun form (Srbija -> srbija) -> its total count in srWaC
 const srK = await scanLex(srFile, (form, lemma, tag, freq) => {
   if (tag.startsWith('Np')) { const lc = form.toLowerCase(); if (WORD_RE.test(lc)) npTotal.set(lc, (npTotal.get(lc) || 0) + freq); }
@@ -160,6 +169,7 @@ const srK = await scanLex(srFile, (form, lemma, tag, freq) => {
     if (/^Nc.pn/.test(tag)) { const p = plural.get(form); if (!p || freq > p.freq) plural.set(form, { lemma, freq }); }
     if (!acceptInflectedTag(tag)) return;
   } else if (!acceptTag(tag)) return;
+  else if (acceptTag(tag) === 'V') infinitives.add(form);
   sr.set(form, Math.max(sr.get(form) || 0, freq));
 });
 
@@ -189,10 +199,26 @@ function hasEkavianTwin(w) {
   return false;
 }
 
-/** True when the form is used in hrWaC at least MAX_HR_RATIO times more often (per token) than in srWaC. */
-function croatian(w) {
+/** True when the form is used in hrWaC at least `max` times more often (per token) than in srWaC. */
+function croatian(w, max = MAX_HR_RATIO) {
   const s = srTotal.get(w) || 0;
-  return !!hrK && s > 0 && ((hr.get(w) || 0) / hrK) / (s / srK) >= MAX_HR_RATIO;
+  return !!hrK && s > 0 && ((hr.get(w) || 0) / hrK) / (s / srK) >= max;
+}
+/**
+ * Ijekavian infinitives the head-word test above misses, because srLex lacks the ekavian verb
+ * (dolijetati: doletati) or the jat is not a plain "ije"/"je" (nasmijati: nasmejati, zagrijavati:
+ * zagrevati, obilježiti: obeležiti, odnjegovati: odnegovati). Used only for the infinitives that
+ * INFINITIVE_BIAS would let back in: the ekavian twin may be a word of any source.
+ */
+const JAT_TWINS = [['ije', 'e'], ['je', 'e'], ['ija', 'eja'], ['ija', 'e'], ['ilje', 'ele'], ['nje', 'ne']];
+function ijekavianInfinitive(w) {
+  for (const [ije, e] of JAT_TWINS) {
+    for (let i = w.indexOf(ije, 1); i > 0; i = w.indexOf(ije, i + 1)) {
+      const alt = w.slice(0, i) + e + w.slice(i + ije.length);
+      if (formLemmas.has(alt) || hunspell.has(alt) || cc0.has(alt)) return true;
+    }
+  }
+  return false;
 }
 const shortOf = (w) => MIN_FREQ_BY_LEN[splitLetters(w).length];
 const minCore = (w) => Math.max(MIN_FREQ_CORE, shortOf(w) || 0);
@@ -249,12 +275,17 @@ const core = new Set(), extended = new Set();
 const ijeLemmas = new Set();
 const rejected = new Set(); // dropped as Croatian, ijekavian or a name: extra.txt must not bring them back
 const names = []; // every form dropped as a proper noun, for review (--dropped)
-let droppedHr = 0, droppedIje = 0;
+let droppedHr = 0, droppedIje = 0, infinitivesKept = 0;
 for (const [w, freq] of sr) {
   if (block.has(w) || nameList.has(w)) continue;
   if (properName(w)) { rejected.add(w); names.push(w); continue; }
   if (hasEkavianTwin(w) && !allow.has(w)) { droppedIje++; ijeLemmas.add(w); rejected.add(w); continue; }
-  if (croatian(w)) { droppedHr++; rejected.add(w); continue; }
+  if (croatian(w)) {
+    // an infinitive over the line only by the infinitive bias (nakrcati, istrpiti, puknuti): accepted,
+    // but never a spine or the computer's best word, since Croatian-leaning verbs pass here too
+    if (infinitives.has(w) && !croatian(w, MAX_HR_RATIO * INFINITIVE_BIAS) && extOk(w, freq) && !ijekavianInfinitive(w)) { infinitivesKept++; extended.add(w); continue; }
+    droppedHr++; rejected.add(w); continue;
+  }
   if (freq >= minCore(w)) core.add(w);
   else if (extOk(w, freq)) extended.add(w);
 }
@@ -366,7 +397,7 @@ const rel = Object.fromEntries(Object.entries(freq).sort((a, b) => b[1] - a[1]).
 fs.writeFileSync(path.join(outDir, 'letter-freq.json'), JSON.stringify(rel, null, 2) + '\n', 'utf8');
 
 const byLen = (set) => { const m = {}; for (const w of set) { const n = splitLetters(w).length; m[n] = (m[n] || 0) + 1; } return m; };
-console.log(`srLex head-words considered: ${sr.size}; dropped as Croatian-only: ${droppedHr}; dropped as ijekavian: ${droppedIje}; blocked: ${block.size}; plurals added: ${plurals}`);
+console.log(`srLex head-words considered: ${sr.size}; dropped as Croatian-only: ${droppedHr} (infinitives kept in extended: ${infinitivesKept}); dropped as ijekavian: ${droppedIje}; blocked: ${block.size}; plurals added: ${plurals}`);
 console.log(`core: ${core.size} words`, byLen(core));
 console.log(`extended: ${extended.size} words`, byLen(extended));
 console.log(`forms: ${forms.size} words (dropped as Croatian: ${formsHr}, as ijekavian: ${formsIje})`);

@@ -69,6 +69,12 @@ The build needs a bigger heap for the two lists; `npm run dict` passes `--max-ol
    kolovoz) sit far below that; Croatian-only words sit at 30–400. Both sides use the form's total
    count over all its readings (obzir is mostly tagged accusative, so its nominative row alone made
    it look Croatian).
+   Infinitives get twice the room (`INFINITIVE_BIAS`): Croatian says "moram nakrcati" where Serbian
+   says "moram da nakrcam", so every infinitive is about twice as frequent in hrWaC (2.05 over all
+   verbs) and the ratio dropped the infinitive of verbs whose other forms were accepted (nakrcati
+   next to nakrcan, nakrcali; istrpiti, puknuti, popušiti). An infinitive between 16 and 32 goes to
+   `extended.txt`: accepted, never the spine or the set word, because Croatian-leaning verbs
+   (komprimirati, zbrajati) pass there too. Ijekavian ones stay out (nasmijati, obilježiti, ugrijati).
 5. Ijekavian filter: srLex maps most ijekavian forms to an ekavian lemma, but some are their own
    lemma (ljetopisac, savjesno, cvijet). A word is dropped when turning one "ije"/"je" (not at the
    start of the word) into "e" gives another head-word (letopisac, savesno, cvet). An inflected form
