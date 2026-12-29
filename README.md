@@ -200,7 +200,8 @@ Cloudflare Pages Functions with a D1 database; without it, or while it is down, 
 - **Players.** A random key kept in the browser; no accounts. A day is posted by itself as soon as its
   fifth game is over and is on the list as "Anonimno". A nickname, once given, goes on that result and
   on every other one of the player. So `results` has every day finished since the launch of the list,
-  one row per browser.
+  one row per browser. A player from before the list without a nickname (one who has seen the Barič appeal
+  open by itself) is asked for it once, on the home screen (`src/components/AskName.jsx`).
 - **Checking.** The game posts the answers, not the points, and the server works the points out with
   the same code (`src/engine/verify.js`). The solutions ship with the game, so somebody who digs
   them out can still post a perfect day.

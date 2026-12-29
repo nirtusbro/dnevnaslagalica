@@ -4,7 +4,7 @@ import { Btn, Gold, Panel, Kicker } from './ui.jsx';
 
 const igraca = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'igrač' : 'igrača');
 
-function NameForm({ start, busy, label, onSave, onCancel }) {
+export function NameForm({ start, busy, label, onSave, onCancel }) {
   const [text, setText] = useState(start);
   const [bad, setBad] = useState(false);
   const submit = (e) => {

@@ -45,14 +45,16 @@ export function useBoard(s) {
   const ready = shown ? 'results' : waiting ? 'over' : '';
   useEffect(() => { if (ready) load(loadPlayer()); }, [ready, load]);
 
-  /** Give a nickname, or change it. */
+  /** Give a nickname, or change it, whether or not a day was ever posted. Throws when the server did not take it. */
+  const saveName = async (name) => { await rename(player.key, name); keep({ name }); };
+
+  /** The same from the list on the results screen, which then shows it. */
   const setName = async (name) => {
     const p = { ...player, name };
     if (player.posted !== s.day) return load(p);
     setBusy(true); setError('');
     try {
-      await rename(p.key, name);
-      keep({ name });
+      await saveName(name);
       return await load(p);
     } catch (e) {
       setError(e.status ? e.message : 'Nadimak nije sačuvan. Pokušaj ponovo.'); setBusy(false);
@@ -60,5 +62,5 @@ export function useBoard(s) {
     }
   };
 
-  return { on: online, player, board: board && board.day === s.day ? board : null, error, busy, canPost: !!answers, setName, retry: () => load(player) };
+  return { on: online, player, board: board && board.day === s.day ? board : null, error, busy, canPost: !!answers, saveName, setName, retry: () => load(player) };
 }

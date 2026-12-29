@@ -19,6 +19,7 @@ import Results from './screens/Results.jsx';
 import Stats from './screens/Stats.jsx';
 import Archive from './screens/Archive.jsx';
 import How from './screens/How.jsx';
+import AskName from './components/AskName.jsx';
 import { activeSeason } from './season.js';
 import { Garland, Snow, Sky } from './components/Festive.jsx';
 
@@ -343,6 +344,7 @@ export default function App() {
             </div>
           </div>
         </div>
+        {s.ready && s.screen === 'home' && <AskName save={board.saveName} onSaved={() => toast('Nadimak je sačuvan')} />}
         {s.toast && <div role="status" className="toast">{s.toast}</div>}
       </div>
     </div>
