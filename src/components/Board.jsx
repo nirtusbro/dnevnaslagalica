@@ -31,6 +31,19 @@ const Row = ({ r }) => (
   </li>
 );
 
+/** The player's place right under the points, for screens where the list itself is further down. Leads to it. */
+export function PlaceBar({ b, style }) {
+  const { board } = b, me = board?.me;
+  const toList = () => document.getElementById('dnevna-lista')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  return (
+    <button type="button" className="place-bar" onClick={toList} style={style}>
+      <span className="board-place">{me ? me.rank + '. mesto' : 'Dnevna lista'}</span>
+      {board && board.total > 0 && <span className="board-note">{me ? <>od {board.total}<span className="place-word"> igrača</span></> : `${board.total} ${igraca(board.total)}`}</span>}
+      <span className="place-go">Lista ↓</span>
+    </button>
+  );
+}
+
 /** Today's list under (or beside) the result. */
 export default function Board({ b }) {
   const [editing, setEditing] = useState(false);
@@ -40,7 +53,7 @@ export default function Board({ b }) {
   const save = async (name) => { if (await b.setName(name)) setEditing(false); };
 
   return (
-    <Panel className="board">
+    <Panel className="board" id="dnevna-lista">
       <div className="board-head">
         <Kicker>Dnevna lista</Kicker>
         {board && board.total > 0 && <span className="board-note">{board.total} {igraca(board.total)}</span>}

@@ -194,7 +194,7 @@ reachable) number is the bar; Ko zna zna uses 10 s per question instead of a buz
 ## Leaderboard
 
 The results screen has a list of the day: the best 20 players, your place and the share of players you
-beat. Players with the same points share a place. It needs the server in `server/`,
+beat. On phones, where the list is under the result, the place also stands right below the points. Players with the same points share a place. It needs the server in `server/`,
 Cloudflare Pages Functions with a D1 database; without it, or while it is down, the game plays as it always has.
 
 - **Players.** A random key kept in the browser; no accounts. A day is posted by itself as soon as its

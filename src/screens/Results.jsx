@@ -4,7 +4,7 @@ import { pad3, dateOfDay, MONTHS, secondsToMidnight, hms, dani } from '../engine
 import { summarize } from '../engine/stats.js';
 import { GRADE_COLORS, MUTE, N, Y, W, CY, GR, O, I2 } from '../theme.js';
 import { Btn, Gold, Panel, Kicker, CountUp } from '../components/ui.jsx';
-import Board from '../components/Board.jsx';
+import Board, { PlaceBar } from '../components/Board.jsx';
 import { Compare } from '../components/Challenge.jsx';
 import { revealOf, RevealHead, KzList } from './Between.jsx';
 
@@ -78,6 +78,7 @@ export default function Results({ s, nav, now, vp, board, challenge }) {
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(84px,24cqw,128px)', lineHeight: .95, letterSpacing: '-.03em', color: Y }}>{seen.current ? total : <CountUp to={total} dur={1300} />}</span><span style={{ fontWeight: 800, fontSize: 'clamp(18px,4.6cqw,22px)', color: I2 }}>/ {MAX_TOTAL}</span></div>
           <span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(18px,4.6cqw,22px)', textTransform: 'uppercase' }}>{remarkFor(total, MAX_TOTAL)}</span>
         </div>
+        {list && !vp.stage && <PlaceBar b={board} style={{ animation: anim('rise .4s .5s both') }} />}
         <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: 'clamp(6px,1.8cqw,10px)' }}>
           {GAMES.map((g, i) => { const gr = grade(i, s.scores[i], maxes[i]); const can = reviewable(s, i); return (
             <button key={i} type="button" className="col res-tile" disabled={!can} onClick={() => setOpen(i)} aria-label={can ? g.name + ': pogledaj kako je prošlo' : g.name} style={{ alignItems: 'center', gap: 6, minWidth: 0, background: 'none', border: 'none', padding: 0, color: 'inherit', font: 'inherit', cursor: can ? 'pointer' : 'default' }}>
