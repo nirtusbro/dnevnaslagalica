@@ -97,7 +97,7 @@ export default function Results({ s, nav, now, vp, board, challenge }) {
             <span>Podeli rezultat</span>
           </Gold>
         )}
-        <div className="well" style={{ position: 'relative', padding: '12px 16px', display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 10, marginTop: -8 }}><Kicker>Sledeći izazov za</Kicker><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 22 }}>{countdown}</span></div>
+        <div className="well" style={{ position: 'relative', padding: '12px 8px', display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 'clamp(6px,2.6cqw,10px)', marginTop: -8, whiteSpace: 'nowrap' }}><Kicker style={{ fontSize: 'clamp(10px,3.6cqw,13px)' }}>Sledeći izazov za</Kicker><span className="mono" style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 'clamp(17px,6cqw,22px)' }}>{countdown}</span></div>
         <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', borderTop: '1px solid oklch(0.45 0.14 258 / .5)', paddingTop: 16 }}>
           {stats3.map((x, i) => <div key={i} className="col" style={{ alignItems: 'center', gap: 4, padding: 4 }}><span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 28, lineHeight: 1, color: x.c }}>{x.v}</span><Kicker style={{ fontSize: 11, color: I2, textAlign: 'center' }}>{x.l}</Kicker></div>)}
         </div>
