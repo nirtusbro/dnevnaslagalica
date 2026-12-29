@@ -1,0 +1,13 @@
+{
+  "name": "slagalica-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler d1 migrations apply slagalica --local && wrangler pages dev --port 8787",
+    "deploy": "npm run build && wrangler d1 migrations apply slagalica --remote && wrangler pages deploy --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

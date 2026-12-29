@@ -74,11 +74,17 @@ export function recentDays(history, today, n = 14) {
 /** One emoji per game, in GAMES order; printed as a header row above the grade squares. */
 const SHARE_ICONS = ['🔤', '🔢', '🙂', '❓', '🧩'];
 
-/** Share card text. */
-export function shareText(day, scores, total, streak, url, maxes = GAMES.map((g) => g.max)) {
+/** Serbian plural: 1 poen, 21 poen, 11 poena, 93 poena. */
+export function poena(n) {
+  const a = Math.abs(n);
+  return a % 10 === 1 && a % 100 !== 11 ? 'poen' : 'poena';
+}
+
+/** Share card text. `beat`: percentage of the players on the day's list with fewer points, mentioned from 50 up. */
+export function shareText(day, scores, total, streak, url, maxes = GAMES.map((g) => g.max), beat = null) {
   const sq = scores.map((x, i) => (x == null ? '⬜' : ['🟩', '🟨', '🟧', '🟥'][grade(i, x, maxes[i])])).join('');
   const dani = streak % 10 === 1 && streak % 100 !== 11 ? 'dan' : 'dana';
-  return `Dnevna Slagalica #${String(day).padStart(3, '0')}\n\n${SHARE_ICONS.join('')}\n${sq}\n${total} poena\n🔥 ${streak} ${dani}\n\n${url}`;
+  return `Dnevna Slagalica #${String(day).padStart(3, '0')}\n\n${SHARE_ICONS.join('')}\n${sq}\n${total} ${poena(total)}${beat >= 50 ? ` · bolje od ${beat}% igrača` : ''}\n🔥 ${streak} ${dani}\n\n${url}`;
 }
 
 /**
@@ -95,7 +101,7 @@ export function shareCodes() {
   return Array.from({ length: 4 ** n }, (_, k) => k.toString(4).padStart(n, '0'));
 }
 
-/** Address to put in the share text: its preview picture shows the result tiers. */
+/** Address to put in the share text: its preview picture shows the result tiers. Used when there is no server (online.js linkTo). */
 export function shareUrl(site, scores, maxes) {
   return `${site}/r/${shareCode(scores, maxes)}/`;
 }

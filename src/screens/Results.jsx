@@ -4,6 +4,8 @@ import { pad3, dateOfDay, MONTHS, secondsToMidnight, hms, dani } from '../engine
 import { summarize } from '../engine/stats.js';
 import { GRADE_COLORS, MUTE, N, Y, W, CY, GR, O, I2 } from '../theme.js';
 import { Btn, Gold, Panel, Kicker, CountUp } from '../components/ui.jsx';
+import Board from '../components/Board.jsx';
+import { Compare } from '../components/Challenge.jsx';
 import { revealOf, RevealHead, KzList } from './Between.jsx';
 
 const reviewable = (s, i) => s.scores[i] != null && !!s.reveals[i];
@@ -40,7 +42,7 @@ export const Legend = ({ size = 10, style }) => (
   </div>
 );
 
-export default function Results({ s, nav, now }) {
+export default function Results({ s, nav, now, vp, board, challenge }) {
   const total = totalOf(s.scores);
   const maxes = maxesOf(s.puzzle);
   const MAX_TOTAL = maxTotalOf(s.puzzle);
@@ -61,8 +63,14 @@ export default function Results({ s, nav, now }) {
   const anim = (a) => (seen.current ? undefined : a);
   const canOpen = s.scores.some((_, i) => reviewable(s, i));
 
+  const rival = challenge && challenge.day === (s.practice ? s.practiceDay : s.day) ? challenge : null;
+  const list = board.on && !s.practice;
+  const side = open == null && (rival || list); // beside the result in the TV stage, under it elsewhere
+
   return (
-    <div ref={top} style={{ width: '100%', maxWidth: open === 3 ? 820 : 580, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16, padding: '4px 0 32px', containerType: 'inline-size' }}>
+    <div ref={top} style={{ width: '100%', maxWidth: open === 3 ? 820 : side && vp.stage ? 1004 : 580, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16, padding: '4px 0 32px' }}>
+      <div className="res-cols">
+      <div className={side ? 'res-main' : undefined} style={{ containerType: 'inline-size', width: '100%' }}>
       {open != null ? <GameReview s={s} gi={open} go={setOpen} close={() => setOpen(null)} /> : <Panel style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(18px,5cqw,30px)', display: 'flex', flexDirection: 'column', gap: 'clamp(18px,4.4cqw,24px)', animation: 'rise .4s both' }}>
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>{!seen.current && confetti.map((q, i) => <span key={i} style={{ position: 'absolute', left: q.left, top: 0, width: q.sz, height: q.sz, borderRadius: 1, background: q.c, opacity: 0, animation: 'confetti 1.8s cubic-bezier(.3,.6,.5,1) both', animationDelay: q.d + 'ms' }} />)}</div>
         <div className="col" style={{ position: 'relative', alignItems: 'center', gap: 6, textAlign: 'center' }}>
@@ -93,6 +101,12 @@ export default function Results({ s, nav, now }) {
           {stats3.map((x, i) => <div key={i} className="col" style={{ alignItems: 'center', gap: 4, padding: 4 }}><span style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 28, lineHeight: 1, color: x.c }}>{x.v}</span><Kicker style={{ fontSize: 11, color: I2, textAlign: 'center' }}>{x.l}</Kicker></div>)}
         </div>
       </Panel>}
+      </div>
+      {side && <div className="res-side">
+        {rival && <Compare c={rival} scores={s.scores} />}
+        {list && <Board b={board} />}
+      </div>}
+      </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, animation: anim('fadeIn .5s 1s both') }}>
         <Btn onClick={nav.stats} style={{ height: 44, padding: '0 18px' }}>Statistika</Btn>
         <Btn onClick={nav.archive} style={{ height: 44, padding: '0 18px' }}>Arhiva</Btn>

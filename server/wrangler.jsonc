@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // A Pages project and not a plain Worker: only Pages can sit on a subdomain whose DNS is not at Cloudflare.
+  "name": "dnevna-slagalica",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    // Put the id that `npx wrangler d1 create slagalica` prints here before the first deploy. `npm run dev` does not need it.
+    {
+      "binding": "DB",
+      "database_name": "slagalica",
+      "database_id": "48ce35e5-5fb2-4790-8def-30322134f179",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

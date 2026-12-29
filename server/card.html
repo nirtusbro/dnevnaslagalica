@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- The picture of a shared result. build.mjs draws it in headless Chrome and cuts it into parts, see
+     src/card.js: a game must stay inside its own 240 px column above y = 480, the total below it. -->
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8" />
+  <title>Dnevna Slagalica: result</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF; }
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    @font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF; }
+    @font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; src: url(../public/fonts/archivo-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    html, body { width: 1200px; height: 632px; overflow: hidden; background: #3352d8; }
+    .tv-screen { width: 1200px; height: 632px; min-height: 0; padding: 0; display: block; }
+    .ov { position: absolute; }
+    .card-logo { position: absolute; left: 0; right: 0; top: 26px; margin: 0 auto; width: max-content; z-index: 1; gap: 10px; }
+    .card-logo .logo-top { font-size: 42px; -webkit-text-stroke: 3px oklch(0.15 0.08 270); text-shadow: 3px 4px 0 oklch(0.1 0.06 272); }
+    .card-logo .logo-tiles { gap: 6px; }
+    .card-logo .logo-tiles .tile { width: 54px; height: 64px; font-size: 45px; border-radius: 7px; -webkit-text-stroke: 2px oklch(0.12 0.06 270); text-shadow: 3px 3px 0 oklch(0.1 0.06 272);
+      box-shadow: inset 0 0 0 3px #d0dcfa, inset 0 0 0 4.5px oklch(0.45 0.17 266), inset 0 6px 8px oklch(1 0 0 / .28), 0 0 0 2px var(--edge), 4px 5px 0 var(--drop); }
+    .row { position: absolute; z-index: 1; top: 186px; left: 0; display: grid; grid-template-columns: repeat(5, 240px); }
+    .game { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .sq { width: 204px; height: 204px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: oklch(0.26 0.117 262); text-shadow: none; font-weight: 900; font-style: italic; line-height: 1;
+      box-shadow: inset 0 4px 0 oklch(1 0 0 / .4), inset 0 -7px 0 oklch(0 0 0 / .16), 0 0 0 4px var(--edge), 7px 9px 0 var(--drop); }
+    .sq b { font-size: 108px; letter-spacing: -.03em; }
+    .sq b.long { font-size: 84px; line-height: 108px; }
+    .sq span { font-size: 34px; opacity: .72; }
+    .name { font-weight: 900; font-size: 28px; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; color: oklch(0.99 0.005 250); text-shadow: 2px 3px 0 oklch(0.1 0.06 272); }
+    .total { position: absolute; z-index: 1; left: 0; right: 0; top: 480px; height: 146px; display: flex; align-items: center; justify-content: center; gap: 20px; font-weight: 900; font-style: italic; line-height: 1; paint-order: stroke fill; }
+    .total b { font-size: 118px; letter-spacing: -.02em; color: #fcd61e; -webkit-text-stroke: 7px oklch(0.12 0.06 270); paint-order: stroke fill; text-shadow: 5px 6px 0 oklch(0.1 0.06 272); }
+    .total span { font-size: 58px; text-transform: uppercase; transform: translateY(18px); -webkit-text-stroke: 5px oklch(0.12 0.06 270); paint-order: stroke fill; text-shadow: 4px 5px 0 oklch(0.1 0.06 272); }
+  </style>
+</head>
+<body>
+  <div class="tv-screen">
+    <div aria-hidden="true" class="ov ov-glow"></div>
+    <div class="logo card-logo">
+      <span class="logo-top">DNEVNA</span>
+      <span class="logo-tiles"><span class="tile">S</span><span class="tile">L</span><span class="tile">A</span><span class="tile">G</span><span class="tile">A</span><span class="tile">L</span><span class="tile">I</span><span class="tile">C</span><span class="tile">A</span></span>
+    </div>
+    <div class="row" id="row"></div>
+    <div class="total" id="total"><b></b><span></span></div>
+  </div>
+  <script>
+    // build.mjs passes everything in: games [{name, score, max, color}], total {n, word}
+    var row = document.getElementById('row'), total = document.getElementById('total');
+    var minus = function (n) { return String(n).replace('-', '−'); };
+    function setCard(games, t) {
+      if (games) row.innerHTML = games.map(function (g) {
+        return '<div class="game"><div class="sq" style="background:' + g.color + '"><b' + (String(g.score).length > 2 ? ' class="long"' : '') + '>' + minus(g.score) + '</b><span>/' + g.max + '</span></div><div class="name">' + g.name + '</div></div>';
+      }).join('');
+      total.firstChild.textContent = minus(t.n); total.lastChild.textContent = t.word;
+    }
+  </script>
+</body>
+</html>

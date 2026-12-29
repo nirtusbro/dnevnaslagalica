@@ -6,6 +6,7 @@ import * as mb from './engine/mojbroj.js';
 import * as sk from './engine/skocko.js';
 import * as kz from './engine/kozna.js';
 import * as as from './engine/asocijacije.js';
+import { MAX_GUESS } from './engine/verify.js';
 import { I2, O, R, Y } from './theme.js';
 
 export const SCREENS = ['home', 'game', 'between', 'results', 'stats', 'archive', 'how'];
@@ -18,7 +19,8 @@ export function freshGame() {
     kz: { q: 0, pick: null, res: [], score: 0, to: false },
     // target: the field being typed into ({kind:'col', c} | {kind:'final'} | null); tried: a guess was
     // made since the last field was opened, so no more guessing until another field opens.
-    a: { open: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], sol: [0, 0, 0, 0], fin: 0, earn: 0, act: 0, target: null, tried: false, input: '', msg: '', msgC: I2, shake: 0, newKey: '' },
+    // moves: every field opened and every guess, in order, for the leaderboard (engine/verify.js).
+    a: { open: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], sol: [0, 0, 0, 0], fin: 0, earn: 0, act: 0, target: null, tried: false, input: '', msg: '', msgC: I2, shake: 0, newKey: '', moves: [] },
   };
 }
 
@@ -98,16 +100,6 @@ function slSubmit(s, timeout = false) {
 }
 
 // ---------- Moj broj ----------
-const bestDiffCache = new Map();
-/** Distance of the closest reachable value to the target (0 when the target is reachable). */
-export function mbBestDiff(P) {
-  if (P.solution) return 0;
-  if (Number.isInteger(P.bestDiff)) return P.bestDiff;
-  const key = P.numbers.join(',') + '>' + P.target;
-  if (!bestDiffCache.has(key)) bestDiffCache.set(key, mb.solve(P.numbers, P.target).diff);
-  return bestDiffCache.get(key);
-}
-
 function mbSubmit(s, timeout = false) {
   if (s.locked && !timeout) return s;
   const P = s.puzzle.mojBroj;
@@ -115,11 +107,11 @@ function mbSubmit(s, timeout = false) {
   const v = mb.evaluate(g.mb.tok, P.numbers);
   const txt = g.mb.tok.length ? mb.format(g.mb.tok, P.numbers) : '';
   const bad = (msg) => ({ ...s, game: { ...g, mb: { ...g.mb, shake: g.mb.shake + 1, msg, msgC: O } } });
-  const fin = (st, pts, val) => finish(st, pts, { expr: txt, val, timeout }, 800);
+  const fin = (st, pts, val) => finish(st, pts, { expr: txt, val, timeout, tok: g.mb.tok }, 800);
   if (v == null) return timeout ? fin(s, 0, null) : bad('Izraz nije potpun');
   if (!Number.isInteger(v)) return timeout ? fin(s, 0, null) : bad('Rezultat mora biti ceo broj');
   const d = Math.abs(P.target - v);
-  const pts = mb.pointsFor(P.target, v, mbBestDiff(P));
+  const pts = mb.pointsFor(P.target, v, mb.bestDiff(P));
   const msg = d === 0 ? 'Tačno!' : pts === mb.POINTS ? 'Najbliže moguće!' : pts ? 'Blizu! Razlika ' + d + ' · +' + pts : 'Razlika ' + d;
   const mb2 = { ...g.mb, msg, msgC: pts ? Y : I2 };
   return fin({ ...s, game: { ...g, mb: mb2 }, running: false }, pts, v);
@@ -166,6 +158,9 @@ function kzNext(s) {
 const A_OPEN_FIRST = 'Prvo otvori bar jedno polje';
 const A_LOCKED = 'Otvori novo polje pre sledećeg pokušaja';
 
+/** The move list with one more move. A game begun before moves were kept has no list and stays without one. */
+const logged = (A, move) => A.moves && [...A.moves, move];
+
 /** Can the player start a guess now? Returns an error message or null. */
 export function aBlocked(A) {
   if (!A.open.some((r) => r.some(Boolean))) return A_OPEN_FIRST;
@@ -203,28 +198,29 @@ function aGuess(s) {
   if (r === 'empty') return s;
   const why = aBlocked(A);
   if (why) return { ...s, game: { ...g, a: { ...A, target: null, msg: why, msgC: O, shake: A.shake + 1 } } };
+  const moves = logged(A, [A.target.kind === 'final' ? 4 : A.target.c, A.input.slice(0, MAX_GUESS)]);
   if (r === 'miss') {
     const again = as.allOpen(A.open);
-    return { ...s, game: { ...g, a: { ...A, target: null, tried: true, input: '', msg: again ? 'Netačno, pokušaj ponovo' : 'Netačno. ' + A_LOCKED, msgC: R, shake: A.shake + 1 } } };
+    return { ...s, game: { ...g, a: { ...A, moves, target: null, tried: true, input: '', msg: again ? 'Netačno, pokušaj ponovo' : 'Netačno. ' + A_LOCKED, msgC: R, shake: A.shake + 1 } } };
   }
   if (A.target.kind === 'final') {
     const w = as.finalWorth(A.open, A.sol);
     const pts = A.earn + w;
     const sol = A.sol.map((x) => x || 2);
-    const a2 = { ...A, fin: 1, sol, open: A.open.map((row) => row.map(() => 1)), target: null, input: '', msg: 'Konačno rešenje! +' + w, msgC: Y };
-    return finish({ ...s, game: { ...g, a: a2 } }, pts, { sol, fin: 1, earn: pts, open: A.open }, 1800);
+    const a2 = { ...A, moves, fin: 1, sol, open: A.open.map((row) => row.map(() => 1)), target: null, input: '', msg: 'Konačno rešenje! +' + w, msgC: Y };
+    return finish({ ...s, game: { ...g, a: a2 } }, pts, { sol, fin: 1, earn: pts, open: A.open, moves }, 1800);
   }
   const c = A.target.c; const v = as.columnValue(A.open[c]);
   const sol = [...A.sol]; sol[c] = 1;
   const open = A.open.map((row) => [...row]); open[c] = [1, 1, 1, 1];
-  return { ...s, game: { ...g, a: { ...A, sol, open, earn: A.earn + v, target: null, tried: false, input: '', act: c, msg: 'Kolona ' + P.cols[c].L + ' rešena · +' + v, msgC: Y } } };
+  return { ...s, game: { ...g, a: { ...A, moves, sol, open, earn: A.earn + v, target: null, tried: false, input: '', act: c, msg: 'Kolona ' + P.cols[c].L + ' rešena · +' + v, msgC: Y } } };
 }
 
 function aGiveUp(s, timeout = false) {
   const g = s.game; const A = g.a;
   if (s.locked || A.fin) return s;
   const a2 = { ...A, fin: 2, sol: A.sol.map((x) => x || 2), open: A.open.map((r) => r.map(() => 1)), msg: timeout ? 'Vreme je isteklo' : 'Rešenje je otkriveno', msgC: O };
-  return finish({ ...s, game: { ...g, a: a2 } }, A.earn, { sol: [...A.sol], fin: 2, earn: A.earn, timeout, open: A.open }, 1900);
+  return finish({ ...s, game: { ...g, a: a2 } }, A.earn, { sol: [...A.sol], fin: 2, earn: A.earn, timeout, open: A.open, moves: A.moves }, 1900);
 }
 
 /**
@@ -298,7 +294,6 @@ export function reducer(s, action) {
     case 'PRACTICED': return { ...s, practiced: action.practiced };
     case 'TOAST': return { ...s, toast: action.msg };
     case 'TOAST_CLEAR': return { ...s, toast: null };
-    case 'RESET': return { ...initialState(), ready: true, day: s.day, puzzle: s.puzzle, history: {}, dictionary: s.dictionary };
 
     // Slagalica
     case 'SL_ADD': {
@@ -349,7 +344,7 @@ export function reducer(s, action) {
       const { c, k } = action;
       if (g.a.sol[c] || g.a.open[c][k]) return { ...s, game: { ...g, a: { ...g.a, act: c, ...closeOtherCol(g.a, c) } } };
       const open = g.a.open.map((r) => [...r]); open[c][k] = 1;
-      return { ...s, game: { ...g, a: { ...g.a, open, act: c, tried: false, msg: '', newKey: c + '-' + k, ...closeOtherCol(g.a, c) } } };
+      return { ...s, game: { ...g, a: { ...g.a, open, moves: logged(g.a, [c, k]), act: c, tried: false, msg: '', newKey: c + '-' + k, ...closeOtherCol(g.a, c) } } };
     }
     case 'A_ACT': return { ...s, game: { ...g, a: { ...g.a, act: action.c, ...closeOtherCol(g.a, action.c) } } };
     case 'A_EDIT': return !inGame ? s : aEdit(s, action);

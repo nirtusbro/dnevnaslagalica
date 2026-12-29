@@ -45,6 +45,7 @@ src/
     sample.js      the hand-made puzzle used every day for now
     index.js       loadPuzzle(day) — replace fetchPuzzle() with the real daily feed
   state.js       the entire game flow as a pure reducer (tested in test/state.test.js)
+  online.js, useBoard.js   leaderboard client
   App.jsx        side effects: timer, delayed commits, persistence, keyboard, TV stage fit
   screens/       Home, Game (+ games/*), Between (reveal), Results, Stats, Archive, How
   components/    Header, shared UI bits (buttons, panel, symbols, game art, count-up)
@@ -53,7 +54,7 @@ src/
 
 ## Daily puzzles
 
-Everything is static: no server. Each day is a file `src/puzzles/days/NNN.json` (NNN = challenge
+Puzzles are static: only results go to the server (see "Leaderboard"). Each day is a file `src/puzzles/days/NNN.json` (NNN = challenge
 number; #1 is `LAUNCH_DATE` in `src/engine/day.js`, set it to the release day before shipping). Vite code-splits the folder, so the browser only
 downloads the file for the day being played. A day file may define only some games; the rest is
 filled from `src/puzzles/sample.js` until that game's generator exists.
@@ -190,8 +191,55 @@ breakdown on Serbian Wikipedia), adapted for a single player:
 Solo adaptations: Moj broj has no opponent to be "closer" than, so the exact (or best
 reachable) number is the bar; Ko zna zna uses 10 s per question instead of a buzzer.
 
+## Leaderboard
+
+The results screen has a list of the day: the best 20 players, your place and the share of players you
+beat. Players with the same points share a place. It needs the server in `server/`,
+Cloudflare Pages Functions with a D1 database; without it, or while it is down, the game plays as it always has.
+
+- **Players.** A random key kept in the browser; no accounts. A day is posted by itself as soon as its
+  fifth game is over and is on the list as "Anonimno". A nickname, once given, goes on that result and
+  on every other one of the player. So `results` has every day finished since the launch of the list,
+  one row per browser.
+- **Checking.** The game posts the answers, not the points, and the server works the points out with
+  the same code (`src/engine/verify.js`). The solutions ship with the game, so somebody who digs
+  them out can still post a perfect day.
+- **Days.** The first result of a day counts. A list takes results while it is that date anywhere on
+  Earth, from 11:00 the day before to 13:00 the day after in Belgrade in winter.
+- **Shared links.** `rezultat.dnevnaslagalica.rs/54/15-10-20-30-18` previews the points of each game, in
+  the text and in the picture. No nickname is in it. The link of a listed player also carries
+  `?i=CODE`: whoever opens it sees the result to beat on the home screen and a game-by-game comparison after playing. A past day opens as practice.
+
+To try it: `npm install` and `npm run dev` in `server/`, then `npm run dev` in the root. The game on
+localhost talks to http://localhost:8787. `npm test` covers the server without Cloudflare.
+
+**The picture.** `npm run build` in `server/` draws `server/card.html` for every score of every game and
+every total (about half a minute, only when something changed) and cuts the drawings into parts. The
+server puts the parts of a result together into one JPEG without decoding them, which takes about 2 ms
+of the 10 ms of CPU the free plan allows (`server/src/card.js`).
+
+To deploy, in `server/`:
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create slagalica`, then put the id it prints into `wrangler.jsonc`.
+3. `npx wrangler pages project create dnevna-slagalica --production-branch main`
+4. `npm run deploy`. It sets up the tables and puts the server on `<project>.pages.dev`.
+5. In the Cloudflare dashboard open the project, Custom domains, and add `rezultat.dnevnaslagalica.rs`.
+   Only then add the record it asks for at Loopia: CNAME `rezultat` → `<project>.pages.dev`.
+6. When `https://rezultat.dnevnaslagalica.rs/v1/days/1` answers, put `https://rezultat.dnevnaslagalica.rs` in
+   `LIVE` at the top of `src/online.js` and publish the game. While it is empty the published game has no
+   leaderboard and shares the old links, which preview only the colours.
+
+**Deploy the server again whenever day files or scoring change** (`npm run gen`, `src/engine/`): it
+carries its own copy, and an old copy gives points the player did not see.
+
+To take a nickname off the lists: `npx wrangler d1 execute slagalica --remote --command "UPDATE players
+SET name = 'Igrač' WHERE name = '…'"`.
+
 ## Persistence
 
+- `dnevna-slagalica:player:v1`: the leaderboard key, nickname and last posted day.
+- `dnevna-slagalica:challenge:v1`: the friend's result opened from a shared link.
 - `dnevna-slagalica:progress:v1` — today's scores, reveals and a snapshot of a paused game (survives refresh; the resume button on Home continues it).
 - `dnevna-slagalica:history:v1` — `{[day]: {scores, total, finishedAt}}` feeding streaks, stats and the archive. Practice games are never recorded here.
 - `dnevna-slagalica:practice:v1` — same shape, for past challenges played to the end as practice. Shown in the archive calendar only; the first result of a day is kept.

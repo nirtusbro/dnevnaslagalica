@@ -6,6 +6,9 @@ import { dayNumber } from './engine/day.js';
 import { totalOf, maxesOf, GAMES } from './engine/rules.js';
 import { track, dayProps } from './analytics.js';
 import { summarize, shareText, shareUrl } from './engine/stats.js';
+import { beatPercent } from './engine/player.js';
+import { online, codeIn, getShared, linkTo, loadPlayer, loadChallenge, saveChallenge } from './online.js';
+import { useBoard } from './useBoard.js';
 import { buzz } from './theme.js';
 import { playCue, cueFor } from './sound.js';
 import Header from './components/Header.jsx';
@@ -46,6 +49,8 @@ export default function App() {
   const [s, dispatch] = useReducer(reducer, undefined, initialState);
   const vp = useViewport();
   const [now, setNow] = useState(Date.now());
+  const board = useBoard(s);
+  const [challenge, setChallenge] = useState(null); // a friend's result opened from a shared link
   const fitBox = useRef(null), fitIn = useRef(null);
   const relaxed = typeof location !== 'undefined' && /[?&]relaxed/.test(location.search);
 
@@ -56,6 +61,17 @@ export default function App() {
     // ?igra=skocko opens one game straight away (game guide pages). Practice never touches today's
     // challenge; without ?dan a random past day is used so today's puzzle is not given away.
     const q = new URLSearchParams(location.search);
+    // ?izazov=CODE is a friend's shared result: today's stays on the home screen until it is beaten.
+    const code = online ? codeIn(q) : null;
+    if (online) setChallenge(loadChallenge(day));
+    if (code) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+      getShared(code, loadPlayer().id).then((c) => {
+        if (c.you) return;
+        saveChallenge(c); setChallenge(c);
+        track('challenge_opened', { today: c.day === day ? 'yes' : 'no' });
+      }, () => {});
+    }
     const linkGi = GAMES.findIndex((g) => g.id.toLowerCase() === (q.get('igra') || '').toLowerCase());
     const asked = q.has('dan') ? parseInt(q.get('dan'), 10) : null;
     const past = day < 2 ? 0
@@ -257,8 +273,13 @@ export default function App() {
   const share = () => {
     const stats = summarize(s.history, s.day);
     const maxes = maxesOf(s.puzzle);
-    // The link's preview picture shows the tier of each game (see tools/share-cards.mjs).
-    const text = shareText(s.day, s.scores, totalOf(s.scores), stats.streak, shareUrl(SHARE_URL, s.scores, maxes), maxes);
+    // The preview of the server's link shows the points of each game; without the server it shows their tiers (tools/share-cards.mjs).
+    const total = totalOf(s.scores);
+    // On the leaderboard the link leads to this very result, so whoever opens it can play against it.
+    const listed = board.board?.me?.points === total ? board.board : null;
+    const url = online ? linkTo(s.day, s.scores, listed?.me.share) : shareUrl(SHARE_URL, s.scores, maxes);
+    const text = shareText(s.day, s.scores, total, stats.streak, url, maxes, beatPercent(listed));
+    track('share', { listed: listed ? 'yes' : 'no' });
     const done = () => toast('Rezultat je kopiran');
     const fallback = () => {
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
@@ -280,7 +301,6 @@ export default function App() {
     primary: () => act('PRIMARY'),
     next: () => act('NEXT'),
     practice: async (day) => { const puzzle = await loadPuzzle(day); dispatch({ type: 'PRACTICE', day, puzzle }); },
-    reset: () => { storage.clearAll(); dispatch({ type: 'RESET' }); toast('Napredak je obrisan'); },
     share,
   };
 
@@ -292,7 +312,7 @@ export default function App() {
   // Phone-sized home carries its own top row (day chip + buttons) and logo, so the global header is skipped there.
   const homePhone = s.screen === 'home' && vp.narrow;
   const showTop = !['game', 'between'].includes(s.screen) && !homePhone;
-  const common = { s, dispatch, act, nav, vp, now, relaxed, season: SEASON };
+  const common = { s, dispatch, act, nav, vp, now, relaxed, season: SEASON, board, challenge };
   const ny = SEASON === 'ny';
   const calm = ['game', 'between'].includes(s.screen);
 

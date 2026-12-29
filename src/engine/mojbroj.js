@@ -142,6 +142,16 @@ export function pointsFor(target, value, bestDiff = 0) {
   return tier ? tier[1] : 0;
 }
 
+const bestDiffCache = new Map();
+/** Distance of the closest reachable value to the target (0 when the target is reachable). */
+export function bestDiff(P) {
+  if (P.solution) return 0;
+  if (Number.isInteger(P.bestDiff)) return P.bestDiff;
+  const key = P.numbers.join(',') + '>' + P.target;
+  if (!bestDiffCache.has(key)) bestDiffCache.set(key, solve(P.numbers, P.target).diff);
+  return bestDiffCache.get(key);
+}
+
 /**
  * Finds one expression that reaches `target` exactly (or the closest value), using
  * each number at most once. Shown as "Jedno tačno rešenje" on the reveal screen when
