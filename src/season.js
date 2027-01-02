@@ -1,7 +1,7 @@
 // Seasonal looks layered over the TV theme. Dates follow the player's local calendar.
 //
 // seasonOf(date) → null on an ordinary day, otherwise { look, greet }:
-//   look    which decorations and background to show (see components/Festive.jsx), null = none
+//   look    which decorations and background to show (see components/Festive.jsx)
 //   greet   the line under the logo on the home screen, null = none
 //
 // Preview any of them with ?tema=NAME (the names are in PREVIEW), switch off with ?tema=off.
@@ -18,21 +18,10 @@ export function easterOf(year) {
   return new Date(year, Math.floor(t / 31) - 1, (t % 31) + 1 + 13);
 }
 
-// Bajrams follow the moon, so each year is entered by hand: [first day, number of days].
-const BAJRAMS = [
-  ['2027-03-09', 3], // Ramazanski bajram
-  ['2027-05-16', 4], // Kurban-bajram
-];
-const isBajram = (d) => BAJRAMS.some(([iso, n]) => {
-  const [y, m, day] = iso.split('-').map(Number);
-  const k = (utc(d) - Date.UTC(y, m - 1, day)) / DAY;
-  return k >= 0 && k < n;
-});
-
 /** The year being welcomed: next year in December, this year in January. */
 export const newYearOf = (d = new Date()) => (d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear());
 
-const look = (name, greet = null) => ({ look: name, greet });
+const look = (name, greet) => ({ look: name, greet });
 
 export function seasonOf(d = new Date()) {
   const day = d.getDate();
@@ -43,7 +32,6 @@ export function seasonOf(d = new Date()) {
   if (md === 107 || md === 108) return look('bozic', 'Mir Božji, Hristos se rodi!');
   // Nova godina: 15 December through 14 January, so it lasts until the Serbian (Orthodox) New Year
   if (md === 113 || md === 114) return look('srpskanova', 'Srećna Srpska nova godina!');
-  if (md === 1225) return look('ny', 'Srećan Božić!');
   if (md >= 1215 || md <= 112) return look('ny', `Srećna Nova ${newYearOf(d)}!`);
 
   if (md === 127) return look('savindan', 'Srećan Sveti Sava!');
@@ -58,12 +46,6 @@ export function seasonOf(d = new Date()) {
 
   if (md === 1031) return look('nocvestica', 'Srećna Noć veštica!');
   if (md === 1111) return look('primirje', 'Dan primirja u Prvom svetskom ratu');
-
-  // Greeting only
-  if (isBajram(d)) return look(null, 'Bajram šerif mubarek olsun!');
-  if (md === 509) return look(null, 'Srećan Dan pobede!');
-  if (md === 628) return look(null, 'Danas je Vidovdan');
-  if (md === 915) return look(null, 'Srećan Dan srpskog jedinstva!');
   return null;
 }
 
@@ -83,11 +65,6 @@ export const PREVIEW = {
   prvimaj: (now) => [on(5, 1)(now), on(5, 2)(now), new Date(now.getFullYear() + 1, 4, 1)].find((d) => seasonOf(d).look === 'prvimaj'),
   nocvestica: on(10, 31),
   danprimirja: on(11, 11),
-  katolickibozic: on(12, 25),
-  bajram: () => new Date(BAJRAMS[0][0] + 'T12:00'),
-  danpobede: on(5, 9),
-  vidovdan: on(6, 28),
-  danjedinstva: on(9, 15),
 };
 PREVIEW.ny = PREVIEW.novagodina;
 

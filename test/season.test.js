@@ -18,7 +18,6 @@ test('Orthodox Easter', () => {
 test('New Year season with Božić and Srpska Nova godina inside it', () => {
   assert.equal(seasonOf(at('2026-12-14')), null);
   assert.deepEqual(seasonOf(at('2026-12-15')), { look: 'ny', greet: 'Srećna Nova 2027!' });
-  assert.deepEqual(seasonOf(at('2026-12-25')), { look: 'ny', greet: 'Srećan Božić!' });
   assert.equal(greetAt('2027-01-05'), 'Srećna Nova 2027!');
   assert.equal(greetAt('2027-01-06'), 'Srećno Badnje veče!');
   assert.deepEqual(['2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09'].map(lookAt), ['bozic', 'bozic', 'bozic', 'ny']);
@@ -45,15 +44,6 @@ test('Uskrs runs Friday to Monday, is greeted from Sunday and wins over Prvi maj
   assert.equal(lookAt('2028-04-17'), 'uskrs');
   assert.equal(seasonOf(at('2028-04-18')), null);
   assert.equal(lookAt('2027-05-01'), 'uskrs');
-});
-
-test('greeting-only days', () => {
-  for (const iso of ['2027-03-09', '2027-03-11', '2027-05-16', '2027-05-19', '2027-05-09', '2027-06-28', '2027-09-15']) {
-    assert.equal(lookAt(iso), null, iso);
-    assert.ok(greetAt(iso), iso);
-  }
-  assert.equal(seasonOf(at('2027-03-12')), null);
-  assert.equal(seasonOf(at('2027-05-20')), null);
 });
 
 test('every preview name opens a holiday, whatever today is', () => {

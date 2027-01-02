@@ -17,8 +17,7 @@ Dev shortcuts (query string): `?game=3` opens game 3 in practice mode (does not 
 ## Holiday looks
 
 `src/season.js` decides which look and greeting a date gets (Božić, Srpska Nova godina, Sveti Sava, Dan zaljubljenih,
-Sretenje, 8. mart, Uskrs, Prvi maj, Noć veštica, Dan primirja, Nova godina; some days get a greeting only).
-Orthodox Easter is computed; **Bajram dates are entered by hand for each year** (`BAJRAMS`, 2027 only so far).
+Sretenje, 8. mart, Uskrs, Prvi maj, Noć veštica, Dan primirja, Nova godina). Orthodox Easter is computed.
 Drawings are in `src/components/festiveArt.jsx`, layers in `Festive.jsx`, styles in `src/festive.css`.
 Preview with `?tema=bozic` (all names: `PREVIEW` in `season.js`), switch off with `?tema=off`.
 
