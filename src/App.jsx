@@ -21,7 +21,7 @@ import Archive from './screens/Archive.jsx';
 import How from './screens/How.jsx';
 import AskName from './components/AskName.jsx';
 import { activeSeason } from './season.js';
-import { Garland, Snow, Sky } from './components/Festive.jsx';
+import { Backdrop, Front, lookClass } from './components/Festive.jsx';
 
 export const SHARE_URL = 'https://dnevnaslagalica.rs';
 const STAGE_W = 1448, STAGE_H = 1086, STAGE_PAD = 44, MAX_ZOOM = 2.2;
@@ -314,11 +314,12 @@ export default function App() {
   const homePhone = s.screen === 'home' && vp.narrow;
   const showTop = !['game', 'between'].includes(s.screen) && !homePhone;
   const common = { s, dispatch, act, nav, vp, now, relaxed, season: SEASON, board, challenge };
-  const ny = SEASON === 'ny';
+  const look = SEASON && SEASON.look;
+  const lights = vp.stage ? 18 : vp.narrow ? 8 : 12; // ornaments on the garland
   const calm = ['game', 'between'].includes(s.screen);
 
   return (
-    <div className={'tv-outer' + (vp.stage ? ' stage' : '') + (ny ? ' ny' : '')}>
+    <div className={'tv-outer' + (vp.stage ? ' stage' : '') + lookClass(look) + (look && calm ? ' fest-calm' : '')}>
       <div className="tv-screen" style={screenStyle}>
         <div aria-hidden="true" className="ov ov-scan" />
         {vp.stage && <div aria-hidden="true" className="ov ov-rgb" />}
@@ -326,10 +327,11 @@ export default function App() {
         {vp.stage && <div aria-hidden="true" className="ov ov-noise" />}
         {vp.stage && <div aria-hidden="true" className="ov ov-vignette" />}
         {vp.stage && <div aria-hidden="true" className="ov ov-roll" />}
-        {ny && !calm && <Snow />}
-        {ny && !calm && <Garland n={vp.stage ? 18 : vp.narrow ? 8 : 12} />}
+        {look && !calm && <Front look={look} stage={vp.stage} n={lights} />}
+        {/* In the stage the content layer has its own (filtered) background, so the backdrop goes inside it. */}
+        {look && !vp.stage && <Backdrop look={look} calm={calm} />}
         <div ref={fitBox} className="tv-fit">
-          {ny && <Sky />}
+          {look && vp.stage && <Backdrop look={look} calm={calm} n={lights} />}
           <div ref={fitIn} className={'tv-inner' + (s.screen === 'home' && !vp.narrow ? ' home' : '')}>
             {showTop && <Header nav={nav} />}
             <div data-screen className="screen">

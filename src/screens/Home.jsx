@@ -56,8 +56,8 @@ function useHomeModel(s, now) {
 export default function Home({ s, nav, now, vp, season, challenge }) {
   const m = useHomeModel(s, now);
   const rival = challenge && <ChallengeBar c={challenge} s={s} nav={nav} />;
-  if (vp && vp.narrow) return <HomePhone m={m} nav={nav} ny={season === 'ny'} rival={rival} />;
-  return <HomeWide m={m} nav={nav} ny={season === 'ny'} rival={rival} />;
+  if (vp && vp.narrow) return <HomePhone m={m} nav={nav} greet={season && season.greet} rival={rival} />;
+  return <HomeWide m={m} nav={nav} greet={season && season.greet} rival={rival} />;
 }
 
 function Pips({ pips, height, gap }) {
@@ -70,10 +70,10 @@ function Pips({ pips, height, gap }) {
   );
 }
 
-function HomeWide({ m, nav, ny, rival }) {
+function HomeWide({ m, nav, greet, rival }) {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 'clamp(16px,2cqw,26px)', padding: 0, position: 'relative' }}>
-      {ny && <Greeting />}
+      {greet && <Greeting text={greet} />}
       {rival}
       <div className="col" style={{ width: '100%', maxWidth: 720, animation: 'rise .4s both' }}>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '0 clamp(14px,3cqw,40px)', position: 'relative', zIndex: 1, marginBottom: -2 }}>
@@ -117,7 +117,7 @@ function HomeWide({ m, nav, ny, rival }) {
  * carries its own top row (day chip + help/stats buttons), a full-width logo and the card,
  * spread evenly over the viewport height with the archive link pinned at the bottom.
  */
-function HomePhone({ m, nav, ny, rival }) {
+function HomePhone({ m, nav, greet, rival }) {
   return (
     <div className="home-phone">
       <div className="home-phone-top">
@@ -134,7 +134,7 @@ function HomePhone({ m, nav, ny, rival }) {
           <span className="logo-top">DNEVNA</span>
           <span className="logo-tiles">{'SLAGALICA'.split('').map((l, i) => <span key={i} className="tile">{l}</span>)}</span>
         </button>
-        {ny && <Greeting phone />}
+        {greet && <Greeting text={greet} phone />}
         {rival}
         <div className="panel col home-phone-card">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>

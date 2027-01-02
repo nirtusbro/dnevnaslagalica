@@ -1,0 +1,145 @@
+/* Holiday looks (see season.js and components/Festive.jsx). Class .fest plus .fest-NAME on .tv-outer.
+   Nova godina itself is in styles.css; this file is loaded after it. */
+
+/* ---------- background: the TV backdrop in the holiday's colours ---------- */
+.fest:not(.fest-ny):not(.fest-srpskanova) .tv-screen {
+  background-color: var(--c2);
+  background-image:
+    linear-gradient(0deg, var(--low), transparent 34%),
+    linear-gradient(128deg, var(--f1) 0 10%, transparent 10%),
+    linear-gradient(112deg, transparent 0 24%, var(--f2) 24% 36%, transparent 36%),
+    linear-gradient(68deg, transparent 0 72%, var(--f2) 72% 85%, transparent 85%),
+    linear-gradient(160deg, transparent 0 64%, var(--f3) 64%),
+    radial-gradient(90% 80% at 45% 30%, var(--c1), var(--c2) 75%, var(--c3));
+}
+.fest-bozic { --c1: #1d2374; --c2: #161a5c; --c3: #0f1244; --f1: #232a80; --f2: #1f2577; --f3: #10133f; --low: oklch(0.52 0.16 45 / .6); }
+.fest-savindan { --c1: #2a5a4b; --c2: #224d40; --c3: #193c32; --f1: #2f6252; --f2: #2c5d4e; --f3: #1d4538; --low: transparent; }
+.fest-sretenje { --c1: #2c4cb8; --c2: #233f9f; --c3: #1a3080; --f1: #3a5bc8; --f2: #3353bf; --f3: #1c3388; --low: transparent; }
+.fest-osmimart { --c1: #774aa4; --c2: #653b93; --c3: #4a2a78; --f1: #8556b0; --f2: #7e50aa; --f3: #532f82; --low: oklch(0.66 0.17 355 / .7); }
+.fest-uskrs { --c1: #3a78bf; --c2: #2f69b2; --c3: #245497; --f1: #4a88cc; --f2: #437fc4; --f3: #295da4; --low: oklch(0.6 0.15 135 / .75); }
+.fest-prvimaj { --c1: #3c66ba; --c2: #3358ad; --c3: #294693; --f1: #4b76c8; --f2: #456ec2; --f3: #3151a0; --low: oklch(0.76 0.16 60 / .9); }
+.fest-primirje { --c1: #3e4266; --c2: #343858; --c3: #272a45; --f1: #464a70; --f2: #42466b; --f3: #2c2f4c; --low: transparent; }
+.fest-nocvestica { --c1: #3a1f63; --c2: #2c174f; --c3: #1d0e38; --f1: #432570; --f2: #3f226a; --f3: #221142; --low: oklch(0.58 0.18 48 / .65); }
+.fest-valentin { --c1: #a02a62; --c2: #87204f; --c3: #66173e; --f1: #b03770; --f2: #a9316a; --f3: #701a45; --low: oklch(0.68 0.18 5 / .5); }
+/* Under a game the glow at the bottom is dimmed: small text stands on it */
+.fest-calm { --low: oklch(0.2 0.08 275 / .35) !important; }
+
+/* ---------- layers ---------- */
+.fest .tv-fit { position: relative; }
+.fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.fx svg, .fx-garland b svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Ornaments on the garland: pinned at the lowest point of the string, swinging a little */
+.fx-garland b { position: absolute; top: 50%; width: 20px; height: 24px; margin: -3px 0 0 -10px; transform-origin: 50% 0; animation: fxSwing 4.4s ease-in-out infinite; }
+/* In the stage it hangs behind the logo and the header buttons */
+.stage .fx-garland { top: 4px; height: 32px; z-index: 0; }
+.stage .fx-garland b { width: 34px; height: 40px; margin: -4px 0 0 -17px; }
+@keyframes fxSwing { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+/* Room for the garland above the header buttons on non-stage layouts */
+.fest:not(.ny):not(.stage) .hdr-actions { top: 24px; }
+.fest:not(.fest-ny):not(.fest-srpskanova):not(.fest-primirje):not(.stage) .hdr-actions { top: 38px; }
+.fest:not(.fest-ny):not(.fest-srpskanova):not(.fest-primirje) .home-phone { padding-top: 36px; }
+@media (max-height: 680px) { .fest .home-phone { gap: 8px; } .tv-screen:has(.home-phone) .fx-corner { width: 58px !important; } }
+@container (max-width: 640px) {
+  .fest:not(.fest-ny):not(.fest-srpskanova):not(.fest-primirje) .hdr { padding-top: calc(46px + clamp(42px, 5.8cqw, 84px)); }
+}
+
+/* Drifting things */
+.fx-drift i { position: absolute; width: var(--s); height: var(--s); animation: 16s linear infinite; }
+.fx-drift span { display: block; width: 100%; height: 100%; animation: fxSway 5s ease-in-out infinite; }
+.fx-down i { top: 0; transform: translateY(-80px); animation-name: fxDown; }
+.fx-up i { top: 0; transform: translateY(calc(100cqh + 80px)); animation-name: fxUp; }
+.fx-across i { left: 0; transform: translateX(-120px); animation-name: fxAcross; }
+@keyframes fxDown { 0% { transform: translateY(-80px) } 100% { transform: translateY(calc(100cqh + 80px)) } }
+@keyframes fxUp { 0% { transform: translateY(calc(100cqh + 80px)) } 100% { transform: translateY(-80px) } }
+@keyframes fxAcross { 0% { transform: translate(-120px, 30px) } 50% { transform: translate(50cqw, -40px) } 100% { transform: translate(calc(100cqw + 120px), 20px) } }
+@keyframes fxSway { 0%, 100% { transform: translateX(-14px) rotate(-22deg) } 50% { transform: translateX(14px) rotate(22deg) } }
+
+/* Drawings in the bottom corners */
+.fx-corner { position: absolute; bottom: 0; width: clamp(104px, 21cqw, 320px); aspect-ratio: 240 / 200; }
+.fx-left { left: 0; }
+.fx-right { right: 0; }
+.stage .fx-left { left: 26px; bottom: 16px; }
+.stage .fx-right { right: 26px; bottom: 16px; }
+
+/* Phone home screen: the drawings stand on the donation bar instead of hiding behind it */
+.tv-screen:has(.home-phone) .fx-corner { bottom: calc(46px + env(safe-area-inset-bottom)); width: 78px; }
+.tv-screen:has(.home-phone) .fx-left { left: 14px; }
+.tv-screen:has(.home-phone) .fx-right { right: 14px; }
+
+/* Greeting */
+.ny-greet { text-align: center; }
+.ny-greet span { text-wrap: balance; }
+.ny-greet-long { font-size: clamp(24px, 3.1cqw, 40px); }
+.ny-greet-phone.ny-greet-long { font-size: clamp(20px, 6.2cqw, 28px); }
+
+/* ---------- Božić ---------- */
+.fx-star { position: absolute; left: 7%; top: 10%; width: clamp(84px, 13cqw, 190px); aspect-ratio: 1; filter: drop-shadow(0 0 14px #ffe9a0); animation: fxStar 4s ease-in-out infinite; }
+@keyframes fxStar { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(.9); opacity: .8 } }
+.fest-bozic .fx-up span { border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px 2px #ff7a1e; }
+.fest-bozic .fx-up i { animation-name: fxEmber; }
+@keyframes fxEmber { 0% { transform: translateY(100cqh); opacity: 1 } 70% { opacity: .7 } 100% { transform: translateY(40cqh); opacity: 0 } }
+.fx-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: fxFlame .9s ease-in-out infinite; }
+.fx-flame-b { animation-duration: .7s; animation-delay: -.3s; }
+@keyframes fxFlame { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(.94, 1.08) skewX(2deg) } }
+
+/* ---------- Srpska Nova godina ---------- */
+.fx-burst { position: absolute; width: clamp(110px, 19cqw, 280px) !important; height: auto !important; aspect-ratio: 1; margin: calc(clamp(110px, 19cqw, 280px) / -2) 0 0 calc(clamp(110px, 19cqw, 280px) / -2); animation: fxBurst 4.8s ease-out infinite; }
+@keyframes fxBurst { 0% { transform: scale(.05); opacity: 0 } 3% { opacity: 1 } 16% { transform: scale(1); opacity: 1 } 30%, 100% { transform: scale(1.12) translateY(8px); opacity: 0 } }
+
+/* ---------- Sveti Sava ---------- */
+.fest-savindan .fx-drift { opacity: .5; }
+.fx-ledge { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(180deg, #c08a4c, #8a5a2a); box-shadow: 0 -2px 0 oklch(0.16 0.06 270); }
+.stage .fx-ledge { height: 34px; }
+.fest-savindan .fx-corner { bottom: 8px; }
+.stage.fest-savindan .fx-corner { bottom: 24px; }
+
+/* ---------- Sretenje ---------- */
+/* They cross the corners; both ends are off the screen */
+.fx-ribbon { position: absolute; width: 60cqw; height: 25cqw; transform: rotate(40deg); }
+.fx-ribbon-a { left: -18cqw; bottom: -2cqw; }
+.fx-ribbon-b { right: -18cqw; top: -2cqw; }
+
+/* ---------- Uskrs ---------- */
+.fx-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: bottom left / 120px 44px repeat-x
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'><path fill='%234d9a38' stroke='%23183a2a' stroke-width='1.5' d='M-2 46V22C4 26 7 30 9 34C11 24 11 16 9 8C18 16 22 26 23 34C27 26 28 20 28 14C36 20 39 28 40 35C44 24 46 14 45 5C54 14 58 26 58 35C62 28 64 22 64 16C72 22 75 29 76 35C80 26 82 18 81 9C90 17 93 27 94 35C98 28 100 22 100 15C107 21 111 28 112 34C115 30 118 26 122 22V46Z'/></svg>"); }
+.stage .fx-grass { height: 78px; background-size: 200px 78px; }
+/* The red egg kept beside the logo (čuvarkuća) */
+.fest-uskrs .logo-tiles .tile { position: relative; }
+.fest-uskrs .logo-tiles .tile:last-child::after { content: ''; position: absolute; right: -16%; top: -46%; width: 62%; height: 68%; transform: rotate(14deg); pointer-events: none;
+  background: center / contain no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 46'><path fill='%23d3202a' stroke='%23131240' stroke-width='2' d='M18 2C28 2 34 17 34 27C34 38 27 44 18 44C9 44 2 38 2 27C2 17 8 2 18 2Z'/><path d='M9 20C10 14 12 10 15 8' fill='none' stroke='%23ffb3a8' stroke-width='3' stroke-linecap='round'/></svg>"); }
+
+/* ---------- Prvi maj ---------- */
+.fx-sun { position: absolute; left: 50%; bottom: -4cqw; width: 62cqw; aspect-ratio: 1; margin-left: -31cqw; transform: translateY(30%); }
+@container (min-width: 641px) { .fx-sun { left: 15%; width: 40cqw; margin-left: -20cqw; bottom: 2cqw; } }
+.fx-rays { transform-origin: 200px 200px; animation: fxTurn 90s linear infinite; }
+@keyframes fxTurn { to { transform: rotate(360deg) } }
+.fx-hills { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 17cqw, 240px); }
+.fx-smoke i { position: absolute; left: 36%; top: 26%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #eef2ff; opacity: 0; animation: fxSmoke 6s ease-out infinite; }
+.fx-smoke i:nth-child(2) { left: 48%; animation-delay: -2s; }
+.fx-smoke i:nth-child(3) { animation-delay: -4s; }
+@keyframes fxSmoke { 0% { transform: translateY(20%) scale(.4); opacity: 0 } 20% { opacity: .5 } 100% { transform: translate(40%, -320%) scale(1.7); opacity: 0 } }
+
+/* ---------- Dan primirja: no garland, nothing moves ---------- */
+.fest-primirje .ny-greet { color: #e6e3f4; text-shadow: 2px 3px 0 oklch(0.1 0.06 272); animation: none; }
+.fest-primirje .ny-greet::before, .fest-primirje .ny-greet::after { display: none; }
+.fest-primirje .fx-corner { opacity: .85; }
+
+/* ---------- Noć veštica ---------- */
+.fx-moon { position: absolute; left: 6%; top: 9%; width: clamp(90px, 12cqw, 176px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 50px 10px oklch(0.85 0.12 85 / .45);
+  background: radial-gradient(circle at 66% 32%, #e0bd68 0 9%, transparent 10%), radial-gradient(circle at 34% 60%, #e0bd68 0 13%, transparent 14%), radial-gradient(circle at 62% 74%, #e0bd68 0 7%, transparent 8%), #f6d98a; }
+.fx-across span { animation: fxFlap .5s ease-in-out infinite; }
+@keyframes fxFlap { 0%, 100% { transform: scaleY(1) } 50% { transform: scaleY(.55) } }
+.fx-glow { animation: bulb 2.2s ease-in-out infinite; }
+
+/* ---------- Dan zaljubljenih ---------- */
+.fest-valentin .fx-up { opacity: .7; }
+.fest-valentin .ny-greet::before, .fest-valentin .ny-greet::after { content: '♥\fe0e'; color: #ff8fab; animation-name: fxBeat; }
+.fx-beat { transform-box: fill-box; transform-origin: 50% 60%; animation: fxBeat 1.4s ease-in-out infinite; }
+@keyframes fxBeat { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.14) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fest .fx *, .fest .ny-garland *, .fest .ny-snow i, .fest .ny-sky::after, .fest .ny-greet::before, .fest .ny-greet::after { animation: none !important; }
+  .fx-drift, .fx-smoke { display: none; }
+  .fx-burst:nth-child(even) { display: none; }
+}

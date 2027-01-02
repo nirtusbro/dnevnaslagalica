@@ -14,6 +14,14 @@ npm run build     # static site in dist/
 
 Dev shortcuts (query string): `?game=3` opens game 3 in practice mode (does not touch the real day), `?relaxed` disables timers.
 
+## Holiday looks
+
+`src/season.js` decides which look and greeting a date gets (Božić, Srpska Nova godina, Sveti Sava, Dan zaljubljenih,
+Sretenje, 8. mart, Uskrs, Prvi maj, Noć veštica, Dan primirja, Nova godina; some days get a greeting only).
+Orthodox Easter is computed; **Bajram dates are entered by hand for each year** (`BAJRAMS`, 2027 only so far).
+Drawings are in `src/components/festiveArt.jsx`, layers in `Festive.jsx`, styles in `src/festive.css`.
+Preview with `?tema=bozic` (all names: `PREVIEW` in `season.js`), switch off with `?tema=off`.
+
 ## Search pages
 
 `npm run build` runs `tools/seo-pages.mjs` after Vite. It writes plain HTML pages into `dist/`
